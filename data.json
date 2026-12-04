@@ -1,0 +1,71 @@
+{
+  "updated": "2026-12-04",
+  "start": 5,
+  "bonusFrom": null,
+  "people": [
+    {
+      "id": "denis",
+      "name": {
+        "ru": "Денис",
+        "en": "Denis",
+        "ps": "دېنیس"
+      }
+    },
+    {
+      "id": "nikita",
+      "name": {
+        "ru": "Никита",
+        "en": "Nikita",
+        "ps": "نیکیتا"
+      }
+    },
+    {
+      "id": "freshta",
+      "name": {
+        "ru": "Фрешта",
+        "en": "Freshta",
+        "ps": "فرښته"
+      }
+    },
+    {
+      "id": "muzhgan",
+      "name": {
+        "ru": "Мужган",
+        "en": "Muzhgan",
+        "ps": "مژګان"
+      }
+    }
+  ],
+  "schedule": {
+    "refSunday": "2026-11-29",
+    "direction": "против часовой стрелки: кухня → туалет → коридор → ванная → кухня",
+    "weeks": [
+      {
+        "k": "nikita",
+        "c": "denis",
+        "b": "freshta",
+        "t": "muzhgan"
+      },
+      {
+        "k": "freshta",
+        "c": "muzhgan",
+        "b": "denis",
+        "t": "nikita"
+      },
+      {
+        "k": "denis",
+        "c": "nikita",
+        "b": "muzhgan",
+        "t": "freshta"
+      },
+      {
+        "k": "muzhgan",
+        "c": "freshta",
+        "b": "nikita",
+        "t": "denis"
+      }
+    ]
+  },
+  "entries": [],
+  "cleaning": {}
+}

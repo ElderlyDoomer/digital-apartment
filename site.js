@@ -1,0 +1,209 @@
+// Общий скрипт сайта на трёх языках (ru, en, ps): главная (кто убирает + календарь),
+// ссылки на пункты правил (текст пункта поверх страницы), переход к пункту по адресу вида rules.html#r2-4.
+// Язык и путь к общим файлам берутся из <main data-lang="…" data-root="…">.
+(function () {
+  'use strict';
+
+  var MAIN = document.querySelector('[data-lang]');
+  var LANG = (MAIN && MAIN.getAttribute('data-lang')) || 'ru';
+  var ROOT = (MAIN && MAIN.getAttribute('data-root')) || '';
+
+  var T = {
+    ru: {
+      thisWeek: 'Эта неделя', nextWeek: 'Следующая неделя', week: 'неделя', A: 'А', B: 'Б',
+      zones: { k: 'Кухня', t: 'Туалет', b: 'Ванная', c: 'Коридор' },
+      done: 'сдано', notDone: 'не сдано', ahead: 'впереди', noMark: 'нет отметки', cleaning: 'Уборка: ', sun: 'вс', mon: 'пн',
+      months: ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'],
+      dows: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'],
+      rule: 'Пункт', close: 'Закрыть', open: 'Открыть в правилах →',
+      demoOn: 'Показать настоящие отметки', demoOff: 'Показать пример', fail: 'Не удалось загрузить график.'
+    },
+    en: {
+      thisWeek: 'This week', nextWeek: 'Next week', week: 'week', A: 'A', B: 'B',
+      zones: { k: 'Kitchen', t: 'Toilet', b: 'Bathroom', c: 'Hallway' },
+      done: 'done', notDone: 'not done', ahead: 'ahead', noMark: 'no mark', cleaning: 'Cleaning: ', sun: 'Sun', mon: 'Mon',
+      months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+      dows: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+      rule: 'Rule', close: 'Close', open: 'Open in the rules →',
+      demoOn: 'Show real marks', demoOff: 'Show example', fail: 'Could not load the schedule.'
+    },
+    ps: {
+      thisWeek: 'دا اونۍ', nextWeek: 'راتلونکې اونۍ', week: 'اونۍ', A: 'الف', B: 'ب',
+      zones: { k: 'پخلنځی', t: 'تشناب', b: 'حمام', c: 'دهلېز' },
+      done: 'سپارل شوی', notDone: 'نه دی سپارل شوی', ahead: 'راتلونکې', noMark: 'نښه نشته', cleaning: 'پاکول: ', sun: 'یکشنبه', mon: 'دوشنبه',
+      months: ['جنوري', 'فبروري', 'مارچ', 'اپرېل', 'می', 'جون', 'جولای', 'اګست', 'سپتمبر', 'اکتوبر', 'نومبر', 'دسمبر'],
+      dows: ['یک', 'دو', 'درې', 'څلور', 'پنځه', 'جمعه', 'شنبه'],
+      rule: 'بند', close: 'بندول', open: 'په مقرراتو کې یې پرانیزئ ←',
+      demoOn: 'ریښتینې نښې وښایاست', demoOff: 'بېلګه وښایاست', fail: 'مهال‌وېش پورته نه شو.'
+    }
+  }[LANG] || null;
+  var S = T || null;
+
+  function fullDate(d) { return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + d.getFullYear(); }
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function parseIso(s) { var p = s.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function sundayOf(d) { return addDays(new Date(d.getFullYear(), d.getMonth(), d.getDate()), -d.getDay()); }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+
+  function nameOf(data, id) {
+    var p = (data.people || []).filter(function (x) { return x.id === id; })[0];
+    if (!p) return id || '—';
+    return (p.name && (p.name[LANG] || p.name.ru)) || id;
+  }
+
+  // Круг из нескольких недель (сейчас 4): каждую неделю каждый сдвигается на зону против часовой стрелки
+  function weekInfo(data, sun) {
+    var sch = data.schedule, n = sch.weeks.length;
+    var i = ((Math.round((sun - parseIso(sch.refSunday)) / 864e5 / 7) % n) + n) % n;
+    return { label: String(i + 1), start: sun, end: addDays(sun, 6), mon: addDays(sun, 1), who: sch.weeks[i] };
+  }
+
+  // ---------- Главная: кто убирает ----------
+  var ZONES = [{ key: 'k', cls: 'z-k' }, { key: 't', cls: 'z-t' }, { key: 'b', cls: 'z-b' }, { key: 'c', cls: 'z-c' }];
+
+  function panel(data, title, w, statuses, isNow) {
+    var p = el('div', 'wkp' + (isNow ? ' now' : ''));
+    var t = el('div', 'wkp-title');
+    t.appendChild(el('strong', null, title));
+    t.appendChild(el('span', null, fullDate(w.start) + ' – ' + fullDate(w.end)));
+    p.appendChild(t);
+    var plan = el('div', 'plan');
+    ZONES.forEach(function (z) {
+      // нет записи за неделю — серый «нет отметки»; запись есть — зелёный «сдано» или красный «не сдано»
+      var st = !isNow ? 'fut' : !statuses ? 'none' : statuses[z.key] ? 'ok' : 'bad';
+      var box = el('div', 'zone ' + z.cls + (st === 'ok' || st === 'bad' ? ' ' + st : ''));
+      box.appendChild(el('b', null, S.zones[z.key]));
+      box.appendChild(el('span', 'who', nameOf(data, w.who[z.key])));
+      box.appendChild(el('span', 'st', st === 'ok' ? S.done : st === 'bad' ? S.notDone : st === 'none' ? S.noMark : S.ahead));
+      plan.appendChild(box);
+    });
+    plan.appendChild(el('div', 'plan-mid', S.week + ' ' + w.label));
+    p.appendChild(plan);
+    var due = el('div', 'wkp-due');
+    due.appendChild(document.createTextNode(S.cleaning));
+    due.appendChild(el('b', null, S.sun + ' ' + fullDate(w.start) + ' 00:01 – ' + S.mon + ' ' + fullDate(w.mon) + ' 23:59'));
+    p.appendChild(due);
+    return p;
+  }
+
+  function renderWeeks(data, cleaning) {
+    var box = document.getElementById('weeks');
+    if (!box) return;
+    var sun = sundayOf(new Date());
+    box.textContent = '';
+    box.appendChild(panel(data, S.thisWeek, weekInfo(data, sun), cleaning[iso(sun)], true));
+    box.appendChild(panel(data, S.nextWeek, weekInfo(data, addDays(sun, 7)), null, false));
+  }
+
+  // ---------- Главная: календарь ----------
+  function renderCalendar() {
+    var box = document.getElementById('cal');
+    if (!box) return;
+    var today = new Date();
+    var first = new Date(today.getFullYear(), today.getMonth(), 1);
+    var last = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+    var thisSun = iso(sundayOf(today));
+    box.textContent = '';
+    var head = el('div', 'cal-head');
+    head.appendChild(el('strong', null, S.months[today.getMonth()] + ' ' + today.getFullYear()));
+    box.appendChild(head);
+    var grid = el('div', 'cal-grid');
+    S.dows.forEach(function (d) { grid.appendChild(el('div', 'cal-dow', d)); });
+    for (var s = sundayOf(first); s <= last; s = addDays(s, 7)) {
+      var row = el('div', 'cal-week' + (iso(s) === thisSun ? ' now' : ''));
+      for (var i = 0; i < 7; i++) {
+        var d = addDays(s, i);
+        var cls = 'cal-day';
+        if (d.getMonth() !== today.getMonth()) cls += ' other';
+        if (i < 2) cls += ' clean';
+        if (iso(d) === iso(today)) cls += ' today';
+        row.appendChild(el('div', cls, String(d.getDate())));
+      }
+      grid.appendChild(row);
+    }
+    box.appendChild(grid);
+  }
+
+  function startHome() {
+    if (!document.getElementById('weeks')) return;
+    renderCalendar();
+    fetch(ROOT + 'data.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { renderWeeks(d, d.cleaning || {}); })
+      .catch(function () { var b = document.getElementById('weeks'); if (b) b.textContent = S.fail; });
+  }
+
+  // ---------- Ссылки на пункты ----------
+  var back = null, sheet = null, lastFocus = null;
+  function currentPage() { return (location.pathname.split('/').pop() || 'index.html'); }
+  function close() {
+    if (!sheet) return;
+    sheet.remove(); back.remove(); sheet = back = null;
+    document.removeEventListener('keydown', onKey);
+    if (lastFocus) lastFocus.focus();
+  }
+  function onKey(e) { if (e.key === 'Escape') close(); }
+  function reveal(t) {
+    var d = t.closest('details');
+    while (d) { d.open = true; d = d.parentElement ? d.parentElement.closest('details') : null; }
+    t.scrollIntoView({ block: 'center' });
+    t.classList.add('flash');
+    setTimeout(function () { t.classList.remove('flash'); }, 2400);
+  }
+  function open(clause, href, samePage) {
+    close();
+    lastFocus = document.activeElement;
+    back = el('div', 'sheet-back'); back.addEventListener('click', close);
+    sheet = el('div', 'sheet');
+    sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true');
+    var title = clause.getAttribute('data-title') || (S.rule + ' ' + (clause.getAttribute('data-n') || ''));
+    sheet.setAttribute('aria-label', title);
+    var top = el('div', 'sheet-top');
+    top.appendChild(el('strong', null, title));
+    var x = el('button', 'btn', S.close); x.type = 'button'; x.addEventListener('click', close);
+    top.appendChild(x);
+    var body = el('div', 'sheet-body');
+    var src = clause.querySelector('.c-body') || clause;
+    Array.prototype.forEach.call(src.childNodes, function (n) { body.appendChild(document.importNode(n, true)); });
+    if (!samePage) {
+      body.querySelectorAll('a.ref').forEach(function (a) {
+        var hr = a.getAttribute('href');
+        if (hr && hr.charAt(0) === '#') a.setAttribute('href', href.split('#')[0] + hr);
+      });
+    }
+    var go = el('a', 'btn sheet-go', S.open); go.href = href;
+    if (samePage) go.addEventListener('click', function (e) { e.preventDefault(); close(); reveal(clause); history.replaceState(null, '', href); });
+    sheet.appendChild(top); sheet.appendChild(body); sheet.appendChild(go);
+    document.body.appendChild(back); document.body.appendChild(sheet);
+    document.addEventListener('keydown', onKey);
+    x.focus();
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a.ref') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var i = href.indexOf('#');
+    if (i < 0) return;
+    var page = href.slice(0, i), id = href.slice(i + 1);
+    var same = !page || page === currentPage();
+    e.preventDefault();
+    if (same) { var t = document.getElementById(id); if (t) open(t, '#' + id, true); return; }
+    fetch(page)
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (html) {
+        var t = new DOMParser().parseFromString(html, 'text/html').getElementById(id);
+        if (t) open(t, href, false); else location.href = href;
+      })
+      .catch(function () { location.href = href; });
+  });
+  function revealHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    var t = document.getElementById(id);
+    if (t) reveal(t);
+  }
+
+  function start() { if (!S) return; startHome(); revealHash(); window.addEventListener('hashchange', revealHash); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();

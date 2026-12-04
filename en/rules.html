@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Flat rules</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<style>
+  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html">Flat code</a>
+    <div class="bar-right">
+      <nav class="site-nav" aria-label="Site">
+        <a href="index.html">Home</a>
+        <a href="rules.html" aria-current="page">Rules</a>
+        <a href="board.html">Board</a>
+      </nav>
+      <nav class="lang" aria-label="Language"><a href="../rules.html" lang="ru">RU</a><a href="rules.html" aria-current="true" lang="en">EN</a><a href="../ps/rules.html" lang="ps">پښتو</a></nav>
+    </div>
+  </div>
+</header>
+
+<main class="page" data-lang="en" data-root="../">
+
+  <div class="head">
+    <h1>Rules</h1>
+    <p class="lead">Tap a rule number to see its text.</p>
+  </div>
+
+  <nav aria-label="Sections">
+    <ul class="toc">
+      <li><a href="#s1"><span>1</span>Every day</a></li>
+      <li><a href="#s2"><span>2</span>Cleaning</a></li>
+      <li><a href="#s3"><span>3</span>Trash</a></li>
+      <li><a href="#s4"><span>4</span>Photos and disputes</a></li>
+      <li><a href="#s5"><span>5</span>Fines</a></li>
+      <li><a href="#s6"><span>6</span>Money</a></li>
+      <li><a href="#s7"><span>7</span>Special cases</a></li>
+      <li><a href="#s8"><span>8</span>Terms</a></li>
+      <li><a href="#s9"><span>9</span>Microwave</a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="sec" id="s1">
+    <div class="sec-head"><span class="sec-num">1</span><h2>Every day: kitchen and toilet</h2></div>
+    <ul class="core">
+      <li>Leave the kitchen and the toilet clean after you.</li>
+      <li>See a mess? Post a photo in the group. From that moment there are <span class="t">30 minutes</span> to fix it.</li>
+      <li>Not fixed? Whoever left it pays a fine: kitchen <span class="m">1 €</span>, toilet <span class="m">2 €</span>.</li>
+      <li>Whose it is: whoever admits it. If nobody does, the dirty dishes go in the trash.</li>
+    </ul>
+    <details>
+      <summary>All details <small>1.1–1.8</small></summary>
+      <div class="fold">
+        <div class="clause" id="r1-1" data-n="1.1"><span class="n">1.1</span><div class="c-body"><p><b>Photo procedure.</b></p><ol class="steps"><li>See a violation? Post a photo in the group right away (<a class="ref" href="#r4-1">§ 4.1</a>). You don't need to know whose it is.</li><li>The 30 minutes run from the time of that message.</li><li>Once 30 minutes have passed, take a second photo from the same spot. If nothing has changed, the violation stands.</li></ol></div></div>
+        <div class="clause" id="r1-2" data-n="1.2"><span class="n">1.2</span><div class="c-body"><p><b>Prices.</b> Kitchen (dishes, table, stove): <span class="m">1 €</span> per case. Toilet: <span class="m">2 €</span>. Still not fixed after the fine? The same amount again for every new day.</p></div></div>
+        <div class="clause" id="r1-3" data-n="1.3"><span class="n">1.3</span><div class="c-body"><p><b>One case</b> is everything one person left at one time. One violation means one fine, no matter how many people photographed it.</p></div></div>
+        <div class="clause" id="r1-4" data-n="1.4"><span class="n">1.4</span><div class="c-body"><p><b>While you are cooking or eating</b>, it is not a violation.</p></div></div>
+        <div class="clause" id="r1-5" data-n="1.5"><span class="n">1.5</span><div class="c-body"><p><b>Food under a lid on the stove</b> is not a violation.</p></div></div>
+        <div class="clause" id="r1-6" data-n="1.6"><span class="n">1.6</span><div class="c-body"><p><b>Soaking.</b> A pot or pan with water in it gets <span class="t">5 hours</span> instead of 30 minutes.</p></div></div>
+        <div class="clause" id="r1-7" data-n="1.7"><span class="n">1.7</span><div class="c-body"><p><b>Whose it is: whoever admits it.</b> If nobody admits it by 23:59 the next day, the dirty dishes go in the trash, and the person on duty for that zone (<a class="ref" href="#r8-6">§ 8.6</a>) cleans the table, stove or toilet by 23:59 the next day; otherwise <span class="m">1 €</span> per day.</p></div></div>
+        <div class="clause" id="r1-8" data-n="1.8"><span class="n">1.8</span><div class="c-body"><p><b>Guests.</b> Whoever brought the guests is responsible for them.</p></div></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 2 -->
+  <section class="sec" id="s2">
+    <div class="sec-head"><span class="sec-num">2</span><h2>Weekly cleaning</h2></div>
+    <ul class="core">
+      <li>The week starts on Sunday. Each zone has its own person on duty; every week everyone moves one zone counterclockwise. Who does what and when is on the <a href="index.html">Home</a> page.</li>
+      <li>Clean from Sunday <span class="t">00:01</span> to Monday <span class="t">23:59</span>.</li>
+      <li>To hand it in, post before and after photos in the group.</li>
+      <li>Not handed in? <span class="m">1 €</span> for every new day, starting on Tuesday.</li>
+    </ul>
+    <div class="window" aria-label="Clean on Sunday and Monday; from Tuesday, a fine">
+      <div class="win-ok"><div class="wd"><b>Sun</b><span>from 00:01</span></div><div class="wd"><b>Mon</b><span>until 23:59</span></div></div>
+      <div class="win-bad"><div class="wd"><b>Tue</b><span>1 €</span></div><div class="wd"><b>Wed</b><span>2 €</span></div><div class="wd"><b>Thu</b><span>3 €</span></div><div class="wd"><b>Fri</b><span>4 €</span></div><div class="wd"><b>Sat</b><span>5 €</span></div></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Zone \ week</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+        <tbody>
+          <tr><td>Kitchen</td><td>Nikita</td><td>Freshta</td><td>Denis</td><td>Muzhgan</td></tr>
+          <tr><td>Hallway + trash</td><td>Denis</td><td>Muzhgan</td><td>Nikita</td><td>Freshta</td></tr>
+          <tr><td>Bathroom</td><td>Freshta</td><td>Denis</td><td>Muzhgan</td><td>Nikita</td></tr>
+          <tr><td>Toilet</td><td>Muzhgan</td><td>Nikita</td><td>Freshta</td><td>Denis</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <details>
+      <summary>All details <small>2.1–2.12</small></summary>
+      <div class="fold">
+        <div class="clause" id="r2-1" data-n="2.1"><span class="n">2.1</span><div class="c-body"><p><b>Schedule.</b> Every week (<a class="ref" href="#r8-3">week</a>) everyone moves one zone counterclockwise on the plan on the Home page: kitchen → toilet → hallway → bathroom → kitchen. The cycle is 4 weeks (table above); week 1 started on 29.11.2026. Each week a pair shares one package: kitchen + hallway or bathroom + toilet.</p></div></div>
+        <div class="clause" id="r2-2" data-n="2.2"><span class="n">2.2</span><div class="c-body"><p><b>Deadline.</b> Clean from Sunday 00:01 to Monday 23:59 of your week.</p>
+          <div class="window" aria-hidden="true">
+            <div class="win-ok"><div class="wd"><b>Sun</b><span>from 00:01</span></div><div class="wd"><b>Mon</b><span>until 23:59</span></div></div>
+            <div class="win-bad"><div class="wd"><b>Tue</b><span>1 €</span></div><div class="wd"><b>Wed</b><span>2 €</span></div><div class="wd"><b>Thu</b><span>3 €</span></div><div class="wd"><b>Fri</b><span>4 €</span></div><div class="wd"><b>Sat</b><span>5 €</span></div></div>
+          </div>
+        </div></div>
+        <div class="clause" id="r2-3" data-n="2.3"><span class="n">2.3</span><div class="c-body"><p><b>Handing in.</b> A zone counts as handed in when the group has before and after photos of it, sent together or one right after the other. The “after” photos must show every item on the checklist (<a class="ref" href="#r2-12">§ 2.12</a>).</p></div></div>
+        <div class="clause" id="r2-4" data-n="2.4"><span class="n">2.4</span><div class="c-body"><p><b>Late.</b> Not handed in by Monday 23:59? +<span class="m">1 €</span> for every new day: on Tuesday you owe 1 €, on Wednesday 2 €, on Thursday 3 €, and so on until you hand it in. The fine does not cancel the cleaning. Being busy does not change the deadlines.</p></div></div>
+        <div class="clause" id="r2-5" data-n="2.5"><span class="n">2.5</span><div class="c-body"><p><b>The person on duty pays.</b> If a zone is not handed in, the fine is paid by its person on duty by the schedule (<a class="ref" href="#r2-1">§ 2.1</a>) or by whoever took it over in a swap (<a class="ref" href="#r2-8">§ 2.8</a>).</p></div></div>
+        <div class="clause" id="r2-6" data-n="2.6"><span class="n">2.6</span><div class="c-body"><p><b>The debt does not move on.</b> A missed zone stays with whoever missed it, even in a new week. The next person on the schedule is not responsible for it until the debt is cleared.</p></div></div>
+        <div class="clause" id="r2-7" data-n="2.7"><span class="n">2.7</span><div class="c-body"><p><b>Remark.</b> Not happy with a cleaning that was handed in? Post a remark with a photo in the group by 23:59 the day after it was handed in. The person responsible fixes it by 23:59 the next day. If they think the remark is unreasonable, they call an independent judge (<a class="ref" href="#r4-3">§ 4.3</a>). Not fixed? <span class="m">1 €</span> per day.</p></div></div>
+        <div class="clause" id="r2-8" data-n="2.8"><span class="n">2.8</span><div class="c-body"><p><b>Swaps.</b> You can swap a zone or a week if both people agree. Post it in the group by Saturday 23:59.</p></div></div>
+        <div class="clause" id="r2-9" data-n="2.9"><span class="n">2.9</span><div class="c-body"><p><b>Absence.</b> If you will be away all Sunday and Monday of your week, post in the group by Saturday 23:59. Your partner (<a class="ref" href="#r8-5">§ 8.5</a>) cleans your zone and is responsible for it. When you are back, you clean both zones in your pair's next week, and your partner gets the week off. No warning? It counts as an ordinary late cleaning.</p></div></div>
+        <div class="clause" id="r2-10" data-n="2.10"><span class="n">2.10</span><div class="c-body"><p><b>If the whole pair is away</b>, swap weeks with the other pair in advance (<a class="ref" href="#r2-8">§ 2.8</a>).</p></div></div>
+        <div class="clause" id="r2-11" data-n="2.11"><span class="n">2.11</span><div class="c-body"><p><b>Illness.</b> The deadline is moved if at least two other flatmates on the schedule agree in the group. You name the new deadline in the same request.</p></div></div>
+        <div class="clause" id="r2-12" data-n="2.12"><span class="n">2.12</span><div class="c-body"><p><b>Checklists.</b> In every zone, remove mold and cobwebs.</p>
+          <p class="subhead">Kitchen</p>
+          <ul class="plain"><li>Stove, countertops, table.</li><li>Sink and tap.</li><li>Stains on the cupboards and the fridge.</li><li>Floor: sweep or vacuum, then mop.</li></ul>
+          <p class="subhead">Hallway</p>
+          <ul class="plain"><li>Floor: sweep or vacuum, then mop.</li><li>Trash and bins: see section 3.</li></ul>
+          <p class="subhead">Bathroom</p>
+          <ul class="plain"><li>Sink, tap, mirror.</li><li>Bathtub or shower: walls, tray, drain.</li><li>Shelves.</li><li>Floor.</li></ul>
+          <p class="subhead">Toilet</p>
+          <ul class="plain"><li>Toilet bowl inside and out, seat, lid, flush button.</li><li>Floor.</li></ul>
+        </div></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 3 -->
+  <section class="sec" id="s3">
+    <div class="sec-head"><span class="sec-num">3</span><h2>Trash and bins</h2></div>
+    <ul class="core">
+      <li>All week, the trash is the job of the person on duty for the hallway.</li>
+      <li>Full bin? A photo goes in the group. Take it out by <span class="t">23:59</span> the same day and reply with a photo of the empty bin; otherwise <span class="m">1 €</span> per day.</li>
+      <li>On cleaning day, take everything out and wash the bins following the procedure (<a class="ref" href="#r3-7">§ 3.7</a>).</li>
+    </ul>
+    <details>
+      <summary>All details <small>3.1–3.7</small></summary>
+      <div class="fold">
+        <div class="clause" id="r3-1" data-n="3.1"><span class="n">3.1</span><div class="c-body"><p><b>Who.</b> The trash is the job of this week's person on duty for the hallway (<a class="ref" href="#r2-1">§ 2.1</a>).</p></div></div>
+        <div class="clause" id="r3-2" data-n="3.2"><span class="n">3.2</span><div class="c-body"><p><b>Full</b> means the lid won't close or there is trash next to the bin.</p></div></div>
+        <div class="clause" id="r3-3" data-n="3.3"><span class="n">3.3</span><div class="c-body"><p><b>Warning</b>: a photo of the full bin in the group. Deadline: 23:59 the same day; if the photo came after 20:00, 23:59 the next day. Took it out? Reply with a photo of the empty bin. No photo means it was not taken out.</p></div></div>
+        <div class="clause" id="r3-4" data-n="3.4"><span class="n">3.4</span><div class="c-body"><p><b>Washing when you take it out.</b> Took out organic waste? Wash the bin. Took out plastic? Wash the lid (<a class="ref" href="#r3-7">§ 3.7</a>). Not washed? After a photo in the group, the deadline is the same as in <a class="ref" href="#r3-3">§ 3.3</a>, then <span class="m">1 €</span> per day.</p></div></div>
+        <div class="clause" id="r3-5" data-n="3.5"><span class="n">3.5</span><div class="c-body"><p><b>On cleaning day</b>, take out all the trash and wash the bins. Bins not washed means the hallway is not handed in (<a class="ref" href="#r2-4">§ 2.4</a>).</p></div></div>
+        <div class="clause" id="r3-6" data-n="3.6"><span class="n">3.6</span><div class="c-body"><p><b>Large items and glass</b> (boxes, furniture, appliances, jars, bottles) are taken out by their owner. They don't go in the flat's bins.</p></div></div>
+        <div class="clause" id="r3-7" data-n="3.7" data-title="Rule 3.7 · Bin washing procedure"><span class="n">3.7</span><div class="c-body"><p><b>Bin washing procedure.</b> Wash the bins in the bathtub or the shower.</p>
+          <ul class="plain">
+            <li><b>Organic waste</b>: the bin itself, every time you take it out. Hottest water, shower head on high-pressure mode (a thin, strong jet). At least 5 minutes: soak it, steam it, blast off all the dirt, rinse. Ideally with detergent.</li>
+            <li><b>Plastic</b>: the bin itself is optional; the lid is a must, every time you take it out.</li>
+            <li><b>Paper</b>: once a week, on cleaning day, if the bin is dirty.</li>
+            <li><b>Other bins</b>: same as paper.</li>
+            <li><b>Afterwards</b>: rinse the bathtub or shower tray with hot water and cleaner. Once the bin is dry, put in a new bag.</li>
+          </ul>
+        </div></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 4 -->
+  <section class="sec" id="s4">
+    <div class="sec-head"><span class="sec-num">4</span><h2>Photos and disputes</h2></div>
+    <ul class="core">
+      <li>No photo, no fine.</li>
+      <li>Disagree with a fine or a remark? Call an independent judge (<a class="ref" href="#r4-3">§ 4.3</a>).</li>
+    </ul>
+    <details>
+      <summary>All details <small>4.1–4.4</small></summary>
+      <div class="fold">
+        <div class="clause" id="r4-1" data-n="4.1"><span class="n">4.1</span><div class="c-body"><p><b>Photos</b> go in the group as a normal message, not “view once”. The time of the message is the time of the photo. We don't delete evidence from the group; a deleted hand-in counts as never sent.</p></div></div>
+        <div class="clause" id="r4-2" data-n="4.2"><span class="n">4.2</span><div class="c-body"><p><b>No photo, no fine.</b></p></div></div>
+        <div class="clause" id="r4-3" data-n="4.3"><span class="n">4.3</span><div class="c-body"><p><b>Independent judge.</b> Disagree with a fine (within 7 days after it goes on the board) or with a remark? Call someone who is not part of the dispute. They decide from the photos, and their decision is final. While the dispute is open, the payment deadline is on hold.</p></div></div>
+        <div class="clause" id="r4-4" data-n="4.4"><span class="n">4.4</span><div class="c-body"><p><b>A mistake on the board</b> (amount, date, name)? Post in the group within 7 days after the entry; the bookkeeper fixes it.</p></div></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 5 -->
+  <section class="sec" id="s5">
+    <div class="sec-head"><span class="sec-num">5</span><h2>All fines</h2></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>What</th><th>Deadline</th><th>Fine</th><th>Rule</th></tr></thead>
+        <tbody>
+          <tr><td>Kitchen not cleaned after you</td><td>30 minutes after the photo (pot with water: 5 hours)</td><td class="money">1 €, then 1 € per day</td><td><a class="ref" href="#r1-2">1.2</a></td></tr>
+          <tr><td>Toilet not cleaned after you</td><td>30 minutes after the photo</td><td class="money">2 €, then 2 € per day</td><td><a class="ref" href="#r1-2">1.2</a></td></tr>
+          <tr><td>Person on duty didn't clean up a mess nobody admitted to</td><td>23:59 the next day</td><td class="money">1 € per day</td><td><a class="ref" href="#r1-7">1.7</a></td></tr>
+          <tr><td>Zone cleaning not handed in</td><td>Monday 23:59</td><td class="money">1 € per day</td><td><a class="ref" href="#r2-4">2.4</a></td></tr>
+          <tr><td>Remark not fixed</td><td>23:59 the next day</td><td class="money">1 € per day</td><td><a class="ref" href="#r2-7">2.7</a></td></tr>
+          <tr><td>Bin still full after a warning</td><td>23:59 the same day*</td><td class="money">1 € per day</td><td><a class="ref" href="#r3-3">3.3</a></td></tr>
+          <tr><td>Organic waste bin or plastic bin lid not washed</td><td>23:59 the same day*</td><td class="money">1 € per day</td><td><a class="ref" href="#r3-4">3.4</a></td></tr>
+          <tr><td>Balance below zero for more than 7 days</td><td>7 days</td><td class="money">1 € per week</td><td><a class="ref" href="#r6-3">6.3</a></td></tr>
+          <tr><td>Microwave used without a message in the group, or not paid for</td><td>message: before heating; payment: 7 days</td><td class="money">10 € or clean the microwave</td><td><a class="ref" href="#r9-3">9.3</a></td></tr>
+          <tr><td>Microwave left dirty after you (more than one owner, all of them confirmed)</td><td>—</td><td class="money">1 €</td><td><a class="ref" href="#r9-5">9.5</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">* If the photo came after 20:00, the deadline is 23:59 the next day. All fines are deducted from the balance (<a class="ref" href="#r6-1">§ 6.1</a>).</p>
+  </section>
+
+  <!-- 6 -->
+  <section class="sec" id="s6">
+    <div class="sec-head"><span class="sec-num">6</span><h2>Money: balance, board, cash box</h2></div>
+    <ul class="core">
+      <li>Every flatmate on the schedule has a balance on the <a href="board.html">board</a>. You start with <span class="t">5 €</span> and get a 1 € bonus every month (bonuses don't raise it above 5 €).</li>
+      <li>Fines are deducted from the balance. To top up, give money to the cashier.</li>
+      <li>Balance below zero? Top it up to at least zero within <span class="t">7 days</span>.</li>
+      <li>Cash box money is only for cleaning supplies.</li>
+    </ul>
+    <details>
+      <summary>All details <small>6.1–6.9</small></summary>
+      <div class="fold">
+        <div class="clause" id="r6-1" data-n="6.1"><span class="n">6.1</span><div class="c-body"><p><b>Balance.</b> 5 € at the start (for a new flatmate, from the day they move in). On the 1st of every month, a 1 € bonus is added, but bonuses never raise the balance above 5 €. Fines are deducted, top-ups are added.</p></div></div>
+        <div class="clause" id="r6-2" data-n="6.2"><span class="n">6.2</span><div class="c-body"><p><b>Top-up</b>: cash to the cashier or a transfer to the cashier, any amount. The cashier confirms it in the group, and the bookkeeper enters it on the board.</p></div></div>
+        <div class="clause" id="r6-3" data-n="6.3"><span class="n">6.3</span><div class="c-body"><p><b>Below zero.</b> Top up to at least zero within 7 days from the day your balance went below zero; otherwise <span class="m">−1 €</span> for each week or part of a week. While a dispute is open (<a class="ref" href="#r4-3">§ 4.3</a>), the deadline is on hold.</p></div></div>
+        <div class="clause" id="r6-4" data-n="6.4"><span class="n">6.4</span><div class="c-body"><p><b>Who is who.</b> The bookkeeper is Denis. He keeps the board and enters fines, top-ups and purchases, including his own fines, the same way. The cashier keeps the cash box money and buys cleaning supplies. The cashier is Denis, unless Freshta or Muzhgan wants to keep the cash box (if both do, draw lots). The cashier can be replaced if everyone except the cashier agrees.</p></div></div>
+        <div class="clause" id="r6-5" data-n="6.5"><span class="n">6.5</span><div class="c-body"><p><b>Recording.</b> A fine goes on the board no later than 7 days after the violation, with the date and time of the photo.</p></div></div>
+        <div class="clause" id="r6-6" data-n="6.6"><span class="n">6.6</span><div class="c-body"><p><b>Purchases.</b> When a supply runs out, someone posts in the group, and the cashier buys it within 3 days. Over 15 € at a time? Ask in the group first. The receipt goes in the group as a photo; the purchase goes on the board.</p></div></div>
+        <div class="clause" id="r6-7" data-n="6.7"><span class="n">6.7</span><div class="c-body"><p><b>Not enough money?</b> Before buying, the cashier collects the missing amount in equal shares from all flatmates on the schedule.</p></div></div>
+        <div class="clause" id="r6-8" data-n="6.8"><span class="n">6.8</span><div class="c-body"><p><b>The cash box</b> is kept separate from the cashier's own money. If money is missing, the cashier makes it up. A new cashier takes over the money in front of everyone or with a photo in the group.</p></div></div>
+        <div class="clause" id="r6-9" data-n="6.9"><span class="n">6.9</span><div class="c-body"><p><b>Moving out.</b> Clear a negative balance before you move out. A positive balance is not paid out in cash.</p></div></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 7 -->
+  <section class="sec" id="s7">
+    <div class="sec-head"><span class="sec-num">7</span><h2>Special cases</h2></div>
+    <ul class="core">
+      <li>Our elderly flatmate is not on the schedule.</li>
+      <li>A new flatmate gets a 5 € balance and a place on the schedule.</li>
+      <li>The rules take effect once everyone on the schedule replies “I agree” in the group.</li>
+    </ul>
+    <details>
+      <summary>All details <small>7.1–7.5</small></summary>
+      <div class="fold">
+        <div class="clause" id="r7-1" data-n="7.1"><span class="n">7.1</span><div class="c-body"><p><b>Not on the schedule.</b> A flatmate the others have excused because of age or health does not clean by the schedule and is not fined. Right now, that is our elderly flatmate. Whatever they leave uncleaned is cleaned by the person on duty for that zone, as in <a class="ref" href="#r1-7">§ 1.7</a>.</p></div></div>
+        <div class="clause" id="r7-2" data-n="7.2"><span class="n">7.2</span><div class="c-body"><p><b>A new flatmate</b> gets a link to this site, a 5 € balance and the schedule place of the person who moved out, unless they are excused (<a class="ref" href="#r7-1">§ 7.1</a>).</p></div></div>
+        <div class="clause" id="r7-3" data-n="7.3"><span class="n">7.3</span><div class="c-body"><p><b>Start.</b> The rules apply from a Sunday that we announce in the group once every flatmate on the schedule has replied “I agree”. Until then, the old arrangements apply.</p></div></div>
+        <div class="clause" id="r7-4" data-n="7.4"><span class="n">7.4</span><div class="c-body"><p><b>Changes.</b> Anyone can propose a change in the group. It is accepted if all flatmates on the schedule agree, and it applies from the day it appears on the site.</p></div></div>
+        <div class="clause" id="r7-5" data-n="7.5"><span class="n">7.5</span><div class="c-body"><p><b>The site outranks the chat.</b> An agreement in the group only counts if the rules allow it: swaps (<a class="ref" href="#r2-8">§ 2.8</a>), absence (<a class="ref" href="#r2-9">§ 2.9</a>), illness (<a class="ref" href="#r2-11">§ 2.11</a>).</p></div></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 8 -->
+  <section class="sec" id="s8">
+    <div class="sec-head"><span class="sec-num">8</span><h2>Terms</h2></div>
+    <details>
+      <summary>What the words in the rules mean <small>8.1–8.7</small></summary>
+      <div class="fold">
+        <div class="clause" id="r8-1" data-n="8.1"><span class="n">8.1</span><div class="c-body"><p><b>The group</b>: the flat's shared WhatsApp group.</p></div></div>
+        <div class="clause" id="r8-2" data-n="8.2"><span class="n">8.2</span><div class="c-body"><p><b>Day</b>: a calendar day. A new day starts at midnight; we don't count “24 hours from the moment”.</p></div></div>
+        <div class="clause" id="r8-3" data-n="8.3"><span class="n">8.3</span><div class="c-body"><p><b>Week</b>: Sunday to Saturday.</p></div></div>
+        <div class="clause" id="r8-4" data-n="8.4"><span class="n">8.4</span><div class="c-body"><p><b>Zone</b>: kitchen, hallway, bathroom or toilet. <b>Package</b>: kitchen + hallway, or bathroom + toilet.</p></div></div>
+        <div class="clause" id="r8-5" data-n="8.5"><span class="n">8.5</span><div class="c-body"><p><b>Pair</b>: Denis and Nikita; Freshta and Muzhgan. <b>Partner</b>: the other person in your pair.</p></div></div>
+        <div class="clause" id="r8-6" data-n="8.6"><span class="n">8.6</span><div class="c-body"><p><b>Person on duty</b> (for a zone): whoever has that zone this week by the schedule (<a class="ref" href="#r2-1">§ 2.1</a>).</p></div></div>
+        <div class="clause" id="r8-7" data-n="8.7"><span class="n">8.7</span><div class="c-body"><p><b>Flatmate on the schedule</b>: everyone who cleans by the schedule, that is, everyone except those under <a class="ref" href="#r7-1">§ 7.1</a>.</p></div></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 9 -->
+  <section class="sec" id="s9">
+    <div class="sec-head"><span class="sec-num">9</span><h2>Microwave</h2></div>
+    <ul class="core">
+      <li>It is the owners' personal property; owners use it for free.</li>
+      <li>Not an owner? Post in the group that you are using the microwave, then heat your food. <span class="m">0.50 €</span> per use.</li>
+      <li>Heated without posting first? <span class="m">10 €</span> or clean the microwave.</li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Who buys a share</th><th>Pays</th><th>To whom</th></tr></thead>
+        <tbody>
+          <tr><td>Second owner</td><td class="money plus">12.50 €</td><td>the first owner</td></tr>
+          <tr><td>Third owner</td><td class="money plus">8.40 €</td><td>4.20 € each to the two owners</td></tr>
+          <tr><td>Fourth owner</td><td class="money plus">6.30 €</td><td>2.10 € each to the three owners</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <details>
+      <summary>All details <small>9.1–9.9</small></summary>
+      <div class="fold">
+        <div class="clause" id="r9-1" data-n="9.1"><span class="n">9.1</span><div class="c-body"><p><b>How.</b> Once you have posted in the group that you are using the microwave, go ahead and heat; don't wait for permission. 0.50 € per use: a coin on the microwave right away, or within 7 days, like a fine.</p></div></div>
+        <div class="clause" id="r9-2" data-n="9.2"><span class="n">9.2</span><div class="c-body"><p><b>One use</b> is one dish, however many times in a row you switch it on.</p></div></div>
+        <div class="clause" id="r9-3" data-n="9.3"><span class="n">9.3</span><div class="c-body"><p><b>No message or no payment.</b> Heated before posting in the group, or without posting at all? <span class="m">10 €</span> from your balance (<a class="ref" href="#r6-1">§ 6.1</a>). Didn't pay the 0.50 € within 7 days? Also 10 €. Instead of the 10 €, you can clean the microwave by 23:59 the next day. Only the owners can accept the cleaning, and all of them must. Not accepted? 10 €.</p></div></div>
+        <div class="clause" id="r9-4" data-n="9.4"><span class="n">9.4</span><div class="c-body"><p><b>A second case like this</b>: from then on, you can only use it if you buy a share (<a class="ref" href="#r9-6">§ 9.6</a>).</p></div></div>
+        <div class="clause" id="r9-5" data-n="9.5"><span class="n">9.5</span><div class="c-body"><p><b>Left dirty after you</b>: <span class="m">1 €</span>, if there is more than one owner and all of them confirm it.</p></div></div>
+        <div class="clause" id="r9-6" data-n="9.6"><span class="n">9.6</span><div class="c-body"><p><b>Share</b>: you can buy one at any time. 25 € ÷ the number of owners including the new one, rounded up to 10 cents. The money goes in equal parts to the existing owners.</p></div></div>
+        <div class="clause" id="r9-7" data-n="9.7"><span class="n">9.7</span><div class="c-body"><p><b>An owner moves out</b>: their share passes to the other owners for free. The last owner takes the microwave with them.</p></div></div>
+        <div class="clause" id="r9-8" data-n="9.8"><span class="n">9.8</span><div class="c-body"><p><b>It breaks</b>: the owners decide whether to buy a new one. The others don't pay and have no claim to anything. The owners clean the microwave.</p></div></div>
+        <div class="clause" id="r9-9" data-n="9.9"><span class="n">9.9</span><div class="c-body"><p><b>Guests</b>: whoever brought a guest pays for them; owners' guests use it for free. Owners make their own arrangement with a flatmate who is not on the schedule.</p></div></div>
+      </div>
+    </details>
+  </section>
+
+  <footer class="foot">Flat rules · version of 04.12.2026</footer>
+</main>
+<script src="../site.js" charset="utf-8"></script>
+</body>
+</html>

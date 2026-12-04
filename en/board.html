@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Flat board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<style>
+  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html">Flat code</a>
+    <div class="bar-right">
+      <nav class="site-nav" aria-label="Site">
+        <a href="index.html">Home</a>
+        <a href="rules.html">Rules</a>
+        <a href="board.html" aria-current="page">Board</a>
+      </nav>
+      <nav class="lang" aria-label="Language"><a href="../board.html" lang="ru">RU</a><a href="board.html" lang="en" aria-current="true">EN</a><a href="../ps/board.html" lang="ps">پښتو</a></nav>
+    </div>
+  </div>
+</header>
+
+<main class="page" data-lang="en" data-root="../">
+
+  <div class="head">
+    <h1>Board</h1>
+    <p class="lead">Everyone's balance, the log and the cash box. Entries are made by the bookkeeper (<a class="ref" href="rules.html#r6-4">§ 6.4</a>). Tap a flatmate to see only their entries.</p>
+    <p class="demo-note" id="load-error" hidden>Could not load the board entries. Reload the page.</p>
+  </div>
+
+  <section class="block" aria-labelledby="ppl-h">
+    <div class="block-head"><h2 id="ppl-h">Balance</h2><span>start 5 € · +1 € a month up to 5 € · minus — top up within 7 days</span></div>
+    <div class="board-grid" id="people"><p class="empty">Loading the board…</p></div>
+  </section>
+
+  <section class="block" aria-labelledby="log-h">
+    <div class="block-head"><h2 id="log-h">Log</h2></div>
+    <div class="filter" id="filter" hidden>Only: <b id="filter-name"></b> <button class="btn" id="filter-clear" type="button">Show everyone</button></div>
+    <p class="empty" id="log-empty">No entries yet.</p>
+    <div class="log-list" id="log-table" hidden><div id="log"></div></div>
+  </section>
+
+  <section class="block" aria-labelledby="cash-h">
+    <div class="block-head"><h2 id="cash-h">Cash box</h2><span>only for cleaning supplies</span></div>
+    <div class="cashbox">
+      <div><strong>In the cash box</strong><small id="cash-flow">in 0 € · spent 0 €</small></div>
+      <span class="num" id="cash">0 €</span>
+    </div>
+    <p class="empty" id="buys-empty">No purchases yet.</p>
+    <div class="table-wrap" id="buys-table" hidden>
+      <table>
+        <thead><tr><th>Date</th><th>What was bought</th><th>Amount</th></tr></thead>
+        <tbody id="buys"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details>
+    <summary>How it is counted</summary>
+    <div class="fold">
+      <div class="clause" data-n="1"><span class="n">1</span><div class="c-body"><p>Start — 5 €; on the 1st of each month +1 € bonus, but bonuses never lift the balance above 5 €; fines are deducted, top-ups are added (<a class="ref" href="rules.html#r6-1">§ 6.1</a>).</p></div></div>
+      <div class="clause" data-n="2"><span class="n">2</span><div class="c-body"><p>Minus — top up at least to zero within 7 days, otherwise −1 € for each week or part of a week (<a class="ref" href="rules.html#r6-3">§ 6.3</a>).</p></div></div>
+      <div class="clause" data-n="3"><span class="n">3</span><div class="c-body"><p>Labels: “in plus” — balance 0 € or more; “top up by …” — balance below zero, the 7 days are still running; “overdue since …” — the 7 days have passed, −1 € for each week or part of a week (<a class="ref" href="rules.html#r6-3">§ 6.3</a>).</p></div></div>
+      <div class="clause" data-n="4"><span class="n">4</span><div class="c-body"><p>Disagree with a fine — <a class="ref" href="rules.html#r4-3">§ 4.3</a>; a mistake in an entry — <a class="ref" href="rules.html#r4-4">§ 4.4</a>.</p></div></div>
+    </div>
+  </details>
+
+  <footer class="foot">Flat board · version of 04.12.2026</footer>
+</main>
+<script src="../site.js" charset="utf-8"></script>
+<script src="../board.js" charset="utf-8"></script>
+</body>
+</html>

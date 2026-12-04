@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Табло квартиры</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html">Кодекс квартиры</a>
+    <div class="bar-right">
+      <nav class="site-nav" aria-label="Сайт">
+        <a href="index.html">Главная</a>
+        <a href="rules.html">Правила</a>
+        <a href="board.html" aria-current="page">Табло</a>
+      </nav>
+      <nav class="lang" aria-label="Язык"><a href="board.html" aria-current="true" lang="ru">RU</a><a href="en/board.html" lang="en">EN</a><a href="ps/board.html" lang="ps">پښتو</a></nav>
+    </div>
+  </div>
+</header>
+
+<main class="page" data-lang="ru" data-root="">
+
+  <div class="head">
+    <h1>Табло</h1>
+    <p class="lead">Баланс каждого, журнал и касса. Записи вносит учётчик (<a class="ref" href="rules.html#r6-4">п. 6.4</a>). Нажми на жильца — увидишь только его записи.</p>
+    <p class="demo-note" id="load-error" hidden>Не удалось загрузить записи табло. Обнови страницу.</p>
+  </div>
+
+  <section class="block" aria-labelledby="ppl-h">
+    <div class="block-head"><h2 id="ppl-h">Баланс</h2><span>старт 5 € · +1 € в месяц до 5 € · минус — пополнить за 7 суток</span></div>
+    <div class="board-grid" id="people"><p class="empty">Загружаю табло…</p></div>
+  </section>
+
+  <section class="block" aria-labelledby="log-h">
+    <div class="block-head"><h2 id="log-h">Журнал</h2></div>
+    <div class="filter" id="filter" hidden>Только: <b id="filter-name"></b> <button class="btn" id="filter-clear" type="button">Показать всех</button></div>
+    <p class="empty" id="log-empty">Записей пока нет.</p>
+    <div class="log-list" id="log-table" hidden><div id="log"></div></div>
+  </section>
+
+  <section class="block" aria-labelledby="cash-h">
+    <div class="block-head"><h2 id="cash-h">Касса</h2><span>только на средства для уборки</span></div>
+    <div class="cashbox">
+      <div><strong>В кассе</strong><small id="cash-flow">пришло 0 € · потрачено 0 €</small></div>
+      <span class="num" id="cash">0 €</span>
+    </div>
+    <p class="empty" id="buys-empty">Покупок пока нет.</p>
+    <div class="table-wrap" id="buys-table" hidden>
+      <table>
+        <thead><tr><th>Дата</th><th>Что куплено</th><th>Сумма</th></tr></thead>
+        <tbody id="buys"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details>
+    <summary>Как считается</summary>
+    <div class="fold">
+      <div class="clause" data-n="1"><span class="n">1</span><div class="c-body"><p>Старт — 5 €; 1-го числа +1 € бонусом, но бонусами баланс выше 5 € не поднимается; штрафы списываются, пополнения добавляются (<a class="ref" href="rules.html#r6-1">п. 6.1</a>).</p></div></div>
+      <div class="clause" data-n="2"><span class="n">2</span><div class="c-body"><p>Минус — пополнить хотя бы до нуля за 7 суток, иначе −1 € за каждую начатую неделю (<a class="ref" href="rules.html#r6-3">п. 6.3</a>).</p></div></div>
+      <div class="clause" data-n="3"><span class="n">3</span><div class="c-body"><p>Плашки: «в плюсе» — баланс 0 € и больше; «пополнить до …» — баланс в минусе, 7 суток ещё идут; «просрочка с …» — 7 суток прошли, идёт −1 € за каждую начатую неделю (<a class="ref" href="rules.html#r6-3">п. 6.3</a>).</p></div></div>
+      <div class="clause" data-n="4"><span class="n">4</span><div class="c-body"><p>Не согласен со штрафом — <a class="ref" href="rules.html#r4-3">п. 4.3</a>; ошибка в записи — <a class="ref" href="rules.html#r4-4">п. 4.4</a>.</p></div></div>
+    </div>
+  </details>
+
+  <footer class="foot">Табло квартиры · версия от 04.12.2026</footer>
+</main>
+<script src="site.js" charset="utf-8"></script>
+<script src="board.js" charset="utf-8"></script>
+</body>
+</html>
