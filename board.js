@@ -54,6 +54,8 @@
           bal -= cents(e.amount); fines += cents(e.amount); log.push(e);
         } else if (e.type === 'deposit') {
           bal += cents(e.amount); deposits += cents(e.amount); log.push(e);
+        } else if (e.type === 'refund') {                  // возврат при выезде (п. 6.9)
+          bal -= cents(e.amount); log.push(e);
         } else {
           return;
         }
@@ -74,7 +76,7 @@
     var cashIn = 0, cashOut = 0, purchases = [];
     events.forEach(function (e) {
       if (e.type === 'deposit') cashIn += cents(e.amount);
-      if (e.type === 'purchase') cashOut += cents(e.amount);
+      if (e.type === 'purchase' || e.type === 'refund') cashOut += cents(e.amount);
     });
     all.forEach(function (e) { if (e.type === 'purchase') purchases.push(e); });
     purchases.sort(order);
@@ -103,7 +105,7 @@
       dec: ',', rule: 'п. ', plus: 'в плюсе',
       payBy: function (d) { return 'пополнить до ' + d; }, late: function (d) { return 'просрочка с ' + d; },
       balance: 'Баланс', start: 'Старт', fines: 'Штрафы', deposits: 'Пополнения', bonuses: 'Бонусы',
-      kind: { fine: 'штраф', microwave: 'микроволновка', deposit: 'пополнение', bonus: 'бонус' }, bonusText: 'Бонус месяца',
+      kind: { fine: 'штраф', microwave: 'микроволновка', deposit: 'пополнение', bonus: 'бонус', refund: 'возврат' }, bonusText: 'Бонус месяца',
       flow: function (a, b) { return 'пришло ' + a + ' · потрачено ' + b; },
       demoOn: 'Показать настоящее табло', demoOff: 'Показать пример',
       claude: 'Клод', status: { disputed: 'оспаривается', cancelled: 'отменено' }, receipt: 'чек', disputedRow: 'Оспаривается',
@@ -116,7 +118,7 @@
       dec: '.', rule: '§ ', plus: 'in plus',
       payBy: function (d) { return 'top up by ' + d; }, late: function (d) { return 'overdue since ' + d; },
       balance: 'Balance', start: 'Start', fines: 'Fines', deposits: 'Top-ups', bonuses: 'Bonuses',
-      kind: { fine: 'fine', microwave: 'microwave', deposit: 'top-up', bonus: 'bonus' }, bonusText: 'Monthly bonus',
+      kind: { fine: 'fine', microwave: 'microwave', deposit: 'top-up', bonus: 'bonus', refund: 'refund' }, bonusText: 'Monthly bonus',
       flow: function (a, b) { return 'in ' + a + ' · spent ' + b; },
       demoOn: 'Show the real board', demoOff: 'Show example',
       claude: 'Claude', status: { disputed: 'disputed', cancelled: 'cancelled' }, receipt: 'receipt', disputedRow: 'Disputed',
@@ -129,7 +131,7 @@
       dec: '.', rule: '§ ', plus: 'مثبت',
       payBy: function (d) { return 'تر ' + d + ' پورې پیسې زیاتې کړئ'; }, late: function (d) { return 'له ' + d + ' راهیسې ځنډ'; },
       balance: 'بیلانس', start: 'پیل', fines: 'جریمې', deposits: 'زیاتې شوې پیسې', bonuses: 'بونسونه',
-      kind: { fine: 'جریمه', microwave: 'مایکروویو', deposit: 'پیسې زیاتول', bonus: 'بونس' }, bonusText: 'د میاشتې بونس',
+      kind: { fine: 'جریمه', microwave: 'مایکروویو', deposit: 'پیسې زیاتول', bonus: 'بونس', refund: 'بېرته ورکړه' }, bonusText: 'د میاشتې بونس',
       flow: function (a, b) { return 'راغلي ' + a + ' · لګول شوي ' + b; },
       demoOn: 'ریښتینی حساب وښایاست', demoOff: 'بېلګه وښایاست',
       claude: 'کلاوډ', status: { disputed: 'اعتراض شوی', cancelled: 'لغوه شوی' }, receipt: 'رسید', disputedRow: 'اعتراض شوی',
