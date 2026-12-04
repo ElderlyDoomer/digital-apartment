@@ -257,3 +257,15 @@ td.when { font-family: var(--font-mono); white-space: nowrap; font-size: .82rem;
 .timer.disputed { color: var(--yellow); }
 .bpend { position: absolute; top: 0; bottom: 0; background: var(--yellow); }
 .facts dd.pend { color: var(--yellow); }
+
+/* табло: карандаш «оспорить», переписка под записью, выбор уведомлений */
+.pen { text-decoration: none; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 6px; padding: 0 6px; margin-inline-start: 4px; font-family: var(--font-body); }
+.pen:hover, .pen:focus { color: var(--yellow); border-color: var(--yellow); }
+.thread { grid-column: 1 / -1; margin-top: 4px; padding: 6px 10px; border-inline-start: 2px solid var(--yellow); background: var(--yellow-bg); border-radius: 6px; font-size: .82rem; color: var(--ink); display: grid; gap: 2px; }
+.nlead { color: var(--muted); margin: 8px 0 10px; }
+.notify { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.nme select { margin-inline-start: 6px; background: var(--bg); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 8px; padding: 4px 8px; font: inherit; }
+.nlist { display: grid; gap: 6px; }
+.nopt { display: flex; gap: 8px; align-items: flex-start; }
+.nopt input { margin-top: 3px; accent-color: var(--green); }
+.nsend { justify-self: start; text-decoration: none; }

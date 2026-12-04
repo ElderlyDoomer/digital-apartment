@@ -108,11 +108,17 @@
       kind: { fine: 'штраф', microwave: 'микроволновка', deposit: 'пополнение', bonus: 'бонус', refund: 'возврат' }, bonusText: 'Бонус месяца',
       flow: function (a, b) { return 'пришло ' + a + ' · потрачено ' + b; },
       demoOn: 'Показать настоящее табло', demoOff: 'Показать пример',
-      claude: 'Клод', status: { disputed: 'оспаривается', cancelled: 'отменено' }, receipt: 'чек', disputedRow: 'Оспаривается',
+      by: 'внёс ', claude: 'Клод', status: { disputed: 'оспаривается', cancelled: 'отменено' }, receipt: 'чек', disputedRow: 'Оспаривается',
       zones: { k: 'кухня', t: 'туалет', c: 'коридор', b: 'ванная' }, day: 'д',
       unknown: 'виновный не назван', fineIn: function (t) { return 'штраф через ' + t; },
       fineRun: function (d) { return 'штраф идёт с ' + d; }, waiting: 'ждём второе фото или признание',
-      paused: 'оспаривается — срок стоит', opened: function (d) { return 'открыта ' + d; }
+      paused: 'оспаривается — срок стоит', opened: function (d) { return 'открыта ' + d; },
+      pen: 'оспорить — написать агенту в WhatsApp',
+      penEntry: function (id, what) { return 'Оспариваю запись ' + id + ' (' + what + '). Почему: '; },
+      penClaim: function (id, what) { return 'Оспариваю претензию ' + id + ' (' + what + '). Почему: '; },
+      nk: { claim: 'претензия против меня', soon: 'срок по претензии скоро', fine: 'мне начислен штраф', week: 'моя неделя уборки кончается без фото', minus: 'минус вот-вот станет платным', dispute: 'ответ по моему спору' },
+      me: 'Я —', meNone: 'выбери себя', yes: 'да', no: 'нет', send: 'Отправить выбор агенту в WhatsApp',
+      notifyText: function (lines) { return 'Уведомления: ' + lines.join('; ') + '.'; }
     },
     en: {
       dec: '.', rule: '§ ', plus: 'in plus',
@@ -121,11 +127,17 @@
       kind: { fine: 'fine', microwave: 'microwave', deposit: 'top-up', bonus: 'bonus', refund: 'refund' }, bonusText: 'Monthly bonus',
       flow: function (a, b) { return 'in ' + a + ' · spent ' + b; },
       demoOn: 'Show the real board', demoOff: 'Show example',
-      claude: 'Claude', status: { disputed: 'disputed', cancelled: 'cancelled' }, receipt: 'receipt', disputedRow: 'Disputed',
+      by: 'by ', claude: 'Claude', status: { disputed: 'disputed', cancelled: 'cancelled' }, receipt: 'receipt', disputedRow: 'Disputed',
       zones: { k: 'kitchen', t: 'toilet', c: 'hallway', b: 'bathroom' }, day: 'd',
       unknown: 'nobody admitted yet', fineIn: function (t) { return 'fine in ' + t; },
       fineRun: function (d) { return 'fine running since ' + d; }, waiting: 'waiting for a second photo or an admission',
-      paused: 'disputed — the deadline is paused', opened: function (d) { return 'opened ' + d; }
+      paused: 'disputed — the deadline is paused', opened: function (d) { return 'opened ' + d; },
+      pen: 'dispute — write to the agent on WhatsApp',
+      penEntry: function (id, what) { return 'I dispute entry ' + id + ' (' + what + '). Why: '; },
+      penClaim: function (id, what) { return 'I dispute complaint ' + id + ' (' + what + '). Why: '; },
+      nk: { claim: 'a complaint against me', soon: 'a complaint deadline is near', fine: 'I got a fine', week: 'my cleaning week ends without photos', minus: 'my negative balance is about to cost money', dispute: 'an answer to my dispute' },
+      me: 'I am', meNone: 'choose yourself', yes: 'yes', no: 'no', send: 'Send my choice to the agent on WhatsApp',
+      notifyText: function (lines) { return 'Notifications: ' + lines.join('; ') + '.'; }
     },
     ps: {
       dec: '.', rule: '§ ', plus: 'مثبت',
@@ -134,11 +146,17 @@
       kind: { fine: 'جریمه', microwave: 'مایکروویو', deposit: 'پیسې زیاتول', bonus: 'بونس', refund: 'بېرته ورکړه' }, bonusText: 'د میاشتې بونس',
       flow: function (a, b) { return 'راغلي ' + a + ' · لګول شوي ' + b; },
       demoOn: 'ریښتینی حساب وښایاست', demoOff: 'بېلګه وښایاست',
-      claude: 'کلاوډ', status: { disputed: 'اعتراض شوی', cancelled: 'لغوه شوی' }, receipt: 'رسید', disputedRow: 'اعتراض شوی',
+      by: 'ثبت: ', claude: 'کلاوډ', status: { disputed: 'اعتراض شوی', cancelled: 'لغوه شوی' }, receipt: 'رسید', disputedRow: 'اعتراض شوی',
       zones: { k: 'پخلنځی', t: 'تشناب', c: 'دهلېز', b: 'حمام' }, day: 'ورځ',
       unknown: 'مسؤل لا نه دی معلوم', fineIn: function (t) { return 'تر جریمې پورې ' + t; },
       fineRun: function (d) { return 'له ' + d + ' راهیسې جریمه روانه ده'; }, waiting: 'دویم عکس یا اعتراف ته انتظار',
-      paused: 'اعتراض شوی — موده ودرول شوه', opened: function (d) { return 'ثبت شوی ' + d; }
+      paused: 'اعتراض شوی — موده ودرول شوه', opened: function (d) { return 'ثبت شوی ' + d; },
+      pen: 'اعتراض — اجنټ ته په واټساپ کې ولیکئ',
+      penEntry: function (id, what) { return 'پر ثبت ' + id + ' اعتراض لرم (' + what + '). ولې: '; },
+      penClaim: function (id, what) { return 'پر شکایت ' + id + ' اعتراض لرم (' + what + '). ولې: '; },
+      nk: { claim: 'زما پر ضد شکایت', soon: 'د شکایت موده نږدې ده', fine: 'ماته جریمه ولګېده', week: 'زما د پاکولو اونۍ بې عکسه پای ته رسېږي', minus: 'منفي بیلانس مې ژر پیسې غواړي', dispute: 'زما د اعتراض ځواب' },
+      me: 'زه —', meNone: 'خپل نوم وټاکئ', yes: 'هو', no: 'نه', send: 'خپله ټاکنه اجنټ ته په واټساپ کې ولېږئ',
+      notifyText: function (lines) { return 'خبرتیاوې: ' + lines.join('؛ ') + '.'; }
     }
   }[LANG];
 
@@ -156,9 +174,23 @@
 
   var state = { data: null, who: null, claims: [] };
 
+  var NK = ['claim', 'soon', 'fine', 'week', 'minus', 'dispute'];
+  function waLink(text) { return 'https://wa.me/?text=' + encodeURIComponent(text); }
+  function pen(text) {
+    var a = el('a', 'pen', '✎'); a.href = waLink(text); a.target = '_blank'; a.rel = 'noopener';
+    a.title = S.pen; a.setAttribute('aria-label', S.pen); return a;
+  }
+  function thread(e, byId) {
+    if (!e.thread || !e.thread.length) return null;
+    var box = el('div', 'thread');
+    e.thread.forEach(function (m) {
+      box.appendChild(el('div', null, shortDT(m.t) + ' · ' + (nameOf(byId[m.from]) || m.from) + ': ' + m.text));
+    });
+    return box;
+  }
   function byText(e, byId) {
     if (!e.by) return '';
-    return ' · ✎ ' + (e.by === 'claude' ? S.claude : (nameOf(byId[e.by]) || e.by));
+    return ' · ' + S.by + (e.by === 'claude' ? S.claude : (nameOf(byId[e.by]) || e.by));
   }
   function localISO(s) { return s ? s.replace(' ', 'T') : s; }        // «2026-12-06T20:10:00» — местное время квартиры
   function shortDT(s) { var d = s.slice(0, 10), t = s.slice(11, 16); return fullDate(d).slice(0, 5) + ' ' + t; }
@@ -184,11 +216,35 @@
       if (c.rule) { var a = el('a', 'ref', S.rule + c.rule); a.href = ruleHref(c.rule); what.appendChild(a); }
       row.appendChild(what);
       var tm = el('div', 'lamt timer'); row.appendChild(tm);
-      row.appendChild(el('div', 'lmeta', (c.who ? nameOf(byId[c.who]) : S.unknown) + ' · ' + S.opened(shortDT(c.opened)) + byText(c, byId)));
+      var cm = el('div', 'lmeta', (c.who ? nameOf(byId[c.who]) : S.unknown) + ' · ' + S.opened(shortDT(c.opened)) + byText(c, byId) + ' ');
+      cm.appendChild(pen(S.penClaim(c.id, (txt(c.what) || c.kind) + (c.rule ? ', ' + S.rule + c.rule : ''))));
+      row.appendChild(cm);
+      var th = thread(c, byId); if (th) row.appendChild(th);
       box.appendChild(row);
       state.claims.push({ c: c, node: tm });
     });
     tickClaims();
+  }
+  function renderNotify(data) {
+    var box = document.getElementById('notify'); if (!box) return;
+    box.textContent = '';
+    var me = null; try { me = localStorage.getItem('da-me'); } catch (e) {}
+    var row = el('label', 'nme'); row.appendChild(document.createTextNode(S.me + ' '));
+    var sel = el('select'); sel.appendChild(el('option', null, S.meNone)).value = '';
+    (data.people || []).forEach(function (p) { var o = el('option', null, nameOf(p)); o.value = p.id; sel.appendChild(o); });
+    sel.value = me || ''; row.appendChild(sel); box.appendChild(row);
+    var off = ((data.notify || {})[me] || {}).off || [];
+    var list = el('div', 'nlist'), boxes = {};
+    NK.forEach(function (k) {
+      var l = el('label', 'nopt'), cb = el('input'); cb.type = 'checkbox'; cb.checked = off.indexOf(k) < 0; boxes[k] = cb;
+      l.appendChild(cb); l.appendChild(document.createTextNode(' ' + S.nk[k])); list.appendChild(l);
+    });
+    box.appendChild(list);
+    var go = el('a', 'btn nsend', S.send); go.target = '_blank'; go.rel = 'noopener';
+    var upd = function () { go.href = waLink(S.notifyText(NK.map(function (k) { return S.nk[k] + ' — ' + (boxes[k].checked ? S.yes : S.no); }))); };
+    NK.forEach(function (k) { boxes[k].addEventListener('change', upd); });
+    sel.addEventListener('change', function () { try { localStorage.setItem('da-me', sel.value); } catch (e) {} renderNotify(data); });
+    upd(); box.appendChild(go);
   }
   function tickClaims() {
     state.claims.forEach(function (x) { var r = timerText(x.c); x.node.textContent = r.t; x.node.className = 'lamt timer' + (r.cls ? ' ' + r.cls : ''); });
@@ -286,7 +342,12 @@
       if (e.status) { row.classList.add(e.status === 'cancelled' ? 'off' : 'wait'); what.appendChild(el('span', 'chip st ' + e.status, S.status[e.status] || e.status)); }
       var meta = el('div', 'lmeta', fullDate(e.date, e.time) + (state.who ? '' : ' · ' + nameOf(byId[e.who])) + byText(e, byId));
       if (e.receipt) { var r = el('a', 'ref', ' · ' + S.receipt); r.href = e.receipt; r.target = '_blank'; r.rel = 'noopener'; meta.appendChild(r); }
+      if (e.id && e.type !== 'bonus' && e.status !== 'cancelled') {
+        meta.appendChild(document.createTextNode(' '));
+        meta.appendChild(pen(S.penEntry(e.id, fullDate(e.date) + ', ' + (S.kind[e.type] || e.type) + ' ' + money(cents(e.amount)) + (e.rule ? ', ' + S.rule + e.rule : ''))));
+      }
       row.appendChild(meta);
+      var th = thread(e, byId); if (th) row.appendChild(th);
       body.appendChild(row);
     });
 
@@ -296,7 +357,7 @@
     document.getElementById('filter-clear').addEventListener('click', function () { state.who = null; render(); });
     fetch(ROOT + 'data.json', { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) { state.data = d; render(); setInterval(function () { if (state.claims.length) tickClaims(); }, 1000); })
+      .then(function (d) { state.data = d; render(); renderNotify(d); setInterval(function () { if (state.claims.length) tickClaims(); }, 1000); })
       .catch(function () { document.getElementById('load-error').hidden = false; });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
