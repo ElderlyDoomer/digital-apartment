@@ -64,13 +64,18 @@
       });
       var due = negSince ? addDays(negSince, 7) : null;
       // оспариваемое: в баланс не идёт, на полосе — жёлтый участок от баланса до «баланс с оспариваемым»
+      // бонусные деньги (старт 5 € и бонусы) отдельно от своих: свои — пополнения минус возвраты, но не больше баланса;
+      // штрафы сначала съедают бонусные (как предел возврата при выезде, п. 6.9, rules.refund_cap)
+      var paid = 0;
+      events.forEach(function (e) { if (e.who !== id) return; if (e.type === 'deposit') paid += cents(e.amount); if (e.type === 'refund') paid -= cents(e.amount); });
+      var own = Math.max(0, Math.min(bal, paid)), bonusPart = Math.max(0, bal - own);
       var pending = 0, disputed = 0;
       all.forEach(function (e) {
         if (e.status !== 'disputed' || e.who !== id) return;
         if (FINE[e.type]) { pending -= cents(e.amount); disputed += cents(e.amount); }
         else if (e.type === 'deposit') pending += cents(e.amount);
       });
-      return { id: id, person: person, balance: bal, start: start, fines: fines, deposits: deposits, bonuses: bonuses, due: due, overdue: !!(due && todayISO > due), pending: pending, disputed: disputed };
+      return { id: id, person: person, balance: bal, start: start, fines: fines, deposits: deposits, bonuses: bonuses, due: due, overdue: !!(due && todayISO > due), pending: pending, disputed: disputed, own: own, bonusPart: bonusPart };
     });
     all.forEach(function (e) { if (!counted(e) && e.who && (FINE[e.type] || e.type === 'deposit')) log.push(e); });
     var cashIn = 0, cashOut = 0, purchases = [];
@@ -108,7 +113,7 @@
       kind: { fine: 'штраф', microwave: 'микроволновка', deposit: 'пополнение', bonus: 'бонус', refund: 'возврат' }, bonusText: 'Бонус месяца',
       flow: function (a, b) { return 'пришло ' + a + ' · потрачено ' + b; },
       demoOn: 'Показать настоящее табло', demoOff: 'Показать пример',
-      by: 'внёс ', claude: 'Клод', status: { disputed: 'оспаривается', cancelled: 'отменено' }, receipt: 'чек', disputedRow: 'Оспаривается',
+      by: 'внёс ', claude: 'Клод', status: { disputed: 'оспаривается', cancelled: 'отменено' }, receipt: 'чек', disputedRow: 'Оспаривается', bonusRow: 'Из них бонусные', penShort: 'оспорить',
       zones: { k: 'кухня', t: 'туалет', c: 'коридор', b: 'ванная' }, day: 'д',
       unknown: 'виновный не назван', fineIn: function (t) { return 'штраф через ' + t; },
       fineRun: function (d) { return 'штраф идёт с ' + d; }, waiting: 'ждём второе фото или признание',
@@ -127,7 +132,7 @@
       kind: { fine: 'fine', microwave: 'microwave', deposit: 'top-up', bonus: 'bonus', refund: 'refund' }, bonusText: 'Monthly bonus',
       flow: function (a, b) { return 'in ' + a + ' · spent ' + b; },
       demoOn: 'Show the real board', demoOff: 'Show example',
-      by: 'by ', claude: 'Claude', status: { disputed: 'disputed', cancelled: 'cancelled' }, receipt: 'receipt', disputedRow: 'Disputed',
+      by: 'by ', claude: 'Claude', status: { disputed: 'disputed', cancelled: 'cancelled' }, receipt: 'receipt', disputedRow: 'Disputed', bonusRow: 'Of which bonus', penShort: 'dispute',
       zones: { k: 'kitchen', t: 'toilet', c: 'hallway', b: 'bathroom' }, day: 'd',
       unknown: 'nobody admitted yet', fineIn: function (t) { return 'fine in ' + t; },
       fineRun: function (d) { return 'fine running since ' + d; }, waiting: 'waiting for a second photo or an admission',
@@ -146,7 +151,7 @@
       kind: { fine: 'جریمه', microwave: 'مایکروویو', deposit: 'پیسې زیاتول', bonus: 'بونس', refund: 'بېرته ورکړه' }, bonusText: 'د میاشتې بونس',
       flow: function (a, b) { return 'راغلي ' + a + ' · لګول شوي ' + b; },
       demoOn: 'ریښتینی حساب وښایاست', demoOff: 'بېلګه وښایاست',
-      by: 'ثبت: ', claude: 'کلاوډ', status: { disputed: 'اعتراض شوی', cancelled: 'لغوه شوی' }, receipt: 'رسید', disputedRow: 'اعتراض شوی',
+      by: 'ثبت: ', claude: 'کلاوډ', status: { disputed: 'اعتراض شوی', cancelled: 'لغوه شوی' }, receipt: 'رسید', disputedRow: 'اعتراض شوی', bonusRow: 'له دې جملې بونس', penShort: 'اعتراض',
       zones: { k: 'پخلنځی', t: 'تشناب', c: 'دهلېز', b: 'حمام' }, day: 'ورځ',
       unknown: 'مسؤل لا نه دی معلوم', fineIn: function (t) { return 'تر جریمې پورې ' + t; },
       fineRun: function (d) { return 'له ' + d + ' راهیسې جریمه روانه ده'; }, waiting: 'دویم عکس یا اعتراف ته انتظار',
@@ -177,7 +182,7 @@
   var NK = ['claim', 'soon', 'fine', 'week', 'minus', 'dispute'];
   function waLink(text) { return 'https://wa.me/?text=' + encodeURIComponent(text); }
   function pen(text) {
-    var a = el('a', 'pen', '✎'); a.href = waLink(text); a.target = '_blank'; a.rel = 'noopener';
+    var a = el('a', 'pen', '✎ ' + S.penShort); a.href = waLink(text); a.target = '_blank'; a.rel = 'noopener';
     a.title = S.pen; a.setAttribute('aria-label', S.pen); return a;
   }
   function thread(e, byId) {
@@ -291,6 +296,7 @@
 
     var dl = el('dl', 'facts');
     var facts = [[S.start, money(p.start)], [S.fines, p.fines ? money(-p.fines) : '0 €'], [S.deposits, money(p.deposits, true)], [S.bonuses, money(p.bonuses, true)]];
+    if (p.balance > 0) facts.push([S.bonusRow, money(p.bonusPart), 'bonus']);
     if (p.disputed) facts.push([S.disputedRow, money(-p.disputed), 'pend']);
     facts.forEach(function (r) {
       var row = el('div'); row.appendChild(el('dt', null, r[0])); row.appendChild(el('dd', r[2] || null, r[1])); dl.appendChild(row);

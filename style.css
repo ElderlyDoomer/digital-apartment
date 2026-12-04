@@ -269,3 +269,4 @@ td.when { font-family: var(--font-mono); white-space: nowrap; font-size: .82rem;
 .nopt { display: flex; gap: 8px; align-items: flex-start; }
 .nopt input { margin-top: 3px; accent-color: var(--green); }
 .nsend { justify-self: start; text-decoration: none; }
+.facts dd.bonus { color: var(--muted); }
