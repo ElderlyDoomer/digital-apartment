@@ -243,3 +243,11 @@ td.when { font-family: var(--font-mono); white-space: nowrap; font-size: .82rem;
 /* пушту: буквы арабского письма должны сливаться — без разрядки, арабские глифы шрифтом Noto */
 [dir="rtl"] { --font-mono: "JetBrains Mono", "Noto Sans Arabic", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 [dir="rtl"] h1, [dir="rtl"] .zone .st, [dir="rtl"] .subhead, [dir="rtl"] th { letter-spacing: 0; }
+
+/* табло: отменённые и оспариваемые записи, кто внёс, таймер претензий */
+.lrow.off .lmain, .lrow.off .lamt, tr.off td { text-decoration: line-through; color: var(--faint); }
+.lrow.wait .lamt, tr.wait .amt { color: var(--faint); }
+.chip.st { margin-inline-start: 6px; text-decoration: none; display: inline-block; }
+.timer { color: var(--red); font-size: .9rem; text-align: end; white-space: normal; max-width: 15ch; }
+.timer.wait { color: var(--muted); }
+.timer.late { color: var(--bg); background: var(--red); border-radius: 6px; padding: 1px 6px; font-weight: 700; }

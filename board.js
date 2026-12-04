@@ -1,6 +1,8 @@
 // Табло на трёх языках: баланс каждого жильца, журнал (общий и по человеку), касса со списком покупок.
 // Правила (раздел 6): старт 5 €, 1-го числа +1 € бонусом (бонусами выше 5 € не поднимается),
 // штрафы списываются, пополнения добавляются; минус — пополнить до нуля за 7 суток.
+// Отменённые и оспариваемые записи видны в журнале, но в баланс и кассу не идут (как в учётчике, rules.balances).
+// Претензии с таймером — открытые (open) и подтверждённые (confirmed).
 (function () {
   'use strict';
 
@@ -8,6 +10,7 @@
   function key(e) { return e.date + ' ' + (e.time || '00:00'); }
   function addDays(iso, n) { var p = iso.split('-').map(Number); return new Date(Date.UTC(p[0], p[1] - 1, p[2] + n)).toISOString().slice(0, 10); }
   var FINE = { fine: 1, microwave: 1 };
+  function counted(e) { return e.status !== 'cancelled' && e.status !== 'disputed'; }
 
   // 1-е числа месяцев с даты начала бонусов по сегодня
   function monthStarts(fromISO, todayISO) {
@@ -30,7 +33,8 @@
 
   function computeBoard(data, todayISO) {
     var start = cents(data.start == null ? 5 : data.start);
-    var events = (data.entries || []).slice();
+    var all = (data.entries || []).slice();
+    var events = all.filter(counted);
     monthStarts(data.bonusFrom, todayISO).forEach(function (d) { events.push({ type: 'bonus', date: d, time: '00:00' }); });
     events.sort(order);
     var log = [];
@@ -58,13 +62,18 @@
       var due = negSince ? addDays(negSince, 7) : null;
       return { id: id, person: person, balance: bal, start: start, fines: fines, deposits: deposits, bonuses: bonuses, due: due, overdue: !!(due && todayISO > due) };
     });
+    all.forEach(function (e) { if (!counted(e) && e.who && (FINE[e.type] || e.type === 'deposit')) log.push(e); });
     var cashIn = 0, cashOut = 0, purchases = [];
     events.forEach(function (e) {
       if (e.type === 'deposit') cashIn += cents(e.amount);
-      if (e.type === 'purchase') { cashOut += cents(e.amount); purchases.push(e); }
+      if (e.type === 'purchase') cashOut += cents(e.amount);
     });
+    all.forEach(function (e) { if (e.type === 'purchase') purchases.push(e); });
+    purchases.sort(order);
     log.sort(order);
-    return { people: people, cash: cashIn - cashOut, cashIn: cashIn, cashOut: cashOut, purchases: purchases.reverse(), log: log.reverse() };
+    var claims = (data.claims || []).filter(function (c) { return c.status === 'open' || c.status === 'confirmed'; });
+    claims.sort(function (a, b) { var ka = a.deadline || a.opened, kb = b.deadline || b.opened; return ka < kb ? -1 : ka > kb ? 1 : 0; });
+    return { people: people, cash: cashIn - cashOut, cashIn: cashIn, cashOut: cashOut, purchases: purchases.reverse(), log: log.reverse(), claims: claims };
   }
 
   // белый при балансе ≥ 0, к −10 € — красный
@@ -88,7 +97,12 @@
       balance: 'Баланс', start: 'Старт', fines: 'Штрафы', deposits: 'Пополнения', bonuses: 'Бонусы',
       kind: { fine: 'штраф', microwave: 'микроволновка', deposit: 'пополнение', bonus: 'бонус' }, bonusText: 'Бонус месяца',
       flow: function (a, b) { return 'пришло ' + a + ' · потрачено ' + b; },
-      demoOn: 'Показать настоящее табло', demoOff: 'Показать пример'
+      demoOn: 'Показать настоящее табло', demoOff: 'Показать пример',
+      claude: 'Клод', status: { disputed: 'оспаривается', cancelled: 'отменено' }, receipt: 'чек',
+      zones: { k: 'кухня', t: 'туалет', c: 'коридор', b: 'ванная' }, day: 'д',
+      unknown: 'виновный не назван', fineIn: function (t) { return 'штраф через ' + t; },
+      fineRun: function (d) { return 'штраф идёт с ' + d; }, waiting: 'ждём второе фото или признание',
+      paused: 'оспаривается — срок стоит', opened: function (d) { return 'открыта ' + d; }
     },
     en: {
       dec: '.', rule: '§ ', plus: 'in plus',
@@ -96,7 +110,12 @@
       balance: 'Balance', start: 'Start', fines: 'Fines', deposits: 'Top-ups', bonuses: 'Bonuses',
       kind: { fine: 'fine', microwave: 'microwave', deposit: 'top-up', bonus: 'bonus' }, bonusText: 'Monthly bonus',
       flow: function (a, b) { return 'in ' + a + ' · spent ' + b; },
-      demoOn: 'Show the real board', demoOff: 'Show example'
+      demoOn: 'Show the real board', demoOff: 'Show example',
+      claude: 'Claude', status: { disputed: 'disputed', cancelled: 'cancelled' }, receipt: 'receipt',
+      zones: { k: 'kitchen', t: 'toilet', c: 'hallway', b: 'bathroom' }, day: 'd',
+      unknown: 'nobody admitted yet', fineIn: function (t) { return 'fine in ' + t; },
+      fineRun: function (d) { return 'fine running since ' + d; }, waiting: 'waiting for a second photo or an admission',
+      paused: 'disputed — the deadline is paused', opened: function (d) { return 'opened ' + d; }
     },
     ps: {
       dec: '.', rule: '§ ', plus: 'مثبت',
@@ -104,7 +123,12 @@
       balance: 'بیلانس', start: 'پیل', fines: 'جریمې', deposits: 'زیاتې شوې پیسې', bonuses: 'بونسونه',
       kind: { fine: 'جریمه', microwave: 'مایکروویو', deposit: 'پیسې زیاتول', bonus: 'بونس' }, bonusText: 'د میاشتې بونس',
       flow: function (a, b) { return 'راغلي ' + a + ' · لګول شوي ' + b; },
-      demoOn: 'ریښتینی حساب وښایاست', demoOff: 'بېلګه وښایاست'
+      demoOn: 'ریښتینی حساب وښایاست', demoOff: 'بېلګه وښایاست',
+      claude: 'کلاوډ', status: { disputed: 'اعتراض شوی', cancelled: 'لغوه شوی' }, receipt: 'رسید',
+      zones: { k: 'پخلنځی', t: 'تشناب', c: 'دهلېز', b: 'حمام' }, day: 'ورځ',
+      unknown: 'مسؤل لا نه دی معلوم', fineIn: function (t) { return 'تر جریمې پورې ' + t; },
+      fineRun: function (d) { return 'له ' + d + ' راهیسې جریمه روانه ده'; }, waiting: 'دویم عکس یا اعتراف ته انتظار',
+      paused: 'اعتراض شوی — موده ودرول شوه', opened: function (d) { return 'ثبت شوی ' + d; }
     }
   }[LANG];
 
@@ -120,7 +144,45 @@
   function todayISO() { var t = new Date(); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 
-  var state = { data: null, who: null };
+  var state = { data: null, who: null, claims: [] };
+
+  function byText(e, byId) {
+    if (!e.by) return '';
+    return ' · ✎ ' + (e.by === 'claude' ? S.claude : (nameOf(byId[e.by]) || e.by));
+  }
+  function localISO(s) { return s ? s.replace(' ', 'T') : s; }        // «2026-12-06T20:10:00» — местное время квартиры
+  function shortDT(s) { var d = s.slice(0, 10), t = s.slice(11, 16); return fullDate(d).slice(0, 5) + ' ' + t; }
+  function left(ms) {
+    var s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600),
+        m = Math.floor(s % 3600 / 60), x = s % 60, p = function (n) { return String(n).padStart(2, '0'); };
+    return d ? d + ' ' + S.day + ' ' + h + ':' + p(m) : h + ':' + p(m) + ':' + p(x);
+  }
+  function timerText(c) {
+    if (c.disputed) return { t: S.paused, cls: 'wait' };
+    if (!c.deadline) return { t: S.waiting, cls: 'wait' };
+    var ms = new Date(localISO(c.deadline)).getTime() - Date.now();
+    return ms > 0 ? { t: S.fineIn(left(ms)), cls: '' } : { t: S.fineRun(shortDT(c.deadline)), cls: 'late' };
+  }
+  function renderClaims(claims, byId) {
+    var box = document.getElementById('claims'), block = document.getElementById('claims-block');
+    if (!box || !block) return;
+    block.hidden = claims.length === 0; box.textContent = ''; state.claims = [];
+    claims.forEach(function (c) {
+      var row = el('div', 'lrow');
+      var what = el('div', 'lmain');
+      what.appendChild(document.createTextNode((txt(c.what) || c.kind) + (c.kind === 'zone' && S.zones[c.zone] ? ' — ' + S.zones[c.zone] : '') + ' '));
+      if (c.rule) { var a = el('a', 'ref', S.rule + c.rule); a.href = ruleHref(c.rule); what.appendChild(a); }
+      row.appendChild(what);
+      var tm = el('div', 'lamt timer'); row.appendChild(tm);
+      row.appendChild(el('div', 'lmeta', (c.who ? nameOf(byId[c.who]) : S.unknown) + ' · ' + S.opened(shortDT(c.opened)) + byText(c, byId)));
+      box.appendChild(row);
+      state.claims.push({ c: c, node: tm });
+    });
+    tickClaims();
+  }
+  function tickClaims() {
+    state.claims.forEach(function (x) { var r = timerText(x.c); x.node.textContent = r.t; x.node.className = 'lamt timer' + (r.cls ? ' ' + r.cls : ''); });
+  }
 
   function card(p) {
     var c = el('button', 'pcard'); c.type = 'button';
@@ -177,10 +239,15 @@
     b.purchases.forEach(function (e) {
       var tr = el('tr');
       tr.appendChild(el('td', 'when', fullDate(e.date)));
-      tr.appendChild(el('td', null, txt(e.what)));
+      var wtd = el('td', null, txt(e.what));
+      if (e.status) { tr.className = e.status === 'cancelled' ? 'off' : 'wait'; wtd.appendChild(el('span', 'chip st', S.status[e.status] || e.status)); }
+      if (e.receipt) { var ra = el('a', 'ref', ' ' + S.receipt); ra.href = e.receipt; ra.target = '_blank'; ra.rel = 'noopener'; wtd.appendChild(ra); }
+      tr.appendChild(wtd);
       tr.appendChild(el('td', 'money amt', money(-cents(e.amount))));
       pb.appendChild(tr);
     });
+
+    renderClaims(b.claims.filter(function (c) { return !state.who || c.who === state.who; }), byId);
 
     var rows = b.log.filter(function (e) { return !state.who || e.who === state.who; });
     var body = document.getElementById('log'); body.textContent = '';
@@ -197,7 +264,10 @@
       row.appendChild(what);
       var plus = e.type === 'deposit' || e.type === 'bonus';
       row.appendChild(el('div', 'lamt' + (plus ? ' plus' : ''), money(plus ? cents(e.amount) : -cents(e.amount), true)));
-      row.appendChild(el('div', 'lmeta', fullDate(e.date, e.time) + (state.who ? '' : ' · ' + nameOf(byId[e.who]))));
+      if (e.status) { row.classList.add(e.status === 'cancelled' ? 'off' : 'wait'); what.appendChild(el('span', 'chip st', S.status[e.status] || e.status)); }
+      var meta = el('div', 'lmeta', fullDate(e.date, e.time) + (state.who ? '' : ' · ' + nameOf(byId[e.who])) + byText(e, byId));
+      if (e.receipt) { var r = el('a', 'ref', ' · ' + S.receipt); r.href = e.receipt; r.target = '_blank'; r.rel = 'noopener'; meta.appendChild(r); }
+      row.appendChild(meta);
       body.appendChild(row);
     });
 
@@ -207,7 +277,7 @@
     document.getElementById('filter-clear').addEventListener('click', function () { state.who = null; render(); });
     fetch(ROOT + 'data.json', { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) { state.data = d; render(); })
+      .then(function (d) { state.data = d; render(); setInterval(function () { if (state.claims.length) tickClaims(); }, 1000); })
       .catch(function () { document.getElementById('load-error').hidden = false; });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
