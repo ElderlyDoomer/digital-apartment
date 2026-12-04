@@ -1,7 +1,8 @@
 // Табло на трёх языках: баланс каждого жильца, журнал (общий и по человеку), касса со списком покупок.
 // Правила (раздел 6): старт 5 €, 1-го числа +1 € бонусом (бонусами выше 5 € не поднимается),
 // штрафы списываются, пополнения добавляются; минус — пополнить до нуля за 7 суток.
-// Отменённые и оспариваемые записи видны в журнале, но в баланс и кассу не идут (как в учётчике, rules.balances).
+// Отменённые и оспариваемые записи видны в журнале, но в баланс и кассу не идут (как в учётчике, rules.balances);
+// оспариваемое — жёлтым: плашка, участок на полосе баланса, строка в цифрах карточки (его слово 04.12 22:2x).
 // Претензии с таймером — открытые (open) и подтверждённые (confirmed).
 (function () {
   'use strict';
@@ -60,7 +61,14 @@
         if (bal >= 0) negSince = null;
       });
       var due = negSince ? addDays(negSince, 7) : null;
-      return { id: id, person: person, balance: bal, start: start, fines: fines, deposits: deposits, bonuses: bonuses, due: due, overdue: !!(due && todayISO > due) };
+      // оспариваемое: в баланс не идёт, на полосе — жёлтый участок от баланса до «баланс с оспариваемым»
+      var pending = 0, disputed = 0;
+      all.forEach(function (e) {
+        if (e.status !== 'disputed' || e.who !== id) return;
+        if (FINE[e.type]) { pending -= cents(e.amount); disputed += cents(e.amount); }
+        else if (e.type === 'deposit') pending += cents(e.amount);
+      });
+      return { id: id, person: person, balance: bal, start: start, fines: fines, deposits: deposits, bonuses: bonuses, due: due, overdue: !!(due && todayISO > due), pending: pending, disputed: disputed };
     });
     all.forEach(function (e) { if (!counted(e) && e.who && (FINE[e.type] || e.type === 'deposit')) log.push(e); });
     var cashIn = 0, cashOut = 0, purchases = [];
@@ -98,7 +106,7 @@
       kind: { fine: 'штраф', microwave: 'микроволновка', deposit: 'пополнение', bonus: 'бонус' }, bonusText: 'Бонус месяца',
       flow: function (a, b) { return 'пришло ' + a + ' · потрачено ' + b; },
       demoOn: 'Показать настоящее табло', demoOff: 'Показать пример',
-      claude: 'Клод', status: { disputed: 'оспаривается', cancelled: 'отменено' }, receipt: 'чек',
+      claude: 'Клод', status: { disputed: 'оспаривается', cancelled: 'отменено' }, receipt: 'чек', disputedRow: 'Оспаривается',
       zones: { k: 'кухня', t: 'туалет', c: 'коридор', b: 'ванная' }, day: 'д',
       unknown: 'виновный не назван', fineIn: function (t) { return 'штраф через ' + t; },
       fineRun: function (d) { return 'штраф идёт с ' + d; }, waiting: 'ждём второе фото или признание',
@@ -111,7 +119,7 @@
       kind: { fine: 'fine', microwave: 'microwave', deposit: 'top-up', bonus: 'bonus' }, bonusText: 'Monthly bonus',
       flow: function (a, b) { return 'in ' + a + ' · spent ' + b; },
       demoOn: 'Show the real board', demoOff: 'Show example',
-      claude: 'Claude', status: { disputed: 'disputed', cancelled: 'cancelled' }, receipt: 'receipt',
+      claude: 'Claude', status: { disputed: 'disputed', cancelled: 'cancelled' }, receipt: 'receipt', disputedRow: 'Disputed',
       zones: { k: 'kitchen', t: 'toilet', c: 'hallway', b: 'bathroom' }, day: 'd',
       unknown: 'nobody admitted yet', fineIn: function (t) { return 'fine in ' + t; },
       fineRun: function (d) { return 'fine running since ' + d; }, waiting: 'waiting for a second photo or an admission',
@@ -124,7 +132,7 @@
       kind: { fine: 'جریمه', microwave: 'مایکروویو', deposit: 'پیسې زیاتول', bonus: 'بونس' }, bonusText: 'د میاشتې بونس',
       flow: function (a, b) { return 'راغلي ' + a + ' · لګول شوي ' + b; },
       demoOn: 'ریښتینی حساب وښایاست', demoOff: 'بېلګه وښایاست',
-      claude: 'کلاوډ', status: { disputed: 'اعتراض شوی', cancelled: 'لغوه شوی' }, receipt: 'رسید',
+      claude: 'کلاوډ', status: { disputed: 'اعتراض شوی', cancelled: 'لغوه شوی' }, receipt: 'رسید', disputedRow: 'اعتراض شوی',
       zones: { k: 'پخلنځی', t: 'تشناب', c: 'دهلېز', b: 'حمام' }, day: 'ورځ',
       unknown: 'مسؤل لا نه دی معلوم', fineIn: function (t) { return 'تر جریمې پورې ' + t; },
       fineRun: function (d) { return 'له ' + d + ' راهیسې جریمه روانه ده'; }, waiting: 'دویم عکس یا اعتراف ته انتظار',
@@ -158,7 +166,7 @@
     return d ? d + ' ' + S.day + ' ' + h + ':' + p(m) : h + ':' + p(m) + ':' + p(x);
   }
   function timerText(c) {
-    if (c.disputed) return { t: S.paused, cls: 'wait' };
+    if (c.disputed) return { t: S.paused, cls: 'disputed' };
     if (!c.deadline) return { t: S.waiting, cls: 'wait' };
     var ms = new Date(localISO(c.deadline)).getTime() - Date.now();
     return ms > 0 ? { t: S.fineIn(left(ms)), cls: '' } : { t: S.fineRun(shortDT(c.deadline)), cls: 'late' };
@@ -211,14 +219,23 @@
     fill.style.left = (p.balance >= 0 ? 50 : 50 - w) + '%';
     fill.style.width = w + '%';
     fill.style.background = balanceColor(p.balance);
-    bar.appendChild(fill); bar.appendChild(el('div', 'bzero'));
+    bar.appendChild(fill);
+    if (p.pending) {
+      var pos = function (c) { return 50 + Math.max(-1, Math.min(1, c / 1000)) * 50; };
+      var a = pos(p.balance), z = pos(p.balance + p.pending);
+      var pend = el('div', 'bpend'); pend.style.left = Math.min(a, z) + '%'; pend.style.width = Math.abs(a - z) + '%';
+      bar.appendChild(pend);
+    }
+    bar.appendChild(el('div', 'bzero'));
     c.appendChild(bar);
     var sc = el('div', 'bscale'); sc.appendChild(el('span', null, '−10 €')); sc.appendChild(el('span', null, '0')); sc.appendChild(el('span', null, '+10 €'));
     c.appendChild(sc);
 
     var dl = el('dl', 'facts');
-    [[S.start, money(p.start)], [S.fines, p.fines ? money(-p.fines) : '0 €'], [S.deposits, money(p.deposits, true)], [S.bonuses, money(p.bonuses, true)]].forEach(function (r) {
-      var row = el('div'); row.appendChild(el('dt', null, r[0])); row.appendChild(el('dd', null, r[1])); dl.appendChild(row);
+    var facts = [[S.start, money(p.start)], [S.fines, p.fines ? money(-p.fines) : '0 €'], [S.deposits, money(p.deposits, true)], [S.bonuses, money(p.bonuses, true)]];
+    if (p.disputed) facts.push([S.disputedRow, money(-p.disputed), 'pend']);
+    facts.forEach(function (r) {
+      var row = el('div'); row.appendChild(el('dt', null, r[0])); row.appendChild(el('dd', r[2] || null, r[1])); dl.appendChild(row);
     });
     c.appendChild(dl);
     return c;
@@ -240,7 +257,7 @@
       var tr = el('tr');
       tr.appendChild(el('td', 'when', fullDate(e.date)));
       var wtd = el('td', null, txt(e.what));
-      if (e.status) { tr.className = e.status === 'cancelled' ? 'off' : 'wait'; wtd.appendChild(el('span', 'chip st', S.status[e.status] || e.status)); }
+      if (e.status) { tr.className = e.status === 'cancelled' ? 'off' : 'wait'; wtd.appendChild(el('span', 'chip st ' + e.status, S.status[e.status] || e.status)); }
       if (e.receipt) { var ra = el('a', 'ref', ' ' + S.receipt); ra.href = e.receipt; ra.target = '_blank'; ra.rel = 'noopener'; wtd.appendChild(ra); }
       tr.appendChild(wtd);
       tr.appendChild(el('td', 'money amt', money(-cents(e.amount))));
@@ -264,7 +281,7 @@
       row.appendChild(what);
       var plus = e.type === 'deposit' || e.type === 'bonus';
       row.appendChild(el('div', 'lamt' + (plus ? ' plus' : ''), money(plus ? cents(e.amount) : -cents(e.amount), true)));
-      if (e.status) { row.classList.add(e.status === 'cancelled' ? 'off' : 'wait'); what.appendChild(el('span', 'chip st', S.status[e.status] || e.status)); }
+      if (e.status) { row.classList.add(e.status === 'cancelled' ? 'off' : 'wait'); what.appendChild(el('span', 'chip st ' + e.status, S.status[e.status] || e.status)); }
       var meta = el('div', 'lmeta', fullDate(e.date, e.time) + (state.who ? '' : ' · ' + nameOf(byId[e.who])) + byText(e, byId));
       if (e.receipt) { var r = el('a', 'ref', ' · ' + S.receipt); r.href = e.receipt; r.target = '_blank'; r.rel = 'noopener'; meta.appendChild(r); }
       row.appendChild(meta);

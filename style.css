@@ -15,6 +15,8 @@
   --green-bg: rgba(74, 222, 128, .16);
   --red: #F87171;
   --red-bg: rgba(248, 113, 113, .16);
+  --yellow: #FACC15;
+  --yellow-bg: rgba(250, 204, 21, .16);
   --font-display: "Manrope", "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -246,8 +248,12 @@ td.when { font-family: var(--font-mono); white-space: nowrap; font-size: .82rem;
 
 /* табло: отменённые и оспариваемые записи, кто внёс, таймер претензий */
 .lrow.off .lmain, .lrow.off .lamt, tr.off td { text-decoration: line-through; color: var(--faint); }
-.lrow.wait .lamt, tr.wait .amt { color: var(--faint); }
+.lrow.wait .lamt, tr.wait .amt { color: var(--yellow); }
 .chip.st { margin-inline-start: 6px; text-decoration: none; display: inline-block; }
 .timer { color: var(--red); font-size: .9rem; text-align: end; white-space: normal; max-width: 15ch; }
 .timer.wait { color: var(--muted); }
 .timer.late { color: var(--bg); background: var(--red); border-radius: 6px; padding: 1px 6px; font-weight: 700; }
+.chip.st.disputed { color: var(--yellow); border-color: var(--yellow); }
+.timer.disputed { color: var(--yellow); }
+.bpend { position: absolute; top: 0; bottom: 0; background: var(--yellow); }
+.facts dd.pend { color: var(--yellow); }
