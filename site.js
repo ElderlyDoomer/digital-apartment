@@ -77,7 +77,8 @@
     var plan = el('div', 'plan');
     ZONES.forEach(function (z) {
       // нет записи за неделю — серый «нет отметки»; запись есть — зелёный «сдано» или красный «не сдано»
-      var st = !isNow ? 'fut' : !statuses ? 'none' : statuses[z.key] ? 'ok' : 'bad';
+      var mark = statuses ? statuses[z.key] : undefined; // true — сдано, false — не сдано, нет ключа — нет отметки
+      var st = !isNow ? 'fut' : mark === true ? 'ok' : mark === false ? 'bad' : 'none';
       var box = el('div', 'zone ' + z.cls + (st === 'ok' || st === 'bad' ? ' ' + st : ''));
       box.appendChild(el('b', null, S.zones[z.key]));
       box.appendChild(el('span', 'who', nameOf(data, w.who[z.key])));
