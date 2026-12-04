@@ -240,3 +240,6 @@ td.when { font-family: var(--font-mono); white-space: nowrap; font-size: .82rem;
 .cal-now { font-family: var(--font-mono); font-size: .76rem; color: var(--muted); }
 .nowline { position: absolute; top: 3px; bottom: 3px; width: 2px; margin-inline-start: -1px; border-radius: 2px; background: var(--white); box-shadow: 0 0 0 1px rgba(0, 0, 0, .35), 0 0 6px rgba(255, 255, 255, .6); pointer-events: none; }
 [dir="rtl"] .cal-now { unicode-bidi: plaintext; }
+/* пушту: буквы арабского письма должны сливаться — без разрядки, арабские глифы шрифтом Noto */
+[dir="rtl"] { --font-mono: "JetBrains Mono", "Noto Sans Arabic", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+[dir="rtl"] h1, [dir="rtl"] .zone .st, [dir="rtl"] .subhead, [dir="rtl"] th { letter-spacing: 0; }
