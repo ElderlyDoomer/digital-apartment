@@ -16,7 +16,9 @@
       months: ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'],
       dows: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'],
       rule: 'Пункт', close: 'Закрыть', open: 'Открыть в правилах →',
-      demoOn: 'Показать настоящие отметки', demoOff: 'Показать пример', fail: 'Не удалось загрузить график.'
+      fail: 'Не удалось загрузить график.', nowLabel: 'сейчас',
+      cleaningNow: function (d) { return 'идёт уборка, до пн ' + d + ' 23:59'; },
+      nextCleaning: function (d) { return 'уборка с вс ' + d + ' 00:01'; }
     },
     en: {
       thisWeek: 'This week', nextWeek: 'Next week', week: 'week', A: 'A', B: 'B',
@@ -25,7 +27,9 @@
       months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
       dows: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
       rule: 'Rule', close: 'Close', open: 'Open in the rules →',
-      demoOn: 'Show real marks', demoOff: 'Show example', fail: 'Could not load the schedule.'
+      fail: 'Could not load the schedule.', nowLabel: 'now',
+      cleaningNow: function (d) { return 'cleaning time, until Mon ' + d + ' 23:59'; },
+      nextCleaning: function (d) { return 'next cleaning from Sun ' + d + ' 00:01'; }
     },
     ps: {
       thisWeek: 'دا اونۍ', nextWeek: 'راتلونکې اونۍ', week: 'اونۍ', A: 'الف', B: 'ب',
@@ -34,7 +38,9 @@
       months: ['جنوري', 'فبروري', 'مارچ', 'اپرېل', 'می', 'جون', 'جولای', 'اګست', 'سپتمبر', 'اکتوبر', 'نومبر', 'دسمبر'],
       dows: ['یک', 'دو', 'درې', 'څلور', 'پنځه', 'جمعه', 'شنبه'],
       rule: 'بند', close: 'بندول', open: 'په مقرراتو کې یې پرانیزئ ←',
-      demoOn: 'ریښتینې نښې وښایاست', demoOff: 'بېلګه وښایاست', fail: 'مهال‌وېش پورته نه شو.'
+      fail: 'مهال‌وېش پورته نه شو.', nowLabel: 'اوس',
+      cleaningNow: function (d) { return 'د پاکولو وخت دی، تر دوشنبې ' + d + ' 23:59 پورې'; },
+      nextCleaning: function (d) { return 'راتلونکی پاکول له یکشنبې ' + d + ' 00:01'; }
     }
   }[LANG] || null;
   var S = T || null;
@@ -97,6 +103,14 @@
   }
 
   // ---------- Главная: календарь ----------
+  function hhmm(d) { return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+  // Окно уборки: воскресенье 00:01 — понедельник 23:59
+  function nowText(now) {
+    var day = now.getDay(), mins = now.getHours() * 60 + now.getMinutes(), sun = sundayOf(now);
+    if ((day === 0 && mins >= 1) || day === 1) return S.nowLabel + ' ' + hhmm(now) + ' · ' + S.cleaningNow(fullDate(addDays(sun, 1)));
+    return S.nowLabel + ' ' + hhmm(now) + ' · ' + S.nextCleaning(fullDate(day === 0 ? sun : addDays(sun, 7)));
+  }
+
   function renderCalendar() {
     var box = document.getElementById('cal');
     if (!box) return;
@@ -107,6 +121,7 @@
     box.textContent = '';
     var head = el('div', 'cal-head');
     head.appendChild(el('strong', null, S.months[today.getMonth()] + ' ' + today.getFullYear()));
+    head.appendChild(el('span', 'cal-now', nowText(today)));
     box.appendChild(head);
     var grid = el('div', 'cal-grid');
     S.dows.forEach(function (d) { grid.appendChild(el('div', 'cal-dow', d)); });
@@ -118,7 +133,15 @@
         if (d.getMonth() !== today.getMonth()) cls += ' other';
         if (i < 2) cls += ' clean';
         if (iso(d) === iso(today)) cls += ' today';
-        row.appendChild(el('div', cls, String(d.getDate())));
+        var cell = el('div', cls, String(d.getDate()));
+        if (iso(d) === iso(today)) {
+          // черта «сейчас»: где мы внутри сегодняшнего дня (начало дня — у начала клетки)
+          var line = el('i', 'nowline');
+          line.style.insetInlineStart = (100 * (today.getHours() * 60 + today.getMinutes()) / 1440).toFixed(1) + '%';
+          line.title = hhmm(today);
+          cell.appendChild(line);
+        }
+        row.appendChild(cell);
       }
       grid.appendChild(row);
     }
@@ -128,6 +151,7 @@
   function startHome() {
     if (!document.getElementById('weeks')) return;
     renderCalendar();
+    setInterval(renderCalendar, 60000);
     fetch(ROOT + 'data.json', { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) { renderWeeks(d, d.cleaning || {}); })
@@ -173,7 +197,7 @@
       });
     }
     var go = el('a', 'btn sheet-go', S.open); go.href = href;
-    if (samePage) go.addEventListener('click', function (e) { e.preventDefault(); close(); reveal(clause); history.replaceState(null, '', href); });
+    if (samePage) go.addEventListener('click', function (e) { e.preventDefault(); close(); if (location.hash === href) reveal(clause); else location.hash = href; });
     sheet.appendChild(top); sheet.appendChild(body); sheet.appendChild(go);
     document.body.appendChild(back); document.body.appendChild(sheet);
     document.addEventListener('keydown', onKey);
@@ -204,6 +228,23 @@
     if (t) reveal(t);
   }
 
-  function start() { if (!S) return; startHome(); revealHash(); window.addEventListener('hashchange', revealHash); }
+  // ---------- Кнопка «Назад» ----------
+  // Внутри сайта — как браузерное «назад»; если сайт открыт прямо из чата и назад некуда — на главную своего языка.
+  function setupBack() {
+    var b = document.getElementById('back');
+    if (!b) return;
+    var fromSite = false, jumps = 0;
+    try { fromSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) { fromSite = false; }
+    var isHome = /(^|\/)(index\.html)?$/.test(location.pathname);
+    function update() { b.hidden = isHome && !fromSite && jumps === 0; }
+    window.addEventListener('hashchange', function () { jumps++; update(); });
+    b.addEventListener('click', function () {
+      if (jumps > 0 || fromSite) history.back();
+      else location.href = 'index.html';
+    });
+    update();
+  }
+
+  function start() { if (!S) return; setupBack(); startHome(); revealHash(); window.addEventListener('hashchange', revealHash); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
