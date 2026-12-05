@@ -97,7 +97,10 @@
     return 'rgb(' + Math.round(255 - 7 * t) + ',' + Math.round(255 - 142 * t) + ',' + Math.round(255 - 142 * t) + ')';
   }
 
-  if (typeof module !== 'undefined' && module.exports) module.exports = { computeBoard: computeBoard, balanceColor: balanceColor };
+  // ссылка в WhatsApp: с номером агента (открыт код-фразой, agent-lock.js) — сразу его чат, без номера — чат выбирают сами
+  function waLink(text, number) { return 'https://wa.me/' + (/^\d{8,15}$/.test(number || '') ? number : '') + '?text=' + encodeURIComponent(text); }
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = { computeBoard: computeBoard, balanceColor: balanceColor, waLink: waLink };
   if (typeof document === 'undefined') return;
 
   // ---------- страница ----------
@@ -123,7 +126,9 @@
       penClaim: function (id, what) { return 'Оспариваю претензию ' + id + ' (' + what + '). Почему: '; },
       nk: { claim: 'претензия против меня', soon: 'срок по претензии скоро', fine: 'мне начислен штраф', week: 'моя неделя уборки кончается без фото', minus: 'минус вот-вот станет платным', dispute: 'ответ по моему спору' },
       me: 'Я —', meNone: 'выбери себя', yes: 'да', no: 'нет', send: 'Отправить выбор агенту в WhatsApp',
-      notifyText: function (lines) { return 'Уведомления: ' + lines.join('; ') + '.'; }
+      notifyText: function (lines) { return 'Уведомления: ' + lines.join('; ') + '.'; },
+      key: 'Код-фраза', keyGo: 'Ввести', keyWait: 'Проверяю…', keyBad: 'Не та фраза — проверь и набери ещё раз',
+      keyOk: '✓ кнопки открывают чат агента', keyForget: 'забыть'
     },
     en: {
       dec: '.', rule: '§ ', plus: 'in plus',
@@ -142,7 +147,9 @@
       penClaim: function (id, what) { return 'I dispute complaint ' + id + ' (' + what + '). Why: '; },
       nk: { claim: 'a complaint against me', soon: 'a complaint deadline is near', fine: 'I got a fine', week: 'my cleaning week ends without photos', minus: 'my negative balance is about to cost money', dispute: 'an answer to my dispute' },
       me: 'I am', meNone: 'choose yourself', yes: 'yes', no: 'no', send: 'Send my choice to the agent on WhatsApp',
-      notifyText: function (lines) { return 'Notifications: ' + lines.join('; ') + '.'; }
+      notifyText: function (lines) { return 'Notifications: ' + lines.join('; ') + '.'; },
+      key: 'Code phrase', keyGo: 'Enter', keyWait: 'Checking…', keyBad: 'Wrong phrase — check it and type it again',
+      keyOk: '✓ buttons open the agent’s chat', keyForget: 'forget'
     },
     ps: {
       dec: '.', rule: '§ ', plus: 'مثبت',
@@ -161,7 +168,9 @@
       penClaim: function (id, what) { return 'پر شکایت ' + id + ' اعتراض لرم (' + what + '). ولې: '; },
       nk: { claim: 'زما پر ضد شکایت', soon: 'د شکایت موده نږدې ده', fine: 'ماته جریمه ولګېده', week: 'زما د پاکولو اونۍ بې عکسه پای ته رسېږي', minus: 'منفي بیلانس مې ژر پیسې غواړي', dispute: 'زما د اعتراض ځواب' },
       me: 'زه —', meNone: 'خپل نوم وټاکئ', yes: 'هو', no: 'نه', send: 'خپله ټاکنه اجنټ ته په واټساپ کې ولېږئ',
-      notifyText: function (lines) { return 'خبرتیاوې: ' + lines.join('؛ ') + '.'; }
+      notifyText: function (lines) { return 'خبرتیاوې: ' + lines.join('؛ ') + '.'; },
+      key: 'رمزي جمله', keyGo: 'تایید', keyWait: 'کتل کېږي…', keyBad: 'جمله سمه نه ده — وګورئ او بیا یې ولیکئ',
+      keyOk: '✓ تڼۍ د اجنټ چټ خلاصوي', keyForget: 'هېر یې کړئ'
     }
   }[LANG];
 
@@ -180,9 +189,10 @@
   var state = { data: null, who: null, claims: [] };
 
   var NK = ['claim', 'soon', 'fine', 'week', 'minus', 'dispute'];
-  function waLink(text) { return 'https://wa.me/?text=' + encodeURIComponent(text); }
+  var AGENT = window.DAAgent || null;                                 // agent-lock.js; нет его — всё по-старому
+  function agentNumber() { return AGENT ? AGENT.number() : ''; }
   function pen(text) {
-    var a = el('a', 'pen', '✎ ' + S.penShort); a.href = waLink(text); a.target = '_blank'; a.rel = 'noopener';
+    var a = el('a', 'pen', '✎ ' + S.penShort); a.href = waLink(text, agentNumber()); a.target = '_blank'; a.rel = 'noopener';
     a.title = S.pen; a.setAttribute('aria-label', S.pen); return a;
   }
   function thread(e, byId) {
@@ -238,6 +248,7 @@
     var sel = el('select'); sel.appendChild(el('option', null, S.meNone)).value = '';
     (data.people || []).forEach(function (p) { var o = el('option', null, nameOf(p)); o.value = p.id; sel.appendChild(o); });
     sel.value = me || ''; row.appendChild(sel); box.appendChild(row);
+    var key = keyRow(data); if (key) box.appendChild(key);
     var off = ((data.notify || {})[me] || {}).off || [];
     var list = el('div', 'nlist'), boxes = {};
     NK.forEach(function (k) {
@@ -246,10 +257,41 @@
     });
     box.appendChild(list);
     var go = el('a', 'btn nsend', S.send); go.target = '_blank'; go.rel = 'noopener';
-    var upd = function () { go.href = waLink(S.notifyText(NK.map(function (k) { return S.nk[k] + ' — ' + (boxes[k].checked ? S.yes : S.no); }))); };
+    var upd = function () { go.href = waLink(S.notifyText(NK.map(function (k) { return S.nk[k] + ' — ' + (boxes[k].checked ? S.yes : S.no); })), agentNumber()); };
     NK.forEach(function (k) { boxes[k].addEventListener('change', upd); });
     sel.addEventListener('change', function () { try { localStorage.setItem('da-me', sel.value); } catch (e) {} renderNotify(data); });
     upd(); box.appendChild(go);
+  }
+  // код-фраза: верная — кнопки WhatsApp открывают чат агента (номер из agent.json); поле есть, только если есть agent.json
+  function keyRow(data) {
+    var st = AGENT ? AGENT.status() : 'off';
+    if (st === 'off') return null;
+    var row;
+    if (st === 'open') {
+      row = el('div', 'nkey ok', S.keyOk + ' · ');
+      var fg = el('button', 'nkey-forget', S.keyForget); fg.type = 'button';
+      fg.addEventListener('click', function () { AGENT.forget(); render(); renderNotify(data); });
+      row.appendChild(fg);
+      return row;
+    }
+    row = el('form', 'nkey');
+    var lab = el('label', null, S.key + ' ');
+    var inp = el('input'); inp.type = 'text'; inp.autocomplete = 'off'; inp.spellcheck = false;
+    inp.setAttribute('autocapitalize', 'none'); inp.setAttribute('autocorrect', 'off'); inp.setAttribute('enterkeyhint', 'done');
+    lab.appendChild(inp); row.appendChild(lab);
+    var go = el('button', 'btn', S.keyGo); go.type = 'submit'; row.appendChild(go);
+    var msg = el('span', 'nkey-msg'); msg.setAttribute('role', 'status'); row.appendChild(msg);
+    row.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (!inp.value.trim() || go.disabled) return;
+      go.disabled = true; msg.className = 'nkey-msg'; msg.textContent = S.keyWait;
+      AGENT.unlock(inp.value).then(function (ok) {
+        go.disabled = false;
+        if (ok) { render(); renderNotify(data); return; }
+        msg.className = 'nkey-msg bad'; msg.textContent = S.keyBad; inp.select();
+      });
+    });
+    return row;
   }
   function tickClaims() {
     state.claims.forEach(function (x) { var r = timerText(x.c); x.node.textContent = r.t; x.node.className = 'lamt timer' + (r.cls ? ' ' + r.cls : ''); });
@@ -361,6 +403,7 @@
 
   function start() {
     document.getElementById('filter-clear').addEventListener('click', function () { state.who = null; render(); });
+    if (AGENT) AGENT.init(ROOT + 'agent.json').then(function () { if (AGENT.status() !== 'off' && state.data) { render(); renderNotify(state.data); } });
     fetch(ROOT + 'data.json', { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) { state.data = d; render(); renderNotify(d); setInterval(function () { if (state.claims.length) tickClaims(); }, 1000); })
