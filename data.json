@@ -79,7 +79,11 @@
    "note": "отменено вручную"
   }
  ],
- "cleaning": {},
+ "cleaning": {
+  "2026-12-06": {
+   "b": true
+  }
+ },
  "claims": [],
  "swaps": [],
  "absences": [],
@@ -117,5 +121,10 @@
    "iv": "pVilm+F0UTdLqGlL",
    "ct": "oOlWcKOynge6Jbw71WQ7LLYEYMpYoLw1eaCyUox7GxyBMZVXbGIg3lMWLeha3mogR1RnWP6C+lAPbFE4bfmqMfVZxNYnh5BUjX37RNQCXR6TS8Spa0DSU2PKwhq7AS+NqJFRr9vp31mXP6t9T/uzZiGFxnb+MJ0yvHnJV5IZ+7iLObEK4iITJekzlef/hThr9XzCX4YUgjV6bMc+k1AIjgv33r4lhlMCsQKW7pzO0uMlp2ed/yQvpdl6CrG6F358C1zoeH3STN2asXmFOM2B79lMKPsiHEHGBGOmYah43bB6Z2jPy56/LNt9d3vt8+zHW/rd0Tye4RvmY2NxyXvYhYqLIblZ0qBYT4vkkOmb4QU0ufl9Vn/oxsjdKHvJTAh3U+gYyKxJ/zdOEt/S2sRPKzos4QSWzocerZ5JHrlx2FLKFmdBouIknifgfMhKfgXgvYyniTt4trpGPLm643uqF1Zi9vupqGlyR32eaD7sishAhTMwLvS6T708+HJtdu1ZT/fiA/fE0YvqkFBc3tqEg+5ikq46/YnVXXgLMwgIEx00oY6Fi/QlugL0jF5bmYJcyPia8oiTPQey1wCcwURyuaVeBApnrFoMQ+5+1Dl6M/0kcnprJgE/YxUqttUbQiG9hoKzShyBkN1fOZ3MANg7tiaIancsv9NYpA99ZiPyVM+fuKnfW1KqJpMAN9RHdZaX"
   }
- ]
+ ],
+ "cleaningBy": {
+  "2026-12-06": {
+   "b": "denis"
+  }
+ }
 }
