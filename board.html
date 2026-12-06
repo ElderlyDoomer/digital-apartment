@@ -69,10 +69,12 @@
     </div>
   </section>
 
-  <section class="block" aria-labelledby="notify-h">
-    <div class="block-head"><h2 id="notify-h">Уведомления</h2><span>только по делу · от агента в личку WhatsApp</span></div>
-    <p class="nlead">Агент пишет тебе в личку WhatsApp только то, что касается тебя. Отметь, что присылать, и отправь выбор агенту — или просто напиши ему («не присылай про штрафы»). Оспорить запись — ✎&nbsp;у записи.</p>
-    <div class="notify" id="notify"></div>
+  <section class="block" aria-labelledby="agent-h" id="agent">
+    <a class="agent" id="agent-btn" href="index.html#settings">
+      <span class="agent-pic" id="agent-pic" role="img" aria-label="Агент онлайн"><img src="logo@2x.png" width="72" height="46" alt=""><img class="sleep" src="logo-sleep@2x.png" width="72" height="46" alt=""></span>
+      <span class="agent-tx"><strong id="agent-h">Написать ИИ-агенту</strong><small id="agent-sub">Нужен твой код — введи его в «Настройках» внизу главной</small></span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
   </section>
 
   <details>
@@ -89,6 +91,8 @@
 </main>
 <script src="site.js" charset="utf-8"></script>
 <script src="agent-lock.js" charset="utf-8"></script>
+<script src="me.js" charset="utf-8"></script>
+<script src="settings.js" charset="utf-8"></script>
 <script src="board.js" charset="utf-8"></script>
 </body>
 </html>
