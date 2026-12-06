@@ -1,7 +1,7 @@
 /* «Настройки» и «Написать ИИ-агенту» (задание 3, п. 9–10, его слово 06.12 05:4x) — вид; проверка личных кодов — договор window.DAMe.
    Главная (index.html) — внизу раскрывающиеся «Настройки» (<details id="settings">): поле своего кода → его настройки бота (тон, мат,
    подъёбки, стикеры, голосовые — только тем, кому их шлют, уведомления); «Сохранить» — WhatsApp агенту с готовым текстом (сервера нет:
-   человек сам жмёт «Отправить»). Табло (board.html) — кнопка «Написать ИИ-агенту» (#agent-btn): с кодом — чат агента, без кода —
+   человек сам жмёт «Отправить»). Каждая страница (главная, Табло, правила — его слово 06.12 08:0x: «должна быть на всех страницах») — кнопка «Написать ИИ-агенту» (#agent-btn): с кодом — чат агента, без кода —
    к «Настройкам» на главной (index.html#settings: site.js раскрывает и прокручивает, здесь — курсор в поле кода).
    Договор window.DAMe (на сайте — me.js, подключён перед этим файлом; в макете — maket.js с проверочными кодами):
      init()       → Promise: запомненный код проверить
@@ -22,7 +22,7 @@
   var NK = ['claim', 'soon', 'fine', 'week', 'minus', 'dispute'];
   var L = {
     ru: {
-      lead: 'У каждого жильца свой код — его даёт Денис. С кодом здесь твои настройки бота, а кнопка «Написать ИИ-агенту» на Табло открывает его чат.',
+      lead: 'У каждого жильца свой код — его даёт Денис. С кодом здесь твои настройки бота, а кнопка «Написать ИИ-агенту» — она на каждой странице — открывает его чат.',
       code: 'Твой код', go: 'Ввести', wait: 'Проверяю…', bad: 'Код не подошёл — проверь и набери ещё раз',
       you: function (n) { return '✓ Ты — ' + n; }, forget: 'забыть код',
       rows: { tone: 'Тон бота', swear: 'Мат', tease: 'Подъёбки', stickers: 'Стикеры', voice: 'Голосовые' },
@@ -40,7 +40,7 @@
       agentOpen: 'Откроется его чат в WhatsApp — опиши, что хочешь: оспорить, спросить, поменять'
     },
     en: {
-      lead: 'Each housemate has their own code — Denis gives it out. With your code you see your bot settings here, and “Message the AI agent” on the Board opens its chat.',
+      lead: 'Each housemate has their own code — Denis gives it out. With your code you see your bot settings here, and “Message the AI agent” — on every page — opens its chat.',
       code: 'Your code', go: 'Enter', wait: 'Checking…', bad: 'That code didn’t work — check it and type it again',
       you: function (n) { return '✓ You are ' + n; }, forget: 'forget code',
       rows: { tone: 'Bot’s tone', swear: 'Swearing', tease: 'Teasing', stickers: 'Stickers', voice: 'Voice messages' },
@@ -58,7 +58,7 @@
       agentOpen: 'Its WhatsApp chat opens — say what you want: dispute, ask, change something'
     },
     ps: {   // черновик — проверить обратным переводом (Research)
-      lead: 'هر اوسېدونکی خپل کوډ لري — دېنیس یې ورکوي. له کوډ سره دلته د بوټ خپل تنظیمات وینئ، او په حساب کې د «ای‌آی اجنټ ته ولیکئ» تڼۍ د هغه چټ خلاصوي.',
+      lead: 'هر اوسېدونکی خپل کوډ لري — دېنیس یې ورکوي. له کوډ سره دلته د بوټ خپل تنظیمات وینئ، او په هره پاڼه کې د «ای‌آی اجنټ ته ولیکئ» تڼۍ د هغه چټ خلاصوي.',
       code: 'ستاسو کوډ', go: 'تایید', wait: 'کتل کېږي…', bad: 'کوډ سم نه دی — وګورئ او بیا یې ولیکئ',
       you: function (n) { return '✓ تاسو — ' + n; }, forget: 'کوډ هېر کړئ',
       rows: { tone: 'د بوټ لهجه', swear: 'کنځل', tease: 'ټوکې', stickers: 'سټیکرونه', voice: 'غږیز پیغامونه' },
