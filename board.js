@@ -269,7 +269,8 @@
     c.appendChild(sc);
 
     var dl = el('dl', 'facts');
-    var facts = [[S.start, money(p.start)], [S.fines, p.fines ? money(-p.fines) : '0 €'], [S.deposits, money(p.deposits, true)], [S.bonuses, money(p.bonuses, true)]];
+    // «Старт» — одноразовая строка, не нужна: стартовые 5 € — бонусные, не из кассы; они — в «Бонусах» (его слово 06.12 08:4x)
+    var facts = [[S.fines, p.fines ? money(-p.fines) : '0 €'], [S.deposits, money(p.deposits, true)], [S.bonuses, money(p.start + p.bonuses, true)]];
     if (p.balance > 0) facts.push([S.bonusRow, money(p.bonusPart), 'bonus']);
     if (p.disputed) facts.push([S.disputedRow, money(-p.disputed), 'pend']);
     facts.forEach(function (r) {
