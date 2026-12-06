@@ -74,7 +74,9 @@
    "time": "05:11",
    "who": "denis",
    "amount": 1.0,
-   "by": "denis"
+   "by": "denis",
+   "status": "cancelled",
+   "note": "отменено вручную"
   }
  ],
  "cleaning": {},
