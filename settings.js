@@ -7,7 +7,11 @@
      init()       → Promise: запомненный код проверить
      status()     → 'off' (DAMe нет — поля нет, кнопка ведёт к «Настройкам») | 'locked' | 'open'
      me()         → { id, name: {ru, en, ps}, number: 'цифры', voice: true | false, prefs } | null
-                    prefs = { tone: 'calm' | 'harsh', swear: 0 | 1, tease: 0–2, stickers: 0–3, voice: 0–3, notify: ['claim', …] }
+                    prefs = { tone: 'calm' | 'harsh', swear: 0 | 1, tease: 0–2, stickers: 0–3, stickerLevel: 0–3, voice: 0–3,
+                              voiceLevel: 0–3, notify: ['claim', …] }
+                    stickers/voice — частота (0 выкл … 3 часто); *Level — «цензура» (его слово 06.12 18:1x): 0 чистые, 1 дерзкие,
+                    2 грязные, 3 самые жёсткие; строка уровня видна, только когда частота не «выкл»; у кого голосовых нет —
+                    строки «Цензура голосовых» нет совсем. Нет *Level в prefs (старый макет) — 0.
      unlock(код)  → Promise<true | false>: верно — код запомнен, me() — его
      forget()     — забыть код
      tag(prefs)   → метка для бота последней строкой письма «Сохранить» («⚙ DA v1 …», me.js); нет tag — письмо без метки
@@ -25,9 +29,10 @@
       lead: 'У каждого жильца свой код — его даёт Денис. С кодом здесь твои настройки бота, а кнопка «Написать ИИ-агенту» — она на каждой странице — открывает его чат.',
       code: 'Твой код', go: 'Ввести', wait: 'Проверяю…', bad: 'Код не подошёл — проверь и набери ещё раз',
       you: function (n) { return '✓ Ты — ' + n; }, forget: 'забыть код',
-      rows: { tone: 'Тон бота', swear: 'Мат', tease: 'Подъёбки', stickers: 'Стикеры', voice: 'Голосовые' },
+      rows: { tone: 'Тон бота', swear: 'Мат', tease: 'Подъёбки', stickers: 'Стикеры', stickerLevel: 'Цензура стикеров',
+              voice: 'Голосовые', voiceLevel: 'Цензура голосовых' },
       opts: { tone: { calm: 'спокойный', harsh: 'агрессивный' }, swear: ['нет', 'да'], tease: ['нет', 'иногда', 'часто'],
-              lvl: ['выкл', 'редко', 'иногда', 'часто'] },
+              lvl: ['выкл', 'редко', 'иногда', 'часто'], cens: ['чистые', 'дерзкие', 'грязные', 'жёсткие'] },
       voiceNo: 'агент шлёт их только Денису и Никите',
       nh: 'Уведомления в личку', nsub: 'что присылать',
       nk: { claim: 'претензия против меня', soon: 'срок по претензии скоро', fine: 'мне начислен штраф', week: 'моя неделя уборки кончается без фото', minus: 'минус вот-вот станет платным', dispute: 'ответ по моему спору' },
@@ -43,9 +48,10 @@
       lead: 'Each housemate has their own code — Denis gives it out. With your code you see your bot settings here, and “Message the AI agent” — on every page — opens its chat.',
       code: 'Your code', go: 'Enter', wait: 'Checking…', bad: 'That code didn’t work — check it and type it again',
       you: function (n) { return '✓ You are ' + n; }, forget: 'forget code',
-      rows: { tone: 'Bot’s tone', swear: 'Swearing', tease: 'Teasing', stickers: 'Stickers', voice: 'Voice messages' },
+      rows: { tone: 'Bot’s tone', swear: 'Swearing', tease: 'Teasing', stickers: 'Stickers', stickerLevel: 'Sticker content',
+              voice: 'Voice messages', voiceLevel: 'Voice content' },
       opts: { tone: { calm: 'calm', harsh: 'aggressive' }, swear: ['no', 'yes'], tease: ['none', 'sometimes', 'often'],
-              lvl: ['off', 'rarely', 'sometimes', 'often'] },
+              lvl: ['off', 'rarely', 'sometimes', 'often'], cens: ['clean', 'cheeky', 'dirty', 'hardcore'] },
       voiceNo: 'the agent sends them only to Denis and Nikita',
       nh: 'Private notifications', nsub: 'what to send',
       nk: { claim: 'a complaint against me', soon: 'a complaint deadline is near', fine: 'I got a fine', week: 'my cleaning week ends without photos', minus: 'my negative balance is about to cost money', dispute: 'an answer to my dispute' },
@@ -61,9 +67,10 @@
       lead: 'هر اوسېدونکی خپل کوډ لري — دېنیس یې ورکوي. له کوډ سره دلته د بوټ خپل تنظیمات وینئ، او په هره پاڼه کې د «ای‌آی اجنټ ته ولیکئ» تڼۍ د هغه چټ خلاصوي.',
       code: 'ستاسو کوډ', go: 'تایید', wait: 'کتل کېږي…', bad: 'کوډ سم نه دی — وګورئ او بیا یې ولیکئ',
       you: function (n) { return '✓ تاسو — ' + n; }, forget: 'کوډ هېر کړئ',
-      rows: { tone: 'د بوټ لهجه', swear: 'کنځل', tease: 'ټوکې', stickers: 'سټیکرونه', voice: 'غږیز پیغامونه' },
+      rows: { tone: 'د بوټ لهجه', swear: 'کنځل', tease: 'ټوکې', stickers: 'سټیکرونه', stickerLevel: 'د سټیکرونو کچه',
+              voice: 'غږیز پیغامونه', voiceLevel: 'د غږیزو پیغامونو کچه' },
       opts: { tone: { calm: 'ارام', harsh: 'تند' }, swear: ['نه', 'هو'], tease: ['نه', 'کله ناکله', 'ډېر'],
-              lvl: ['بند', 'لږ', 'کله ناکله', 'ډېر'] },
+              lvl: ['بند', 'لږ', 'کله ناکله', 'ډېر'], cens: ['پاک', 'شوخ', 'چټل', 'ډېر سخت'] },   // cens и *Level — черновик 06.12, носителем не проверен
       voiceNo: 'اجنټ یې یوازې دېنیس او نیکیتا ته لېږي',
       nh: 'شخصي خبرتیاوې', nsub: 'څه ولېږل شي',
       nk: { claim: 'زما پر ضد شکایت', soon: 'د شکایت موده نږدې ده', fine: 'ماته جریمه ولګېده', week: 'زما د پاکولو اونۍ بې عکسه پای ته رسېږي', minus: 'منفي بیلانس مې ژر پیسې غواړي', dispute: 'زما د اعتراض ځواب' },
@@ -146,14 +153,22 @@
   }
   function prefsForm(m) {
     var base = JSON.parse(JSON.stringify(m.prefs)), cur = JSON.parse(JSON.stringify(m.prefs));
+    [base, cur].forEach(function (p) {               // уровень «цензуры» 0–3; нет его (старый макет) — 0
+      ['stickerLevel', 'voiceLevel'].forEach(function (k) { p[k] = Math.min(3, Math.max(0, parseInt(p[k], 10) || 0)); });
+    });
+    var OF = { stickerLevel: 'stickers', voiceLevel: 'voice' };   // строка уровня → её частота: при «выкл» строки не видно
+    function shown(k) { return !OF[k] || +cur[OF[k]] > 0; }
     var list = el('div', 'set-list'), rows = {};
     function lvl(arr) { return arr.map(function (t, i) { return { v: i, t: t }; }); }
     var spec = [
       ['tone', [{ v: 'calm', t: T.opts.tone.calm }, { v: 'harsh', t: T.opts.tone.harsh }]],
-      ['swear', lvl(T.opts.swear)], ['tease', lvl(T.opts.tease)], ['stickers', lvl(T.opts.lvl)], ['voice', lvl(T.opts.lvl)]
+      ['swear', lvl(T.opts.swear)], ['tease', lvl(T.opts.tease)], ['stickers', lvl(T.opts.lvl)], ['stickerLevel', lvl(T.opts.cens)],
+      ['voice', lvl(T.opts.lvl)], ['voiceLevel', lvl(T.opts.cens)]
     ];
     spec.forEach(function (s) {
-      var k = s[0], row = el('div', 'set-row'); rows[k] = row;
+      var k = s[0];
+      if (k === 'voiceLevel' && !m.voice) return;   // голосовых нет — и строки их цензуры нет
+      var row = el('div', 'set-row'); rows[k] = row;
       row.appendChild(el('span', 'set-name', T.rows[k]));
       if (k === 'voice' && !m.voice) { row.classList.add('na'); row.appendChild(el('span', 'set-na', T.voiceNo)); }
       else row.appendChild(seg(k, s[1], cur[k], function (v) { cur[k] = v; upd(); }));
@@ -177,14 +192,19 @@
       var o = T.opts, lines = [
         T.rows.tone.toLowerCase() + ' — ' + o.tone[cur.tone], T.rows.swear.toLowerCase() + ' — ' + o.swear[cur.swear],
         T.rows.tease.toLowerCase() + ' — ' + o.tease[cur.tease], T.rows.stickers.toLowerCase() + ' — ' + o.lvl[cur.stickers]];
+      if (shown('stickerLevel')) lines.push(T.rows.stickerLevel.toLowerCase() + ' — ' + o.cens[cur.stickerLevel]);
       if (m.voice) lines.push(T.rows.voice.toLowerCase() + ' — ' + o.lvl[cur.voice]);
+      if (m.voice && shown('voiceLevel')) lines.push(T.rows.voiceLevel.toLowerCase() + ' — ' + o.cens[cur.voiceLevel]);
       lines.push(T.nwa + NK.map(function (k) { return T.nk[k] + ' — ' + (cur.notify.indexOf(k) >= 0 ? T.yes : T.no); }).join(', '));
       var tag = ME.tag ? ME.tag(cur) : '';           // последней строкой — метка для бота (me.js; договор с ботом)
       return T.wa(nameOf(m), lines) + (tag ? '\n\n' + tag : '');
     }
     function upd() {
       var dirty = false;
-      Object.keys(rows).forEach(function (k) { var c = String(cur[k]) !== String(base[k]); rows[k].classList.toggle('chg', c); dirty = dirty || c; });
+      Object.keys(rows).forEach(function (k) {         // скрытый уровень (частота «выкл») в метку не идёт — и изменением не считается
+        var on = shown(k), c = on && String(cur[k]) !== String(base[k]);
+        rows[k].style.display = on ? '' : 'none'; rows[k].classList.toggle('chg', c); dirty = dirty || c;
+      });
       NK.forEach(function (k) { var c = (cur.notify.indexOf(k) >= 0) !== (base.notify.indexOf(k) >= 0); boxes[k].parentNode.classList.toggle('chg', c); dirty = dirty || c; });
       if (dirty) sent = false;
       foot.classList.toggle('dirty', dirty);

@@ -14,9 +14,14 @@
 //   seal(запись, код, iter) → Promise<{v, iter, salt, iv, ct}> (base64); запись — {pid, name, number, prefs}; текст
 //                             дополнен пробелами до кратного 256 байт — по длине не узнать, чья запись.
 //   open(ящик, код)         → Promise<запись | null>: неверный код или битый ящик → null.
-//   view2prefs(view)        → вид settings.js {tone: calm|harsh, swear 0|1, tease 0–2, stickers 0–3, voice 0–3, notify: [NK]}
-//                             из настроек учётчика (personal.view); prefs2view(prefs, view) — обратно (уровень стикеров и
-//                             голосовых сайт не показывает — берётся из view как есть).
+//   view2prefs(view)        → вид settings.js {tone: calm|harsh, swear 0|1, tease 0–2, stickers 0–3, stickerLevel 0–3,
+//                             voice 0–3, voiceLevel 0–3, notify: [NK]} из настроек учётчика (personal.view);
+//                             stickers/voice — частота (0 выкл, 1 редко, 2 иногда, 3 часто), *Level — уровень («цензура»,
+//                             его слово 06.12 18:1x; как LV на странице стикеров: 0 чистые, 1 дерзкие, 2 грязные, 3 самые
+//                             жёсткие); нет голосовых (voices: null) — voice и voiceLevel 0.
+//                             prefs2view(prefs, view) — обратно: уровень из prefs (stickerLevel/voiceLevel), нет его в
+//                             prefs — из view как есть; голосовые — только если они есть во view (иначе null, что бы ни
+//                             пришло); при частоте 0 уровень в метку не идёт (stickers=off — так договор с ботом).
 //   tagOf(prefs, view)      → метка последней строкой письма агенту (договор с ботом, не менять):
 //                             «⚙ DA v1 tone=calm swear=0 tease=sometimes stickers=on:2:normal voices=off notify=claim_me,fine»
 //   Только в браузере (window.DAMe):
@@ -83,24 +88,26 @@
 
   // ---------- настройки: учётчик ↔ вид settings.js ----------
   function lvl(m) { return !m || !m.on ? 0 : (OFTEN.indexOf(m.often) + 1) || 2; }   // выкл / редко / иногда / часто
+  function level(x) { return Math.min(3, Math.max(0, parseInt(x, 10) || 0)); }       // уровень 0–3; нет или мусор — 0
   function view2prefs(v) {
     v = v || {};
     return {
       tone: v.tone === 'aggressive' ? 'harsh' : 'calm', swear: v.swear ? 1 : 0, tease: Math.max(0, TEASE.indexOf(v.tease)),
-      stickers: lvl(v.stickers), voice: v.voices ? lvl(v.voices) : 0,
+      stickers: lvl(v.stickers), stickerLevel: level(v.stickers && v.stickers.level),
+      voice: v.voices ? lvl(v.voices) : 0, voiceLevel: v.voices ? level(v.voices.level) : 0,
       notify: NK_ORDER.filter(function (k) { return (v.notify || []).indexOf(NK[k]) >= 0; })
     };
   }
-  function media(n, was) {
+  function media(n, was, lv) {                       // n — частота 0–3, was — как было у учётчика, lv — уровень с сайта (нет — из was)
     was = was || {};
-    var level = Math.min(3, Math.max(0, parseInt(was.level, 10) || 0));
-    return n > 0 ? { on: true, level: level, often: OFTEN[Math.min(3, n) - 1] } : { on: false, level: level, often: OFTEN.indexOf(was.often) >= 0 ? was.often : 'normal' };
+    var lev = level(lv == null ? was.level : lv);
+    return n > 0 ? { on: true, level: lev, often: OFTEN[Math.min(3, n) - 1] } : { on: false, level: lev, often: OFTEN.indexOf(was.often) >= 0 ? was.often : 'normal' };
   }
   function prefs2view(p, v) {
     v = v || {};
     return {
       tone: p.tone === 'harsh' ? 'aggressive' : 'calm', swear: !!(+p.swear), tease: TEASE[p.tease] || 'no',
-      stickers: media(+p.stickers, v.stickers), voices: v.voices ? media(+p.voice, v.voices) : null,
+      stickers: media(+p.stickers, v.stickers, p.stickerLevel), voices: v.voices ? media(+p.voice, v.voices, p.voiceLevel) : null,
       notify: NK_ORDER.filter(function (k) { return (p.notify || []).indexOf(k) >= 0; }).map(function (k) { return NK[k]; })
     };
   }
