@@ -68,7 +68,10 @@
 html { background: var(--bg); }
 body { margin: 0; background: transparent; color: var(--text); font-family: var(--font); font-size: 16px; line-height: 1.5; -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; font-feature-settings: "cv11"; }
 /* свечение за стеклом: синий акцент слева сверху, индиго справа, бирюза снизу — неподвижно, без размытия на кадре */
-body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+/* высота — по самому большому окну (100lvh — панели браузера спрятаны): на телефоне с нижней строкой поиска при резкой
+   прокрутке вниз строка уезжает, а слой свечения (inset: 0) растягивался только после жеста — внизу была тёмная
+   полоса «как тень» (его слово 06.12 08:2x). Теперь слой заранее закрывает и место под строкой. */
+body::after { content: ""; position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none;
   background:
     radial-gradient(40rem 30rem at 0% -6%, rgba(61, 174, 233, 0.26), transparent 64%),
     radial-gradient(34rem 30rem at 104% 34%, rgba(94, 92, 230, 0.2), transparent 62%),
