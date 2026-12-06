@@ -81,5 +81,9 @@
  "claims": [],
  "swaps": [],
  "absences": [],
- "postpones": []
+ "postpones": [],
+ "agent": {
+  "status": "online",
+  "since": "2026-12-06T05:34:12"
+ }
 }
