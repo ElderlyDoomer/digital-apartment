@@ -572,3 +572,24 @@ td.when { white-space: nowrap; font-size: .84rem; color: var(--text2); font-vari
 /* ≤ 421 (три ряда → два): разделы — поля 12 вместо 14, ряд «разделы + язык» уже на 12 px — два ряда с той же ширины, что у сайта и
    раньше (круг 3, DesignQA круга 2, замечание 3: EN — три ряда на 378–387, пушту — на 366–371) */
 @media (max-width: 421px) { .site-nav a { padding-inline: 12px; } }
+
+/* ---------- Перелистывание (наше, 06.12; не из макета — дизайн закрыт): переход браузера между страницами.
+   Направление ставит flip.js (data-flip на <html>): forward — новая страница въезжает справа, back — слева; без него
+   (другой язык той же страницы) — плавная смена. Шапка — отдельным слоем (view-transition-name: bar): стоит на месте,
+   меняется только выделение в меню. Время и кривая — токены сайта (--t-move, --ease). «Меньше движения» — без анимации.
+   Браузер без перехода (старые Safari и Firefox) это правило пропускает — страницы открываются как раньше. ---------- */
+@view-transition { navigation: auto; }
+.bar { view-transition-name: bar; }
+::view-transition-group(*) { animation-duration: var(--t-move); }
+::view-transition-old(root), ::view-transition-new(root) { animation-timing-function: var(--ease); }
+@keyframes flip-out-left { to { transform: translateX(-16%); opacity: 0; } }
+@keyframes flip-in-right { from { transform: translateX(16%); opacity: 0; } }
+@keyframes flip-out-right { to { transform: translateX(16%); opacity: 0; } }
+@keyframes flip-in-left { from { transform: translateX(-16%); opacity: 0; } }
+html[data-flip="forward"]::view-transition-old(root) { animation-name: flip-out-left; }
+html[data-flip="forward"]::view-transition-new(root) { animation-name: flip-in-right; }
+html[data-flip="back"]::view-transition-old(root) { animation-name: flip-out-right; }
+html[data-flip="back"]::view-transition-new(root) { animation-name: flip-in-left; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
