@@ -1,280 +1,574 @@
-/* Layout: graphite house site — home shows who cleans (two floor-plan crosses) and the month; rules and board are
-   their own pages. Neutral greys, colour only where it means something: green = done / money in plus,
-   red = not done / minus. One deliberate dark-graphite look whatever the viewer's theme. */
+/* Digital Apartment — материал в стиле приложений RightSys (задание 2, 05.12): раскладка — та же, что на сайте; меняются
+   цвета, поверхности, шрифт, скругления, плашки, полосы и таймеры. Цвета — токены RightSys (тёмная тема, как окно
+   учётчика); поверхности — «стекло» iOS 26: полупрозрачные панели со светлой кромкой над тёмным фоном с мягким
+   свечением. Настоящее размытие (backdrop-filter) — только у шапки и листа пункта: под ними едет текст; панели на
+   спокойном фоне размывать нечего — там стекло без размытия, телефону не тяжело. Цвет — только со смыслом: зелёный —
+   сдано / плюс, красный — штраф / минус, жёлтый — оспаривается; синий акцент — выбранное и нажимаемое. */
+
+@font-face { font-family: "Inter"; src: url("fonts/inter.woff") format("woff"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Noto Sans Arabic"; src: url("fonts/noto-arabic-400.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Noto Sans Arabic"; src: url("fonts/noto-arabic-700.woff") format("woff"); font-weight: 600 800; font-display: swap; }
+/* ✎ (U+270E) в Inter нет — свой файл с одним знаком: рисуется одинаково на всех телефонах; высота строки — по Inter, чтобы знак
+   не раздвигал строку. Круг 3: знак — свой сплошной карандаш (`tools/da2/карандаш.py`; был контурный из Noto Sans Symbols 2 —
+   на плотности 1 «пятно 11 × 8»), ширина и рамка знака те же */
+@font-face { font-family: "DA Pencil"; src: url("fonts/pencil.woff") format("woff"); unicode-range: U+270E; font-display: swap;
+  ascent-override: 96.9%; descent-override: 24.1%; line-gap-override: 0%; }
+
 :root {
-  --bg: #262626;
-  --surface: #303030;
-  --surface-2: #3A3A3A;
-  --line: #474747;
-  --line-strong: #5A5A5A;
-  --ink: #F2F2F2;
-  --muted: #BDBDBD;
-  --faint: #8F8F8F;
-  --white: #FFFFFF;
-  --green: #4ADE80;
-  --green-bg: rgba(74, 222, 128, .16);
-  --red: #F87171;
-  --red-bg: rgba(248, 113, 113, .16);
-  --yellow: #FACC15;
-  --yellow-bg: rgba(250, 204, 21, .16);
-  --font-display: "Manrope", "Inter", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   color-scheme: dark;
+  /* цвета — RightSys, тёмная тема (tokens.css) */
+  --bg: #161618;
+  --text: #f5f5f7;
+  --text2: #adadb2;          /* подписи (tokens #a1a1a6 → светлее: под шапкой у синего свечения ≥ 4,5 : 1, расчёт Research 06:14) */
+  --text3: #a5a5ab;          /* третье: шкала, неактивное (tokens #7c7c82 → светлее: на стекле со свечением мелкий текст ≥ 4,5 : 1) */
+  --accent: #3daee9;         /* выбранное, нажимаемое */
+  --accent-ink: #7ac6ee;     /* акцент текстом: ссылки на пункты */
+  --on-accent: #0b1a22;
+  --green: #30d158;
+  --green-ink: #52d974;      /* зелёный текстом на зелёной заливке: «в плюсе», «пополнение», «бонус» */
+  --red: #ff6961;
+  --red-ink: #ffa09a;        /* красный текстом (на стекле со свечением ≥ 4,5 : 1) */
+  --on-red: #1d1d1f;
+  --yellow: #ffd60a;
+  --green-soft: rgba(48, 209, 88, 0.16);
+  --red-soft: rgba(255, 105, 97, 0.18);
+  --yellow-soft: rgba(255, 214, 10, 0.15);
+  --accent-soft: rgba(61, 174, 233, 0.16);
+  --focus: rgba(61, 174, 233, 0.55);
+  /* стекло */
+  --glass: rgba(255, 255, 255, 0.055);       /* панель */
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.035) 100%);   /* панель: свет сверху */
+  --glass-2: rgba(255, 255, 255, 0.075);     /* плитка в панели, капсула */
+  --glass-hover: rgba(255, 255, 255, 0.11);
+  --glass-press: rgba(255, 255, 255, 0.15);
+  --thumb: rgba(255, 255, 255, 0.17);        /* выбранный пункт капсулы (сегмент RightSys) */
+  --edge: rgba(255, 255, 255, 0.1);          /* кромка панели */
+  --edge-hi: rgba(255, 255, 255, 0.16);
+  --hair: rgba(255, 255, 255, 0.075);        /* разделители строк */
+  --shine: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 12px 32px -14px rgba(0, 0, 0, 0.6);
+  --shadow-pop: 0 18px 50px rgba(0, 0, 0, 0.5);
+  --shadow-thumb: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --bar-glass: rgba(22, 22, 24, 0.7);
+  --sheet-glass: rgba(44, 44, 47, 0.84);
+  --field: #141416;
+  --blur: 24px;
+  /* скругления */
+  --r-panel: 20px; --r-tile: 14px; --r-field: 10px; --r-small: 8px; --r-sheet: 22px; --r-full: 999px;
+  /* шрифт — один, Inter, как в RightSys; пушту — Noto Sans Arabic */
+  --font: "DA Pencil", "Inter", "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-ar: "DA Pencil", "Noto Sans Arabic", "Inter", system-ui, sans-serif;
+  /* движение */
+  --t: 180ms; --t-move: 260ms; --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* прежние имена — для чужих стилей и подсказки макета */
+  --white: var(--text); --ink: var(--text); --muted: var(--text2); --faint: var(--text3);
 }
 
 * { box-sizing: border-box; }
 html { background: var(--bg); }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; -webkit-text-size-adjust: 100%; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
-a { color: var(--white); text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
-:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; border-radius: 6px; }
+body { margin: 0; background: transparent; color: var(--text); font-family: var(--font); font-size: 16px; line-height: 1.5; -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; font-feature-settings: "cv11"; }
+/* свечение за стеклом: синий акцент слева сверху, индиго справа, бирюза снизу — неподвижно, без размытия на кадре */
+body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40rem 30rem at 0% -6%, rgba(61, 174, 233, 0.26), transparent 64%),
+    radial-gradient(34rem 30rem at 104% 34%, rgba(94, 92, 230, 0.2), transparent 62%),
+    radial-gradient(40rem 26rem at 20% 108%, rgba(64, 200, 224, 0.13), transparent 64%); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bar-glass); -webkit-backdrop-filter: saturate(1.6) blur(var(--blur)); backdrop-filter: saturate(1.6) blur(var(--blur)); }
+a { color: var(--text); text-decoration-color: var(--edge-hi); text-underline-offset: 3px; transition: color var(--t) var(--ease), background-color var(--t) var(--ease), border-color var(--t) var(--ease); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-small); }
+button, a, summary, select, input { -webkit-tap-highlight-color: transparent; }
 
-/* Site bar */
-.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: rgba(38, 38, 38, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+/* Шапка — настоящее стекло: страница едет под ней размытой */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bar-glass); -webkit-backdrop-filter: saturate(1.6) blur(var(--blur)); backdrop-filter: saturate(1.6) blur(var(--blur)); border-bottom: 1px solid var(--hair); }
 .bar-in { max-width: 52rem; margin: 0 auto; padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.brand { font-family: var(--font-display); font-weight: 800; text-decoration: none; color: var(--white); }
-.site-nav { display: flex; gap: 4px; flex-wrap: wrap; }
-.site-nav a { text-decoration: none; color: var(--muted); font-size: .92rem; padding: 8px 13px; border-radius: 999px; border: 1px solid transparent; }
-.site-nav a:hover { color: var(--white); }
-.site-nav a[aria-current="page"] { color: var(--white); background: var(--surface-2); border-color: var(--line-strong); font-weight: 600; }
+.brand { display: inline-flex; align-items: center; min-height: 40px; gap: 10px; font-weight: 700; font-size: 1.02rem; letter-spacing: -0.01em; text-decoration: none; color: var(--text); white-space: nowrap; }
+/* значок — маскот в очках (его слово 05.12 19:0x: логотип — 4-й вариант, `RightSysDesign/аватар/4-очки.png`); logo.png 144×93, прозрачный */
+.brand::before { content: ""; flex: none; width: 36px; height: 23px; background: url(logo.png) center / contain no-repeat; image-rendering: pixelated;
+  background-image: -webkit-image-set(url(logo.png) 1x, url(logo@2x.png) 2x); background-image: image-set(url(logo.png) 1x, url(logo@2x.png) 2x); }
+/* круг 3 (DesignQA круга 2, замечание 9): маскот — пиксельный рисунок 32 × 20 клеток; при 36 / 32 и 26 / 32 клетки размазывались
+   (мыльно на плотности 1, ножки слипались). Теперь на каждый размер — свой рисунок клетка в клетку (`tools/da2/логотип.py`: лишние
+   одинаковые столбцы и строки убраны / повторены, ножки, зазоры, линзы целы), 1x и 2x; блики очков — белые, не прозрачные */
+/* разделы — капсула-сегмент: дорожка стеклом, выбранный — светлая плашка с тенью */
+.site-nav { display: flex; gap: 2px; flex-wrap: wrap; padding: 3px; border-radius: var(--r-full); background: var(--glass-2); box-shadow: inset 0 0 0 1px var(--edge); }
+.site-nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; text-decoration: none; color: var(--text2); font-size: .9rem; font-weight: 500; padding: 7px 14px; border-radius: var(--r-full); border: 0; }
+.site-nav a:hover { color: var(--text); background: var(--glass-2); }
+.site-nav a[aria-current="page"] { color: var(--text); background: var(--thumb); font-weight: 600; box-shadow: var(--shadow-thumb), inset 0 1px 0 rgba(255, 255, 255, 0.1); }
+/* цели под палец — 44 в высоту без перемены вида и раскладки шапки: невидимая зона нажатия шире капсулы (по 4 px сверху и снизу
+   у разделов и языка, по 2 px у названия и «Назад» — в пределах отступов шапки, соседние зоны не налезают) */
+.site-nav a, .lang a, .brand, .back, .toc a { position: relative; }
+.site-nav a::after, .lang a::after, .toc a::after { content: ""; position: absolute; inset: -4px 0; }
+.brand::after, .back::after { content: ""; position: absolute; inset: -2px 0; }
 
-/* Page */
-.page { max-width: 52rem; margin: 0 auto; padding-block: 26px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 30px; }
-.head { display: grid; gap: 8px; }
-.draft { justify-self: start; font-family: var(--font-mono); font-size: .76rem; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: 999px; padding: 3px 10px; }
-h1 { font-family: var(--font-display); font-weight: 800; color: var(--white); font-size: clamp(1.9rem, 7vw, 2.7rem); line-height: 1.08; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
-.lead { margin: 0; color: var(--muted); max-width: 62ch; }
+/* Страница */
+.page { max-width: 52rem; margin: 0 auto; padding-block: 28px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 32px; }
+.head { display: grid; gap: 10px; }
+.draft { justify-self: start; font-size: .76rem; font-weight: 500; color: var(--text2); background: var(--glass-2); border-radius: var(--r-full); padding: 3px 10px; }
+h1 { font-weight: 700; color: var(--text); font-size: clamp(2rem, 7.4vw, 2.75rem); line-height: 1.06; letter-spacing: -0.03em; margin: 0; text-wrap: balance;
+  background: linear-gradient(180deg, #ffffff 30%, #c9d3dc 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.lead { margin: 0; color: var(--text2); max-width: 62ch; }
 .block { display: grid; gap: 14px; }
-.block-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.block-head h2 { font-family: var(--font-display); font-weight: 800; color: var(--white); font-size: 1.3rem; margin: 0; }
-.block-head span { font-family: var(--font-mono); font-size: .8rem; color: var(--faint); }
-.btn { font: inherit; font-size: .88rem; cursor: pointer; color: var(--white); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px 13px; text-decoration: none; }
-.btn:hover { border-color: var(--white); }
-.demo-note { margin: 0; padding: 9px 14px; border-radius: 12px; border: 1px dashed var(--line-strong); color: var(--muted); font-size: .9rem; }
+.block-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
+.block-head h2 { scroll-margin-top: 84px; font-weight: 700; color: var(--text); font-size: 1.32rem; letter-spacing: -0.015em; margin: 0; }
+.block-head span { font-size: .82rem; color: var(--text2); }
+.btn { font: inherit; font-size: .9rem; font-weight: 500; cursor: pointer; color: var(--text); background: var(--glass-2); border: 0; box-shadow: inset 0 0 0 1px var(--edge-hi); border-radius: var(--r-full); padding: 8px 16px; min-height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; transition: background-color var(--t) var(--ease), transform var(--t) var(--ease); }
+.btn { position: relative; }
+.btn::after { content: ""; position: absolute; inset: -4px -2px; }   /* «Закрыть», «Показать всех», «Открыть в правилах» — нажимается на 44 и больше */
+.btn:hover { background: var(--glass-hover); }
+.btn:active { background: var(--glass-press); transform: scale(0.98); }
+.demo-note { margin: 0; padding: 11px 16px; border-radius: var(--r-tile); background: var(--red-soft); color: var(--red-ink); font-size: .9rem; font-weight: 500; box-shadow: inset 0 0 0 1px rgba(255, 105, 97, 0.3); }
 
-/* Who cleans: two crosses */
+/* стеклянные панели — общее */
+.wkp, .cal, .card-link, .pcard, .cashbox, .log-list, .table-wrap, details, .notify {
+  background: var(--glass-sheen); border: 1px solid var(--edge); box-shadow: var(--shadow-card); }
+
+/* Кто убирает: две недели крестом */
 .weeks { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 12px; }
-.wkp { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: grid; gap: 12px; }
-.wkp.now { border-color: var(--line-strong); }
+.wkp { border-radius: var(--r-panel); padding: 16px; display: grid; gap: 14px; }
+.wkp.now { border-color: rgba(61, 174, 233, 0.45); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 0 0 1px rgba(61, 174, 233, 0.18), 0 16px 44px -18px rgba(61, 174, 233, 0.45); }
 .wkp-title { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.wkp-title strong { font-family: var(--font-display); font-weight: 800; color: var(--white); }
-.wkp-title span { font-family: var(--font-mono); font-size: .8rem; color: var(--muted); }
-.plan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: ". k ." "t m b" ". c ."; gap: 6px; }
-.zone { border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface-2); padding: 8px 6px; min-height: 5.4rem; display: grid; align-content: center; justify-items: center; gap: 2px; text-align: center; min-width: 0; }
-.zone b { color: var(--white); font-size: .86rem; }
-.zone .who { font-size: .74rem; color: var(--muted); line-height: 1.25; overflow-wrap: anywhere; }
-.zone .st { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .02em; color: var(--faint); }
-.zone.ok { border-color: var(--green); background: var(--green-bg); }
-.zone.ok .st { color: var(--green); }
-.zone.bad { border-color: var(--red); background: var(--red-bg); }
-.zone.bad .st { color: var(--red); }
+.wkp-title strong { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--text); }
+.wkp-title span { font-size: .82rem; color: var(--text2); font-variant-numeric: tabular-nums; }
+.plan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: ". k ." "t m b" ". c ."; gap: 6px;
+  /* стрелки круга в пустых углах (его слово 05.12): кухня → туалет → коридор → ванная → кухня — против часовой стрелки */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' preserveAspectRatio='xMaxYMax meet'%3E%3Cg%3E%3Cg fill='none' stroke='%238e8e94' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M73.6 34.45A46 46 0 0 0 34.45 73.6'/%3E%3Cpath d='M40.9 69.6L34.2 75.6L29.4 68'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") left top,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' preserveAspectRatio='xMaxYMin meet'%3E%3Cg transform='rotate(-90 40 40)'%3E%3Cg fill='none' stroke='%238e8e94' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M73.6 34.45A46 46 0 0 0 34.45 73.6'/%3E%3Cpath d='M40.9 69.6L34.2 75.6L29.4 68'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") left bottom,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' preserveAspectRatio='xMinYMin meet'%3E%3Cg transform='rotate(180 40 40)'%3E%3Cg fill='none' stroke='%238e8e94' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M73.6 34.45A46 46 0 0 0 34.45 73.6'/%3E%3Cpath d='M40.9 69.6L34.2 75.6L29.4 68'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") right bottom,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' preserveAspectRatio='xMinYMax meet'%3E%3Cg transform='rotate(90 40 40)'%3E%3Cg fill='none' stroke='%238e8e94' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M73.6 34.45A46 46 0 0 0 34.45 73.6'/%3E%3Cpath d='M40.9 69.6L34.2 75.6L29.4 68'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") right top;
+  background-repeat: no-repeat; background-size: calc((100% - 12px) / 3) calc((100% - 12px) / 3); }
+.zone { border-radius: var(--r-tile); border: 1px solid var(--edge); background: var(--glass-2); box-shadow: var(--shine); padding: 8px 6px; min-height: 5.4rem; display: grid; align-content: center; justify-items: center; gap: 3px; text-align: center; min-width: 0; }
+.zone b { color: var(--text); font-size: .88rem; font-weight: 600; }
+.zone .who { font-size: .76rem; color: #c7c7cc; line-height: 1.25; overflow-wrap: anywhere; }
+.zone .st { font-size: .68rem; font-weight: 600; line-height: 1.3; color: #c7c7cc; max-width: 100%; overflow-wrap: anywhere; }   /* без своей заливки: двойной слой мутил */
+.zone.ok { border-color: rgba(48, 209, 88, 0.45); background: var(--green-soft); }
+.zone.ok .st { color: #7ee89a; }
+.zone.bad { border-color: rgba(255, 105, 97, 0.5); background: var(--red-soft); }
+.zone.bad .st { color: #ffb0ab; }
 .z-k { grid-area: k; } .z-t { grid-area: t; } .z-c { grid-area: c; } .z-b { grid-area: b; }
-.plan-mid { grid-area: m; display: grid; place-items: center; font-family: var(--font-mono); color: var(--faint); font-size: .74rem; text-align: center; line-height: 1.3; }
-.wkp-due { font-size: .86rem; color: var(--muted); }
-.wkp-due b { font-family: var(--font-mono); font-weight: 500; color: var(--white); }
-.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .82rem; color: var(--muted); }
-.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--line-strong); }
+.plan-mid { grid-area: m; display: grid; place-items: center; color: var(--text2); font-size: .74rem; font-weight: 600; text-align: center; line-height: 1.3; }
+.wkp-due { font-size: .86rem; color: var(--text2); }
+.wkp-due b { font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+/* строки поровну: перенос ложится у «·» и «–», а не между датой и временем (неразрывных пробелов в разметке нет);
+   срок уборки — своим блоком: не влез за «Уборка:» — целиком строкой ниже, на узком — две половины по «–».
+   Метка строки табло (.lmeta) — обычный перенос (круг 3, DesignQA круга 2, замечание 5): «поровну» начинал строки с «·» (204 места
+   на 39 ширинах × 3 языка; обычный перенос — 5) и строк было больше. Дата | время и «внёс | имя» без неразрывных пробелов в board.js
+   стилем не склеить — см. значения-сайт.md, «Круг 3» */
+.cal-now { text-wrap: balance; }
+.wkp-due b { display: inline-block; text-wrap: balance; }
+.legend { display: flex; gap: 6px 16px; flex-wrap: wrap; font-size: .82rem; color: var(--text2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 4px; margin-inline-end: 6px; vertical-align: -1px; border: 1px solid var(--edge-hi); }
 .legend .lg-ok { background: var(--green); border-color: var(--green); }
 .legend .lg-bad { background: var(--red); border-color: var(--red); }
-.legend .lg-fut { background: var(--surface-2); }
+.legend .lg-fut { background: var(--glass-hover); }
 
-/* Month calendar */
-.cal { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: grid; gap: 8px; }
+/* Календарь месяца */
+.cal { border-radius: var(--r-panel); padding: 16px; display: grid; gap: 10px; }
 .cal-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; }
-.cal-head strong { font-family: var(--font-display); font-weight: 800; color: var(--white); text-transform: capitalize; }
+.cal-head strong { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--text); text-transform: capitalize; }
 .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-.cal-dow { font-family: var(--font-mono); font-size: .72rem; color: var(--faint); text-align: center; padding-bottom: 2px; }
+.cal-dow { font-size: .72rem; font-weight: 600; color: var(--text2); text-align: center; padding-bottom: 2px; }
 .cal-row { display: contents; }
-.cal-day { position: relative; text-align: center; padding: 8px 0; border-radius: 8px; font-variant-numeric: tabular-nums; font-size: .92rem; color: var(--ink); border: 1px solid transparent; }
-.cal-day.other { color: var(--faint); }
-.cal-day.clean { background: var(--green-bg); color: var(--white); }
-.cal-day.today { border-color: var(--white); font-weight: 700; }
-.cal-week { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; border-radius: 10px; }
-.cal-week.now { box-shadow: 0 0 0 2px var(--white); }
+.cal-day { position: relative; text-align: center; padding: 8px 0; border-radius: var(--r-field); font-variant-numeric: tabular-nums; font-size: .92rem; font-weight: 500; color: var(--text); border: 1px solid transparent; }
+.cal-day.other { color: var(--text3); font-weight: 400; }
+.cal-day.clean { background: var(--green-soft); color: var(--text); box-shadow: inset 0 0 0 1px rgba(48, 209, 88, 0.28); }
+/* «сегодня» — кольцо внутри клетки, на 4 px от её края: не ложится вплотную к обводке недели (была двойная линия) */
+.cal-day.today { font-weight: 700; outline: 1.5px solid var(--text); outline-offset: -4px; }
+.cal-week { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; border-radius: var(--r-tile); }
+.cal-week.now { box-shadow: 0 0 0 1px rgba(245, 245, 247, 0.6); background: rgba(255, 255, 255, 0.03); }
 
-/* Cleaning window strip */
-.window { display: grid; grid-template-columns: 2fr 5fr; gap: 6px; }
-.win-ok { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; border: 2px solid var(--green); border-radius: 10px; padding: 4px; background: var(--green-bg); }
+/* Окно уборки — полоса дней */
+/* слова и время не рвутся посреди (как на сайте): названия дней и «с 00:01» — в одну строку (до 360 px «с 00:01» — по пробелу);
+   ячейки не уже своего текста; если на самом узком телефоне полоса всё же не влезает (пушту, п. 2.2 на 320) — листается
+   вбок с затуханием у края, как таблицы, а не вылезает за панель */
+.window { display: grid; grid-template-columns: 2fr 5fr; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; }
+.win-ok { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; border: 1px solid rgba(48, 209, 88, 0.55); border-radius: var(--r-tile); padding: 4px; background: var(--green-soft); }
 .win-bad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 4px; }
-.wd { display: grid; justify-items: center; gap: 2px; padding: 6px 0; border-radius: 6px; }
-.wd b { color: var(--white); font-size: .82rem; }
-.wd span { font-family: var(--font-mono); font-size: .66rem; color: var(--muted); white-space: nowrap; }
-.win-bad .wd { background: var(--red-bg); }
-.win-bad .wd span { color: var(--red); }
+.wd { display: grid; justify-items: center; align-content: start; gap: 2px; padding: 6px 2px; border-radius: var(--r-small); text-align: center; }
+.wd b { color: var(--text); font-size: .82rem; white-space: nowrap; }
+.wd span { font-size: .66rem; color: #c7c7cc; white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1.35; }
+/* полоса и таблицы плотнее до 559 px (круг 3; было до 420 — на 421–479, iPhone Plus / Pro Max, таблицы снова вылезали на 36–103 px,
+   полоса пушту — на 18–27; с 560 все влезают и без этого) */
+@media (max-width: 559px) {
+  .window { gap: 4px; }
+  .win-ok, .win-bad { gap: 2px; }
+  .win-bad { padding-inline: 0; }
+  .wd { padding-inline: 1px; }
+  .wd b { font-size: .72rem; }
+}
+@media (max-width: 360px) { .wd span { white-space: normal; } .wd { padding-inline: 0; } }   /* самые узкие: «с» над «00:01» — перенос только по пробелу */
+.win-bad .wd { background: var(--red-soft); }
+.win-bad .wd span { color: #ffb0ab; }
 
-/* Big links on home */
+/* Большие ссылки на главной */
 .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 10px; }
-.card-link { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; }
-.card-link:hover { border-color: var(--line-strong); }
-.card-link strong { font-family: var(--font-display); font-weight: 800; color: var(--white); display: block; font-size: 1.1rem; }
-.card-link small { color: var(--muted); font-size: .87rem; }
-.card-link .arrow { font-family: var(--font-mono); color: var(--muted); }
+.card-link { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 18px 18px 20px; border-radius: var(--r-panel); color: var(--text); text-decoration: none; transition: background-color var(--t) var(--ease), border-color var(--t) var(--ease), transform var(--t) var(--ease); }
+.card-link:hover { background: var(--glass-hover); border-color: var(--edge-hi); }
+.card-link:active { transform: scale(0.99); }
+.card-link strong { font-weight: 700; letter-spacing: -0.01em; color: var(--text); display: block; font-size: 1.1rem; }
+.card-link small { color: var(--text2); font-size: .87rem; }
+.card-link .arrow { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--r-full); background: var(--glass-2); box-shadow: inset 0 0 0 1px var(--edge); color: var(--text); font-size: .95rem; transition: background-color var(--t) var(--ease), transform var(--t) var(--ease); }
+.card-link:hover .arrow { background: var(--accent); color: var(--on-accent); box-shadow: none; transform: translateX(2px); }
+[dir="rtl"] .card-link:hover .arrow { transform: translateX(-2px); }   /* в разметке пушту уже «←» — не переворачивать */
 
-/* Rules */
-.toc { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
-.toc a { display: inline-flex; gap: 7px; align-items: baseline; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: .9rem; background: var(--surface); }
-.toc a span { font-family: var(--font-mono); font-size: .78rem; color: var(--faint); }
-.sec { display: grid; gap: 12px; scroll-margin-top: 72px; }
-.sec-head { display: flex; gap: 12px; align-items: baseline; border-top: 2px solid var(--line-strong); padding-top: 14px; }
-.sec-num { font-family: var(--font-mono); font-size: .9rem; color: var(--faint); }
-.sec h2 { font-family: var(--font-display); font-weight: 800; color: var(--white); font-size: 1.35rem; line-height: 1.2; margin: 0; text-wrap: balance; }
+/* Правила */
+.toc { display: flex; flex-wrap: wrap; gap: 8px 6px; list-style: none; margin: 0; padding: 0; }   /* ряды на 8: зоны нажатия по 44 не налезают */
+.toc a { display: inline-flex; gap: 7px; align-items: center; min-height: 36px; text-decoration: none; color: var(--text); border: 0; box-shadow: inset 0 0 0 1px var(--edge); border-radius: var(--r-full); padding: 7px 13px; font-size: .9rem; font-weight: 500; background: var(--glass-2); }
+.toc a:hover { background: var(--glass-hover); }
+.toc a span { font-size: .78rem; font-weight: 600; color: var(--text2); font-variant-numeric: tabular-nums; }
+.sec { display: grid; gap: 12px; scroll-margin-top: 76px; }
+.sec-head { display: flex; gap: 12px; align-items: baseline; border-top: 1px solid var(--hair); padding-top: 18px; }
+.sec-num { flex: none; font-size: .8rem; font-weight: 600; color: var(--text2); background: var(--glass-2); box-shadow: inset 0 0 0 1px var(--edge); border-radius: var(--r-small); padding: 2px 8px; font-variant-numeric: tabular-nums; position: relative; top: -2px; }
+.sec h2 { font-weight: 700; color: var(--text); font-size: 1.35rem; letter-spacing: -0.015em; line-height: 1.2; margin: 0; text-wrap: balance; }
 ul.core { margin: 0; padding-inline-start: 1.15rem; display: grid; gap: 7px; }
-ul.core li::marker { color: var(--faint); }
-.note { margin: 0; color: var(--muted); font-size: .92rem; }
-details { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; font-weight: 600; color: var(--white); }
-summary small { font-weight: 400; color: var(--faint); font-family: var(--font-mono); font-size: .78rem; }
+ul.core li::marker { color: var(--text3); }
+.note { margin: 0; color: var(--text2); font-size: .92rem; }
+details { border-radius: var(--r-tile); overflow: hidden; }
+summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 16px; min-height: 48px; font-weight: 600; color: var(--text); transition: background-color var(--t) var(--ease); }
+summary:hover { background: rgba(255, 255, 255, 0.03); }
+summary small { font-weight: 500; color: var(--text2); font-size: .78rem; font-variant-numeric: tabular-nums; white-space: nowrap; }   /* «8.1–8.7» не рвётся */
 summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; font-family: var(--font-mono); color: var(--muted); font-size: 1.15rem; line-height: 1; }
-details[open] > summary::after { content: "−"; }
-.fold { padding: 2px 16px 14px; display: grid; gap: 2px; }
-.clause { display: grid; grid-template-columns: 2.8rem minmax(0, 1fr); gap: 10px; padding: 9px 8px; margin-inline: -8px; border-radius: 8px; scroll-margin-top: 80px; transition: background-color .6s ease; }
-.clause .n { font-family: var(--font-mono); font-size: .8rem; color: var(--faint); padding-top: 3px; }
+/* «+ / −» → стрелка, поворачивается плавно */
+summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-inline-end: 4px; border-right: 2px solid var(--text2); border-bottom: 2px solid var(--text2); transform: translateY(-2px) rotate(45deg); transition: transform var(--t-move) var(--ease); }
+details[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+details[open] > summary { border-bottom: 1px solid var(--hair); }
+.fold { padding: 8px 16px 14px; display: grid; gap: 2px; }
+details[open] > .fold { animation: mk-fold var(--t-move) var(--ease); }
+@keyframes mk-fold { from { opacity: 0; transform: translateY(-4px); } }
+/* раскрытое и сворачивается плавно (высота до нуля за 260 мс); раскрывается — сразу во всю высоту (текст проявляется mk-fold):
+   переход к пункту (#r2-4, «Открыть в правилах») раскрывает и сразу прокручивает — высота должна быть уже настоящей.
+   Браузер без interpolate-size — сворачивается сразу */
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content { height: 0; overflow: clip; transition: height var(--t-move) var(--ease), content-visibility var(--t-move) allow-discrete; }
+  details[open]::details-content { height: auto; transition: none; }
+  summary { border-bottom: 1px solid transparent; transition: background-color var(--t) var(--ease), border-color var(--t-move) var(--ease); }
+  details[open] > summary { border-bottom-color: var(--hair); }
+}
+.clause { display: grid; grid-template-columns: 2.8rem minmax(0, 1fr); gap: 10px; padding: 9px 8px; margin-inline: -8px; border-radius: var(--r-field); scroll-margin-top: 84px; transition: background-color .6s ease, box-shadow .6s ease; }
+.clause .n { font-size: .8rem; font-weight: 600; color: var(--text2); padding-top: 3px; font-variant-numeric: tabular-nums; }
 .clause .c-body { display: grid; gap: 8px; min-width: 0; }
 .clause p { margin: 0; }
-.clause b { color: var(--white); font-weight: 600; }
-.clause.flash { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.clause b { color: var(--text); font-weight: 600; }
+.clause.flash { background: var(--accent-soft); box-shadow: inset 0 0 0 1px rgba(61, 174, 233, 0.4); }
 ol.steps, ul.plain { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: 4px; }
-.subhead { margin: 6px 0 0; font-family: var(--font-mono); font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
-a.ref { font-family: var(--font-mono); font-size: .82em; white-space: nowrap; color: var(--white); text-decoration: none; border: 1px solid var(--line-strong); border-radius: 6px; padding: 1px 6px; background: var(--surface-2); }
-a.ref:hover { border-color: var(--white); }
-.t { font-family: var(--font-mono); font-size: .88em; color: var(--white); white-space: nowrap; }
-.m { font-family: var(--font-mono); font-size: .88em; color: var(--red); white-space: nowrap; font-weight: 500; }
+.subhead { margin: 6px 0 0; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text2); }
+/* ссылка на пункт — капсула акцентом: видно, что нажимается */
+/* поля капсулы узкие, а к скобкам она придвинута: «(п. 6.4)» читается одним целым, а не «( п. 6.4 )» */
+a.ref { font-size: .82em; font-weight: 600; white-space: nowrap; color: var(--accent-ink); text-decoration: none; border: 0; border-radius: var(--r-full); padding: 1px 5px; margin-inline: -1px; background: var(--accent-soft); font-variant-numeric: tabular-nums; }
+/* круг 4 (DesignQA круга 3, замечание 5): капсула в абзаце — над текстом строки: следующий текст (капсула придвинута на 1 px) и строка ниже
+   (капсула выше строки) больше не ложатся поверх её края — нажимается вся видимая капсула. Вид тот же */
+a.ref { position: relative; }
+td a.ref, .lmeta a.ref { margin-inline-start: 3px; }
+td a.ref, .lmeta a.ref, .lmain a.ref { position: relative; }
+td a.ref::before, .lmeta a.ref::before, .lmain a.ref::before { content: ""; position: absolute; inset: -13px -4px; }   /* «чек», «п. N» в таблице и в строках табло — нажимается на 44 */
+td a.ref::before { inset: -13px -8px; }   /* в таблице «1.2» узкая (28) — и в ширину 44, в пределах полей ячейки */
+/* строки табло (круг 3, DesignQA круга 2 «мешает» 1): «п. N» строкой выше и ✎ / «чек» под ней стоят друг над другом — невидимые зоны
+   не заходят на видимую капсулу соседа: делят промежутки пополам. Внутри строки (капсула → ✎, 8 px) — по 4 px каждой; между
+   строками (✎ → «п. N» следующей, 35 px) — 17 / 18. Обе цели — 40 и больше в высоту (капсула 18 + 18 сверху + 4 снизу; ✎ 22 + 4 + 17) */
+.lmain a.ref::before { inset: -18px -4px -4px; }
+.lmeta a.ref::before { inset: -4px -4px -18px; }
+/* пушту: «§ 1.2» — латиница и цифры; со шрифтом Noto Sans Arabic капсула 30 px в высоту (его высокие верх и низ) — на строке 24
+   капсулы соседних строк налезали друг на друга и на ✎ (DesignQA круга 2: «§ 2.11» на «§ 2.8», «§ 1.2» на ✎); с Inter — 18, как в RU */
+/* круг 4 (DesignQA круга 3, «мешает» 2): за Inter — Noto Sans Arabic: в капсулах есть и слова пушту («رسید» — чек, «اونۍ» в п. 2.1), у Inter
+   арабских букв нет — без него буквы брались из системного шрифта и рассыпались. Высота капсулы — по первому шрифту (Inter), 18, как в круге 3 */
+[dir="rtl"] a.ref { font-family: "DA Pencil", "Inter", "Noto Sans Arabic", system-ui, sans-serif; }
+/* слова пушту в капсуле — «رسید» (чек: ссылка в новой вкладке) и «اونۍ» (ссылка на определение недели, п. 8.3): буквы арабского письма
+   сидят ниже цифр (хвосты ر ی ۍ уходят под строку) — в капсуле по Inter они касались нижнего края (0,6–1,2 px); этим капсулам +4 px снизу:
+   буквы посередине. «§ N» (цифры) — как были, 18 */
+[dir="rtl"] a.ref[target="_blank"], [dir="rtl"] a.ref[href$="#r8-3"] { padding-bottom: 5px; }
+a.ref:hover { background: rgba(61, 174, 233, 0.26); color: #9fd6f3; }
+.t { font-size: .92em; font-weight: 600; color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.m { font-size: .92em; color: var(--red-ink); white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
 
-/* Tables */
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+/* Таблицы */
+.table-wrap { overflow-x: auto; border-radius: var(--r-tile); }
 table { border-collapse: collapse; width: 100%; font-size: .92rem; }
-th, td { text-align: start; padding: 9px 13px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th, td { text-align: start; padding: 10px 14px; border-bottom: 1px solid var(--hair); vertical-align: top; }
 tr:last-child td { border-bottom: 0; }
-th { font-size: .72rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--faint); }
-td.money { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--red); min-width: 7rem; }
+th { font-size: .72rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text2); background: rgba(255, 255, 255, 0.025); }
+td.money { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--red-ink); min-width: 7rem; }
 td.amt { white-space: nowrap; min-width: 0; }
 td.money.plus { color: var(--green); }
-td.mono { font-family: var(--font-mono); color: var(--muted); white-space: nowrap; }
+td.mono { color: var(--text2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* телефон: поля ячеек уже — таблицы не шире, чем у сайта (пушту 320: «−2.99 €» и столбец «بند» были за краем) */
+@media (max-width: 559px) { th, td { padding-inline: 9px; } td { padding-block: 11px; } }   /* шаг строк 44 — зоны «п. N» соседних строк не налезают */
+/* таблица шире экрана — у края, куда ещё листать, текст затухает (признак прокрутки; там, где листать некуда, — без затухания).
+   Затухание сидит на таблице и едет вместе с прокруткой (100cqw — ширина окна таблицы); браузер без scroll-timeline — как сайт */
+@property --fade-s { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fade-e { syntax: "<length>"; inherits: false; initial-value: 0px; }
+/* длина затухания — сколько ещё можно листать, но не больше 28 px (круг 3, DesignQA круга 2, замечание 10: при переливе 1–8 px
+   затухание было всё равно 28 и притушало целый столбец). Каждый край — своя анимация по прокрутке в пикселях: начало — первые
+   28 px прокрутки, конец — последние 28; перелив меньше 28 — затухание ровно на перелив */
+@keyframes da-fade-s-in { from { --fade-s: 0px; } to { --fade-s: 28px; } }
+@keyframes da-fade-s-out { from { --fade-s: 28px; } to { --fade-s: 0px; } }
+@keyframes da-fade-e-in { from { --fade-e: 0px; } to { --fade-e: 28px; } }
+@keyframes da-fade-e-out { from { --fade-e: 28px; } to { --fade-e: 0px; } }
+@keyframes da-fade-pos { from { -webkit-mask-position: 0% 0; mask-position: 0% 0; } to { -webkit-mask-position: 100% 0; mask-position: 100% 0; } }
+@supports (animation-timeline: scroll()) {
+  .table-wrap { container-type: inline-size; }
+  .table-wrap > table, .window {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-s), #000 calc(100% - var(--fade-e)), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 var(--fade-s), #000 calc(100% - var(--fade-e)), transparent);
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+  .table-wrap > table { -webkit-mask-size: 100cqw 100%; mask-size: 100cqw 100%;
+    animation: da-fade-s-in linear both, da-fade-e-out linear both, da-fade-pos linear both;
+    animation-timeline: scroll(nearest inline), scroll(nearest inline), scroll(nearest inline);
+    animation-range: 0px 28px, calc(100% - 28px) 100%, normal; }
+  .window { animation: da-fade-s-in linear both, da-fade-e-out linear both;
+    animation-timeline: scroll(self inline), scroll(self inline); animation-range: 0px 28px, calc(100% - 28px) 100%; }
+  /* пушту: начало прокрутки справа — справа затухает уже пролистанное, слева — что осталось */
+  [dir="rtl"] .table-wrap > table { animation-name: da-fade-e-in, da-fade-s-out, da-fade-pos; animation-direction: normal, normal, reverse; }
+  [dir="rtl"] .window { animation-name: da-fade-e-in, da-fade-s-out; }
+}
 
-/* Rule sheet */
-.sheet-back { position: fixed; inset: 0; background: rgba(0, 0, 0, .55); z-index: 20; }
-.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; max-width: 44rem; margin: 0 auto; max-height: 72vh; overflow: auto; background: var(--surface-2); border: 1px solid var(--line-strong); border-bottom: 0; border-radius: 16px 16px 0 0; padding: 16px max(18px, env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px)); display: grid; gap: 12px; box-shadow: 0 -20px 60px rgba(0, 0, 0, .5); }
+/* Лист пункта — стекло снизу, с ручкой */
+.sheet-back { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 20; animation: mk-fade var(--t) var(--ease); }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; max-width: 44rem; margin: 0 auto; max-height: 72vh; overflow: auto; background: var(--sheet-glass); -webkit-backdrop-filter: saturate(1.5) blur(var(--blur)); backdrop-filter: saturate(1.5) blur(var(--blur)); border: 1px solid var(--edge-hi); border-bottom: 0; border-radius: var(--r-sheet) var(--r-sheet) 0 0; padding: 16px max(20px, env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); display: grid; gap: 12px; box-shadow: var(--shadow-pop); animation: mk-sheet var(--t-move) var(--ease); }
+/* ручки (полоски сверху) нет: смахнуть лист нельзя — закрывается «Закрыть», Esc и нажатием мимо; ручка обещала бы жест */
+@keyframes mk-sheet { from { transform: translateY(32px); opacity: 0; } }
+/* лист сменяет лист (ссылка на пункт внутри листа): затемнение и сам лист остаются, плавно меняется только текст — site.js ставит .swap */
+.sheet.swap { animation: none; }
+.sheet.swap > * { animation: mk-fade var(--t) var(--ease); }
+/* и высота: новый лист едет от высоты прежнего к своей (круг 3, DesignQA круга 2, замечание 1: верх стекла прыгал на 48–120 px за
+   кадр) — site.js ставит .resize и прежнюю высоту, потом свою; строки листа — сверху, не растягиваются на время перехода */
+.sheet { align-content: start; }
+.sheet.resize { overflow: hidden; transition: height var(--t-move) var(--ease); }
+/* уход — site.js ставит .out и удаляет через 240 мс («меньше движения» — сразу) */
+.sheet.out { animation: mk-sheet-out 240ms var(--ease) forwards; pointer-events: none; }
+.sheet-back.out { animation: mk-fade-out 240ms var(--ease) forwards; pointer-events: none; }
+@keyframes mk-sheet-out { to { transform: translateY(32px); opacity: 0; } }
+@keyframes mk-fade-out { to { opacity: 0; } }
+@keyframes mk-fade { from { opacity: 0; } }
 .sheet-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.sheet-top strong { font-family: var(--font-mono); color: var(--white); font-size: .9rem; }
+.sheet-top strong { color: var(--text); font-size: .95rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .sheet-body { display: grid; gap: 8px; }
 .sheet-body p { margin: 0; }
-.sheet-body b { color: var(--white); }
-.sheet-go { justify-self: start; }
+.sheet-body b { color: var(--text); }
+.sheet-go { justify-self: start; background: var(--accent); color: var(--on-accent); box-shadow: none; font-weight: 600; min-height: 40px; }
+.sheet-go:hover { background: #5fbbec; }
 
-/* Board */
+/* Табло */
 .board-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: 10px; }
-.pcard { font: inherit; text-align: start; color: inherit; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 15px; display: grid; gap: 11px; align-content: start; }
-.pcard:hover { border-color: var(--line-strong); }
-.pcard[aria-pressed="true"] { border-color: var(--white); box-shadow: 0 0 0 1px var(--white); }
-.pcard-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-.pname { font-family: var(--font-display); font-weight: 800; color: var(--white); font-size: 1.1rem; }
-.chip { font-family: var(--font-mono); font-size: .72rem; border-radius: 999px; padding: 2px 9px; white-space: nowrap; border: 1px solid var(--line-strong); color: var(--muted); }
-.chip.plus { color: var(--green); border-color: var(--green); }
-.chip.due { color: var(--red); border-color: var(--red); }
-.chip.late { color: var(--bg); background: var(--red); border-color: var(--red); font-weight: 700; }
+.pcard { font: inherit; text-align: start; color: inherit; cursor: pointer; border-radius: var(--r-panel); padding: 16px; display: grid; gap: 12px; align-content: start; transition: background-color var(--t) var(--ease), border-color var(--t) var(--ease), box-shadow var(--t) var(--ease), transform var(--t) var(--ease); }
+.pcard:hover { background: var(--glass-hover); border-color: var(--edge-hi); }
+.pcard:active { transform: scale(0.99); }
+.pcard[aria-pressed="true"] { border-color: var(--accent); background: rgba(61, 174, 233, 0.09); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 0 0 1px var(--accent), 0 16px 40px -18px rgba(61, 174, 233, 0.5); }
+.pcard-top { display: flex; justify-content: space-between; align-items: center; gap: 8px 10px; flex-wrap: wrap; }
+.pname { font-weight: 700; letter-spacing: -0.01em; color: var(--text); font-size: 1.1rem; }
+/* плашки — капсулы с мягкой заливкой цветом смысла */
+.chip { font-size: .74rem; font-weight: 600; line-height: 1.35; border-radius: var(--r-full); padding: 3px 10px; white-space: nowrap; border: 0; color: var(--text2); background: var(--glass-2); font-variant-numeric: tabular-nums; }
+.chip.plus { color: var(--green-ink); background: var(--green-soft); }
+.chip.due { color: var(--red-ink); background: var(--red-soft); }
+.chip.late { color: var(--on-red); background: var(--red); font-weight: 700; box-shadow: 0 4px 14px -4px rgba(255, 105, 97, 0.6); }
 .bal { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.bal-label { color: var(--muted); font-size: .88rem; }
-.bal-num { font-family: var(--font-mono); font-size: 2rem; font-variant-numeric: tabular-nums; }
-.bbar { position: relative; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
-.bfill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 4px; }
-.bzero { position: absolute; top: -2px; bottom: -2px; left: 50%; width: 2px; background: var(--line-strong); }
-.bscale { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: .66rem; color: var(--faint); }
-.facts { margin: 0; display: grid; gap: 3px; font-size: .88rem; }
-.facts div { display: flex; justify-content: space-between; gap: 10px; border-top: 1px dashed var(--line); padding-top: 4px; }
-.facts dt { color: var(--muted); }
-.facts dd { margin: 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-.cashbox { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; border: 1px solid var(--line-strong); border-radius: 14px; padding: 15px 18px; background: var(--surface); }
-.cashbox strong { font-family: var(--font-display); font-weight: 800; color: var(--white); }
-.cashbox small { display: block; color: var(--muted); font-size: .85rem; }
-.cashbox .num { font-family: var(--font-mono); font-size: 1.8rem; color: var(--green); font-variant-numeric: tabular-nums; }
-td.when { font-family: var(--font-mono); white-space: nowrap; font-size: .82rem; color: var(--muted); }
-.kind { font-family: var(--font-mono); font-size: .68rem; border-radius: 6px; padding: 1px 6px; margin-right: 4px; white-space: nowrap; border: 1px solid var(--line-strong); color: var(--muted); }
-.kind-fine, .kind-microwave { color: var(--red); border-color: var(--red); }
-.kind-deposit, .kind-bonus { color: var(--green); border-color: var(--green); }
-.log-list { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
-.lrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 14px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.bal-label { color: var(--text2); font-size: .88rem; }
+.bal-num { font-size: 2.1rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.bbar { position: relative; height: 10px; border-radius: var(--r-full); background: rgba(255, 255, 255, 0.08); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35); overflow: hidden; }
+.bfill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: var(--r-full); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+.bzero { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: rgba(255, 255, 255, 0.45); }
+.bscale { display: flex; justify-content: space-between; font-size: .68rem; font-weight: 500; color: var(--text3); font-variant-numeric: tabular-nums; margin-top: -4px; }
+.facts { margin: 0; display: grid; gap: 0; font-size: .88rem; }
+.facts div { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--hair); padding: 6px 0 5px; }
+.facts dt { color: var(--text2); }
+.facts dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; }
+.cashbox { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-radius: var(--r-panel); padding: 16px 20px; }
+.cashbox strong { font-weight: 700; color: var(--text); }
+.cashbox small { display: block; color: var(--text2); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.cashbox .num { font-size: 1.9rem; font-weight: 600; letter-spacing: -0.03em; color: var(--green); font-variant-numeric: tabular-nums; }
+td.when { white-space: nowrap; font-size: .84rem; color: var(--text2); font-variant-numeric: tabular-nums; }
+.kind { font-size: .7rem; font-weight: 600; border-radius: var(--r-full); padding: 2px 8px; margin-inline-end: 4px; white-space: nowrap; color: var(--text2); background: var(--glass-2); vertical-align: 1px; }
+.kind-fine, .kind-microwave { color: var(--red-ink); background: var(--red-soft); }
+.kind-deposit, .kind-bonus { color: var(--green-ink); background: var(--green-soft); }
+.log-list { border-radius: var(--r-panel); overflow: hidden; }
+.lrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; padding: 15px 16px; border-bottom: 1px solid var(--hair); }   /* круг 3: было 4 / 12 — место, чтобы «п. N» и ✎ друг над другом обе нажимались на 40+ без наложения зон */
 .lrow:last-child { border-bottom: 0; }
-.lmain { min-width: 0; }
-.lamt { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--red); white-space: nowrap; }
+.lmain { min-width: 0; overflow-wrap: anywhere; }   /* длинное слово, ссылка, имя — переносятся, а не уходят за край и в столбец таймера */
+.lamt { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--red-ink); white-space: nowrap; }
 .lamt.plus { color: var(--green); }
-.lmeta { grid-column: 1; font-family: var(--font-mono); font-size: .78rem; color: var(--faint); }
-.filter { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .9rem; color: var(--muted); }
-.empty { margin: 0; padding: 16px; border: 1px dashed var(--line-strong); border-radius: 12px; color: var(--muted); text-align: center; }
+.lmeta { grid-column: 1; min-width: 0; overflow-wrap: anywhere; font-size: .8rem; color: #b0b0b5; font-variant-numeric: tabular-nums; }
+.filter { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; font-size: .9rem; color: var(--text2); padding: 6px 6px 6px 14px; border-radius: var(--r-full); background: var(--accent-soft); box-shadow: inset 0 0 0 1px rgba(61, 174, 233, 0.35); justify-self: start; }
+.filter b { color: var(--text); }
+.filter:not([hidden]) { animation: mk-fade var(--t-move) var(--ease); }
+/* «Показать всех» — «Только: …» гаснет плавно, потом убирается (display в конце перехода) */
+.filter { transition: opacity var(--t) var(--ease), transform var(--t) var(--ease), display var(--t) allow-discrete; }
+.filter[hidden] { display: none; opacity: 0; transform: translateY(-4px); }
+.empty { margin: 0; padding: 18px; border: 1px dashed var(--edge-hi); border-radius: var(--r-tile); color: var(--text2); text-align: center; background: rgba(255, 255, 255, 0.025); }
 
-.foot { color: var(--faint); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 16px; }
+.foot { color: var(--text2); font-size: .85rem; border-top: 1px solid var(--hair); padding-top: 16px; }
 
 @media (max-width: 420px) { .clause { grid-template-columns: 2.5rem minmax(0, 1fr); } .zone { min-height: 4.8rem; } }
-@media (prefers-reduced-motion: reduce) { .clause { transition: none; } }
+/* «меньше движения» — без анимации; затухание у края таблиц и полосы — не движение (идёт за прокруткой), остаётся. ::details-content
+   звёздочка не достаёт — свёртка раскрытого ехала 240 мс (DesignQA круга 2, замечание 2): отдельным правилом (браузер без него
+   пропускает только это правило) */
+@media (prefers-reduced-motion: reduce) {
+  *:not(.table-wrap > table, .window), *::before, *::after { animation: none !important; transition: none !important; }
+  ::details-content { transition: none !important; }
+}
 
-/* Language switch */
+/* Язык — маленькая капсула-сегмент */
 .bar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.lang { display: flex; gap: 2px; border: 1px solid var(--line-strong); border-radius: 999px; padding: 2px; }
-.lang a { text-decoration: none; color: var(--muted); font-family: var(--font-mono); font-size: .78rem; padding: 6px 10px; border-radius: 999px; }
-.lang a[lang="ps"] { font-family: "Noto Sans Arabic", var(--font-body); }
-.lang a:hover { color: var(--white); }
-.lang a[aria-current="true"] { background: var(--white); color: var(--bg); font-weight: 600; }
+.lang { display: flex; gap: 2px; border: 0; border-radius: var(--r-full); padding: 3px; background: var(--glass-2); box-shadow: inset 0 0 0 1px var(--edge); }
+.lang a { display: inline-flex; align-items: center; min-height: 36px; text-decoration: none; color: var(--text2); font-size: .78rem; font-weight: 600; padding: 7px 10px; border-radius: var(--r-full); }
+.lang a[lang="ps"] { font-family: var(--font-ar); font-weight: 700; }
+.lang a:hover { color: var(--text); background: var(--glass-2); }
+.lang a[aria-current="true"] { background: var(--thumb); color: var(--text); box-shadow: var(--shadow-thumb), inset 0 1px 0 rgba(255, 255, 255, 0.1); }
 
-/* Pashto: right to left, Arabic-script font */
-[dir="rtl"] body, body[dir="rtl"] { font-family: "Noto Sans Arabic", var(--font-body); }
-[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] .brand, [dir="rtl"] .pname, [dir="rtl"] .wkp-title strong, [dir="rtl"] .card-link strong { font-family: "Noto Sans Arabic", var(--font-display); }
+/* Пушту: справа налево, шрифт арабского письма */
+[dir="rtl"] body, body[dir="rtl"] { font-family: var(--font-ar); }
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] .brand, [dir="rtl"] .pname, [dir="rtl"] .wkp-title strong, [dir="rtl"] .card-link strong { font-family: var(--font-ar); letter-spacing: 0; }
+[dir="rtl"] h1 { line-height: 1.3; }
 [dir="rtl"] .plan { direction: ltr; }
 [dir="rtl"] .plan > * { direction: rtl; }
 [dir="rtl"] .bbar, [dir="rtl"] .bscale { direction: ltr; }
 [dir="rtl"] .wd b { font-size: .7rem; }
-[dir="rtl"] .cal-dow { font-family: "Noto Sans Arabic", var(--font-body); font-size: .66rem; }
+@media (max-width: 559px) { [dir="rtl"] .wd b { font-size: .66rem; font-weight: 400; } }   /* как названия дней в календаре: жирные не влезали */
+@media (max-width: 400px) { [dir="rtl"] .wd span { white-space: normal; } }   /* «له» над «00:01» — по пробелу */
+/* круг 3 (DesignQA круга 2, замечание 8): пушту 320–360 — названия дней соседних ячеек были в 2 px, вплотную к краям ячеек
+   («پنځشنبه څلورشنبه دریشنبه» читалось слитно): поля ячейки 1 px (зазор между названиями 4, как у сайта), буквы на 0,04 rem мельче
+   (как названия дней в календаре на этих ширинах) — полоса почти не шире прежней */
+@media (max-width: 363px) { [dir="rtl"] .wd { padding-inline: 1px; } [dir="rtl"] .wd b { font-size: .62rem; } }   /* до 363: на 361–362 п. 2.2 вылезала на 2–3 px (было и в круге 2) */
+[dir="rtl"] .cal-dow { font-family: var(--font-ar); font-size: .66rem; font-weight: 400; }   /* как на сайте: жирные названия дней слипались на 320–375 */
+@media (max-width: 360px) { [dir="rtl"] .cal-dow { font-size: .62rem; } }   /* 320–360: между «څلورشنبه» и «پنځشنبه» — зазор, как у сайта и больше */
 [dir="rtl"] .m, [dir="rtl"] .eur, [dir="rtl"] .amt, [dir="rtl"] .lamt, [dir="rtl"] .bal-num, [dir="rtl"] .cashbox .num,
 [dir="rtl"] .facts dd, [dir="rtl"] td.when, [dir="rtl"] .wkp-title span, [dir="rtl"] summary small { unicode-bidi: isolate; direction: ltr; }
 [dir="rtl"] .t, [dir="rtl"] td.money, [dir="rtl"] .wd span, [dir="rtl"] .wkp-due b, [dir="rtl"] .draft, [dir="rtl"] .chip { unicode-bidi: plaintext; }
 .eur { white-space: nowrap; }
-@media (max-width: 420px) {
+@media (max-width: 559px) {
   #s2 .table-wrap table { font-size: .84rem; }
   #s2 .table-wrap th, #s2 .table-wrap td { padding: 8px 7px; }
 }
 
-/* Back button (phones have no visible browser back inside chat apps) */
+/* «Назад» — капсула стеклом (в чатах на телефоне браузерного «назад» не видно) */
 .bar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.back { font: inherit; font-size: .9rem; font-weight: 600; color: var(--white); background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 999px; padding: 7px 14px; min-height: 40px; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
-.back:hover { border-color: var(--white); }
+.back { font: inherit; font-size: .9rem; font-weight: 600; color: var(--text); background: var(--glass-2); border: 0; box-shadow: inset 0 0 0 1px var(--edge-hi); border-radius: var(--r-full); padding: 7px 14px; min-height: 40px; cursor: pointer; white-space: nowrap; transition: background-color var(--t) var(--ease); }
+.back:hover { background: var(--glass-hover); }
 
-/* Calendar: "now" line inside today's cell, like a playhead on a timeline */
-.cal-now { font-family: var(--font-mono); font-size: .76rem; color: var(--muted); }
-.nowline { position: absolute; top: 3px; bottom: 3px; width: 2px; margin-inline-start: -1px; border-radius: 2px; background: var(--white); box-shadow: 0 0 0 1px rgba(0, 0, 0, .35), 0 0 6px rgba(255, 255, 255, .6); pointer-events: none; }
+/* Календарь: черта «сейчас» в сегодняшнем дне — как бегунок на таймлайне */
+.cal-now { font-size: .78rem; color: var(--text2); font-variant-numeric: tabular-nums; }
+/* круг 3 (DesignQA круга 2, замечание 7): черта ходит внутри кольца «сегодня» — от 8 px до края клетки −8 px (site.js: --now-in),
+   сверху и снизу — 6 px от рамки; до кольца (внутренний край — 4 px от края) всегда ≥ 2 px, и у края недели линии не сходятся */
+.cal-day.today { --now-in: 8px; }
+.nowline { position: absolute; top: 6px; bottom: 6px; width: 2px; margin-inline-start: -1px; border-radius: 2px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 0 8px rgba(255, 255, 255, 0.7); pointer-events: none; }
 [dir="rtl"] .cal-now { unicode-bidi: plaintext; }
-/* пушту: буквы арабского письма должны сливаться — без разрядки, арабские глифы шрифтом Noto */
-[dir="rtl"] { --font-mono: "JetBrains Mono", "Noto Sans Arabic", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-[dir="rtl"] h1, [dir="rtl"] .zone .st, [dir="rtl"] .subhead, [dir="rtl"] th { letter-spacing: 0; }
+/* пушту: буквы арабского письма сливаются — без разрядки */
+[dir="rtl"] h1, [dir="rtl"] .zone .st, [dir="rtl"] .subhead, [dir="rtl"] th, [dir="rtl"] .block-head h2, [dir="rtl"] .sec h2, [dir="rtl"] .cal-head strong { letter-spacing: 0; }
+[dir="rtl"] .lamt.timer { text-align: left; }   /* слева направо, как на сайте (иначе дата и время меняются местами), но к внешнему краю */
 
 /* табло: отменённые и оспариваемые записи, кто внёс, таймер претензий */
-.lrow.off .lmain, .lrow.off .lamt, tr.off td { text-decoration: line-through; color: var(--faint); }
+.lrow.off .lmain, .lrow.off .lamt, tr.off td { text-decoration: line-through; text-decoration-color: rgba(255, 255, 255, 0.35); color: var(--text3); }
+/* пушту: у Noto Sans Arabic зачёркивание стоит по верху букв (читалось как надчёркивание) — вместо него черта подчёркивания,
+   поднятая к середине букв */
+[dir="rtl"] .lrow.off .lmain, [dir="rtl"] .lrow.off .lamt, [dir="rtl"] tr.off td { text-decoration-line: underline; text-underline-offset: -0.27em; text-decoration-skip-ink: none; text-decoration-thickness: 1px; }
+.lrow.off .kind { color: var(--text3); background: none; padding-inline: 0; }
 .lrow.wait .lamt, tr.wait .amt { color: var(--yellow); }
-.chip.st { margin-inline-start: 6px; text-decoration: none; display: inline-block; }
-.timer { color: var(--red); font-size: .9rem; text-align: end; white-space: normal; max-width: 15ch; }
-.timer.wait { color: var(--muted); }
-.timer.late { color: var(--bg); background: var(--red); border-radius: 6px; padding: 1px 6px; font-weight: 700; }
-.chip.st.disputed { color: var(--yellow); border-color: var(--yellow); }
+.chip.st { margin-inline-start: 6px; text-decoration: none; display: inline-block; vertical-align: 1px; padding: 2px 9px; font-size: .7rem; }
+/* круг 4 (DesignQA круга 3, замечание 6): в строке журнала плашка «оспаривается / отменено», перенесённая в начало строки, стояла с отступом
+   6 px — отступ теперь у «п. N» перед ней (в конце строки его не видно); без «п. N» перед плашкой — пробел текста, как перед ✎ */
+.lmain .chip.st { margin-inline-start: 0; }
+.lmain a.ref:has(+ .chip.st) { margin-inline-end: 6px; }
+/* таймер претензии: идёт — красным числом; штраф идёт — красная капсула; ждём — серым; оспаривается — жёлтым */
+.timer { color: var(--red-ink); font-size: .88rem; font-weight: 600; text-align: end; white-space: normal; max-width: 15ch; line-height: 1.3; }
+.timer.wait { color: var(--text2); font-weight: 500; }
+.timer.late { color: var(--on-red); background: var(--red); border-radius: var(--r-small); padding: 3px 8px; font-weight: 700; box-shadow: 0 4px 14px -4px rgba(255, 105, 97, 0.6); }
+/* красная плашка «штраф идёт с …» — по тексту (круг 3, DesignQA круга 2, замечание 6: при 15ch текст в две строки уже рамки, поля
+   были 37 / 8). Ширина — по самой длинной строке своего языка (цифры табличные — ширина та же при любой дате), текст по центру:
+   RU «штраф идёт с / 04.12 21:00» — 12ch, EN «fine running since / 04.12 21:00» — 15ch, пушту (три строки) — 14ch; поля 8–12 px */
+.timer.late { max-width: 12ch; text-align: center; }
+:lang(en) .timer.late { max-width: 15ch; }
+[dir="rtl"] .lamt.timer.late { max-width: 14ch; text-align: center; }
+.chip.st.disputed { color: var(--yellow); background: var(--yellow-soft); }
+.chip.st.cancelled { color: var(--text3); background: none; }
 .timer.disputed { color: var(--yellow); }
-.bpend { position: absolute; top: 0; bottom: 0; background: var(--yellow); }
+/* оспариваемое на полосе — жёлтое в косую штриховку: ещё не в балансе */
+.bpend { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(-45deg, var(--yellow) 0 4px, rgba(255, 214, 10, 0.6) 4px 8px);
+  box-shadow: 1px 0 0 var(--yellow), -1px 0 0 var(--yellow); }   /* по 1 px жёлтого с краёв: скруглённый конец заливки под штриховкой не выглядывает светлой чертой */
 .facts dd.pend { color: var(--yellow); }
 
 /* табло: карандаш «оспорить», переписка под записью, выбор уведомлений */
-.pen { text-decoration: none; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 6px; padding: 0 6px; margin-inline-start: 4px; font-family: var(--font-body); }
-.pen:hover, .pen:focus { color: var(--yellow); border-color: var(--yellow); }
-.thread { grid-column: 1 / -1; margin-top: 4px; padding: 6px 10px; border-inline-start: 2px solid var(--yellow); background: var(--yellow-bg); border-radius: 6px; font-size: .82rem; color: var(--ink); display: grid; gap: 2px; }
-.nlead { color: var(--muted); margin: 8px 0 10px; }
-.notify { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-.nme select { margin-inline-start: 6px; background: var(--bg); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 8px; padding: 4px 8px; font: inherit; }
-.nkey { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.nkey label { display: flex; flex: 1 1 15em; align-items: center; gap: 6px; max-width: 26em; }
-.nkey input { flex: 1; min-width: 0; background: var(--bg); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 8px; padding: 4px 8px; font: inherit; }
-.nkey-msg { color: var(--muted); font-size: .88rem; }
-.nkey-msg.bad { color: var(--red); }
-.nkey.ok { display: block; color: var(--green); }
-.nkey-forget { font: inherit; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
-.nkey-forget:hover, .nkey-forget:focus { color: var(--white); }
-.nlist { display: grid; gap: 6px; }
-.nopt { display: flex; gap: 8px; align-items: flex-start; }
-.nopt input { margin-top: 3px; accent-color: var(--green); }
-.nsend { justify-self: start; text-decoration: none; }
-.facts dd.bonus { color: var(--muted); }
+.pen { position: relative; display: inline-flex; align-items: center; gap: 4px; text-decoration: none; color: var(--text); font-family: var(--font); font-size: .76rem; font-weight: 600; line-height: 1; border: 0; border-radius: var(--r-full); padding: 5px 10px; margin-inline-start: 0; background: var(--glass-2); box-shadow: inset 0 0 0 1px var(--edge-hi); vertical-align: 1px; white-space: nowrap; transition: color var(--t) var(--ease), background-color var(--t) var(--ease), box-shadow var(--t) var(--ease); }
+/* перед ✎ — пробел (как перед «п. N»); своего отступа нет: перенесённая на новую строку, она стоит ровно у края (было +4 px) */
+.pen::before { content: ""; position: absolute; inset: -4px -2px -17px; }   /* цель под палец — 43 в высоту: вверх только 4 px (над ✎ бывает «п. N» в 8 px — её капсула не перехватывается), остальное вниз, к краю строки */
+.pen:hover, .pen:focus-visible { color: var(--yellow); background: var(--yellow-soft); box-shadow: inset 0 0 0 1px rgba(255, 214, 10, 0.45); }
+[dir="rtl"] .pen { font-family: var(--font-ar); }
+.thread { grid-column: 1 / -1; min-width: 0; overflow-wrap: anywhere; margin-top: 6px; padding: 8px 12px; border-inline-start: 3px solid var(--yellow); background: rgba(255, 214, 10, 0.07); border-radius: var(--r-field); font-size: .84rem; color: var(--text); display: grid; gap: 3px; }
+.nlead { color: var(--text2); margin: 8px 0 10px; }
+.notify { display: grid; gap: 12px; padding: 16px; border-radius: var(--r-panel); }
+.nme { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-weight: 600; }
+.nme select { margin-inline-start: 0; min-height: 44px; min-width: 12rem; max-width: 100%; appearance: none; -webkit-appearance: none; background: var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%23a1a1a6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center; color: var(--text); border: 1px solid var(--edge-hi); border-radius: var(--r-field); padding: 0 34px 0 12px; font: inherit; font-weight: 500; transition: border-color var(--t) var(--ease), box-shadow var(--t) var(--ease); }
+[dir="rtl"] .nme select { background-position: left 12px center; padding: 0 12px 0 34px; }
+.nme select:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
+/* код-фраза (сайт 941ed5d; круг 4 — DesignQA круга 3, «мешает» 1): строка как на сайте — «Код-фраза [поле]», «Ввести», ответ (не влезли —
+   переносятся). Поле — как «Я — выбери себя» над ним (44, поле RightSys, фокус — кромка акцентом и кольцо); «Ввести» — капсула той же
+   высоты, пока проверяет — приглушена; ответ: «Проверяю…» — серым, «Не та фраза» — красным, и поле — красной кромкой; принята — зелёная
+   плашка «✓ … · забыть», «забыть» — капсула (нажимается на 44). Поле ширину строки не задаёт (ширина 0 и растёт): ничего шире экрана —
+   на сайте в пушту на телефоне браузерное поле распирало табло до 462 px */
+.nkey { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0; }
+.nkey label { display: flex; flex: 1 1 15em; align-items: center; gap: 8px; max-width: 26em; min-width: 0; font-weight: 600; }
+.nkey input { flex: 1 1 0; width: 0; min-width: 0; min-height: 44px; margin: 0; padding: 0 12px; font: inherit; font-weight: 500; color: var(--text); background: var(--field); border: 1px solid var(--edge-hi); border-radius: var(--r-field); transition: border-color var(--t) var(--ease), box-shadow var(--t) var(--ease); }
+.nkey input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
+.nkey input::selection { background: rgba(61, 174, 233, 0.45); color: var(--text); }
+.nkey .btn { min-height: 44px; padding-inline: 18px; }
+.nkey .btn:disabled { cursor: progress; opacity: 0.6; transform: none; }
+.nkey-msg { color: var(--text2); font-size: .88rem; line-height: 1.4; min-width: 0; }
+.nkey-msg:empty { margin-inline-start: -10px; }   /* пустой ответ места не берёт: без пустого ряда при переносе */
+.nkey-msg.bad { color: var(--red-ink); font-weight: 500; }
+.nkey:has(.nkey-msg.bad) input { border-color: rgba(255, 105, 97, 0.75); }
+.nkey:has(.nkey-msg.bad) input:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(255, 105, 97, 0.35); }
+.nkey.ok { display: block; color: var(--green-ink); font-weight: 500; line-height: 1.75; padding-block: 8px; padding-inline: 14px 8px; border-radius: var(--r-tile); background: var(--green-soft); box-shadow: inset 0 0 0 1px rgba(48, 209, 88, 0.3); }
+.nkey-forget { position: relative; display: inline-flex; align-items: center; min-height: 28px; margin: 0; padding: 3px 12px; font: inherit; font-size: .84rem; font-weight: 600; line-height: 1.2; color: var(--text); background: rgba(255, 255, 255, 0.1); border: 0; border-radius: var(--r-full); box-shadow: inset 0 0 0 1px var(--edge-hi); cursor: pointer; vertical-align: middle; transition: background-color var(--t) var(--ease), transform var(--t) var(--ease); }
+.nkey-forget::before { content: ""; position: absolute; inset: -8px -4px; }   /* 28 + 8 + 8 = 44: в пределах полей плашки */
+.nkey-forget:hover, .nkey-forget:focus-visible { background: var(--glass-press); }
+.nkey-forget:active { transform: scale(0.98); }
+.nlist { display: grid; gap: 0; }
+.nopt { display: flex; gap: 12px; align-items: center; min-height: 44px; padding: 4px 0; border-top: 1px solid var(--hair); cursor: pointer; }
+.nopt:first-child { border-top: 0; }
+.nopt input { margin: 0; flex: none; width: 20px; height: 20px; accent-color: var(--accent); cursor: pointer; }
+.nsend { justify-self: start; text-decoration: none; background: var(--accent); color: var(--on-accent); box-shadow: 0 6px 18px -6px rgba(61, 174, 233, 0.6); font-weight: 600; min-height: 44px; padding: 10px 18px; white-space: normal; text-align: center; }
+.nsend:hover { background: #5fbbec; }
+.facts dd.bonus { color: var(--text2); }
+
+/* без прозрачности (настройка системы) и без размытия (старый браузер) — сплошные поверхности */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .bar, body::before { background: rgba(22, 22, 24, 0.97); }
+  .sheet { background: #2c2c2f; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  body::after { display: none; }
+  .bar, body::before { background: #1e1e20; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .sheet { background: #2c2c2f; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .wkp, .cal, .card-link, .pcard, .cashbox, .log-list, .table-wrap, details, .notify { background: #222224; }
+}
+
+/* телефон: шапка в два ряда — название и язык, ниже разделы во всю ширину (моя идея: было три ряда, 145 точек). До его «да» —
+   только с классом html.hdr2 (переключатель сцены «Шапка в два ряда»); без класса шапка как на сайте. Да — убрать «html.hdr2 ».
+   Правило — в конце файла, чтобы перебить .bar-right выше */
+@media (max-width: 560px) {
+  html.hdr2 .bar-right { display: contents; }
+  html.hdr2 .lang { order: 1; margin-inline-start: auto; }
+  html.hdr2 .site-nav { order: 2; flex: 1 0 100%; flex-wrap: nowrap; }
+  html.hdr2 .site-nav a { flex: 1; text-align: center; padding-inline: 8px; }
+  html.hdr2 .back:not([hidden]) + .brand { display: none; }   /* есть «Назад» — названия нет: значок без подписи читался как кнопка */
+}
+@media (max-width: 719px) {   /* шапка в два-три ряда: «Журнал» после нажатия на жильца и пункт по ссылке — не под ней */
+  .block-head h2, .sec, .clause { scroll-margin-top: 128px; }
+}
+@media (max-width: 560px) { html:not(.hdr2) .block-head h2, html:not(.hdr2) .sec, html:not(.hdr2) .clause { scroll-margin-top: 176px; } }
+@media (max-width: 360px) {   /* iPhone SE: название и язык — ещё в один ряд */
+  html.hdr2 .brand { font-size: .9rem; gap: 8px; }
+  html.hdr2 .brand::before { width: 28px; height: 18px; background-image: url(logo-28.png); background-image: -webkit-image-set(url(logo-28.png) 1x, url(logo-28@2x.png) 2x); background-image: image-set(url(logo-28.png) 1x, url(logo-28@2x.png) 2x); }
+  html.hdr2 .lang a { padding-inline: 7px; }
+}
+/* 422–760: шапка плотнее — в один ряд с той же ширины, что у сайта (RU «Правила» и «Табло» с «← Назад»: с ≈ 680 px, у сайта
+   с 673; было с 717 — на 673–716 шапка была в два ряда, а отступ перехода — на один; EN и пушту «Главная» — с ≈ 530, как у сайта) */
+@media (min-width: 422px) and (max-width: 760px) {
+  .bar-in, .bar-left { gap: 8px; }
+  .brand { gap: 6px; }
+  .brand::before { width: 26px; height: 17px; background-image: url(logo-26.png); background-image: -webkit-image-set(url(logo-26.png) 1x, url(logo-26@2x.png) 2x); background-image: image-set(url(logo-26.png) 1x, url(logo-26@2x.png) 2x); }   /* маскот: шире плитки на 4 px — зазор до названия на 2 px меньше, пороги «в один ряд» на 2 px позже прежних и не позже сайта */
+  .site-nav a { padding-inline: 10px; }
+  .lang a { padding-inline: 8px; }
+  .back { padding-inline: 12px; }
+  .bar-in { column-gap: 6px; }   /* круг 3: Главная в один ряд — RU с 573, EN с 528 (у сайта 573 / 529; было 575 / 530) */
+}
+/* ≤ 421 (три ряда → два): разделы — поля 12 вместо 14, ряд «разделы + язык» уже на 12 px — два ряда с той же ширины, что у сайта и
+   раньше (круг 3, DesignQA круга 2, замечание 3: EN — три ряда на 378–387, пушту — на 366–371) */
+@media (max-width: 421px) { .site-nav a { padding-inline: 12px; } }

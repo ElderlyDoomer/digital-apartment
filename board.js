@@ -116,7 +116,7 @@
       kind: { fine: 'штраф', microwave: 'микроволновка', deposit: 'пополнение', bonus: 'бонус', refund: 'возврат' }, bonusText: 'Бонус месяца',
       flow: function (a, b) { return 'пришло ' + a + ' · потрачено ' + b; },
       demoOn: 'Показать настоящее табло', demoOff: 'Показать пример',
-      by: 'внёс ', claude: 'Клод', status: { disputed: 'оспаривается', cancelled: 'отменено' }, receipt: 'чек', disputedRow: 'Оспаривается', bonusRow: 'Из них бонусные', penShort: 'оспорить',
+      by: 'внёс\u00a0', claude: 'Клод', status: { disputed: 'оспаривается', cancelled: 'отменено' }, receipt: 'чек', disputedRow: 'Оспаривается', bonusRow: 'Из них бонусные', penShort: 'оспорить',
       zones: { k: 'кухня', t: 'туалет', c: 'коридор', b: 'ванная' }, day: 'д',
       unknown: 'виновный не назван', fineIn: function (t) { return 'штраф через ' + t; },
       fineRun: function (d) { return 'штраф идёт с ' + d; }, waiting: 'ждём второе фото или признание',
@@ -137,7 +137,7 @@
       kind: { fine: 'fine', microwave: 'microwave', deposit: 'top-up', bonus: 'bonus', refund: 'refund' }, bonusText: 'Monthly bonus',
       flow: function (a, b) { return 'in ' + a + ' · spent ' + b; },
       demoOn: 'Show the real board', demoOff: 'Show example',
-      by: 'by ', claude: 'Claude', status: { disputed: 'disputed', cancelled: 'cancelled' }, receipt: 'receipt', disputedRow: 'Disputed', bonusRow: 'Of which bonus', penShort: 'dispute',
+      by: 'by\u00a0', claude: 'Claude', status: { disputed: 'disputed', cancelled: 'cancelled' }, receipt: 'receipt', disputedRow: 'Disputed', bonusRow: 'Of which bonus', penShort: 'dispute',
       zones: { k: 'kitchen', t: 'toilet', c: 'hallway', b: 'bathroom' }, day: 'd',
       unknown: 'nobody admitted yet', fineIn: function (t) { return 'fine in ' + t; },
       fineRun: function (d) { return 'fine running since ' + d; }, waiting: 'waiting for a second photo or an admission',
@@ -158,7 +158,7 @@
       kind: { fine: 'جریمه', microwave: 'مایکروویو', deposit: 'پیسې زیاتول', bonus: 'بونس', refund: 'بېرته ورکړه' }, bonusText: 'د میاشتې بونس',
       flow: function (a, b) { return 'راغلي ' + a + ' · لګول شوي ' + b; },
       demoOn: 'ریښتینی حساب وښایاست', demoOff: 'بېلګه وښایاست',
-      by: 'ثبت: ', claude: 'کلاډ', status: { disputed: 'اعتراض شوی', cancelled: 'لغوه شوی' }, receipt: 'رسید', disputedRow: 'اعتراض شوی', bonusRow: 'له دې جملې بونس', penShort: 'اعتراض',
+      by: 'ثبت:\u00a0', claude: 'کلاډ', status: { disputed: 'اعتراض شوی', cancelled: 'لغوه شوی' }, receipt: 'رسید', disputedRow: 'اعتراض شوی', bonusRow: 'له دې جملې بونس', penShort: 'اعتراض',
       zones: { k: 'پخلنځی', t: 'تشناب', c: 'دهلېز', b: 'حمام' }, day: 'ورځ',
       unknown: 'مسؤل لا نه دی معلوم', fineIn: function (t) { return 'تر جریمې پورې ' + t; },
       fineRun: function (d) { return 'له ' + d + ' راهیسې جریمه روانه ده'; }, waiting: 'دویم عکس یا اعتراف ته انتظار',
@@ -179,7 +179,7 @@
     var s = a % 100 === 0 ? String(a / 100) : (a / 100).toFixed(2).replace('.', S.dec);
     return (c < 0 ? '−' : (signed && c > 0 ? '+' : '')) + s + ' €';
   }
-  function fullDate(iso, time) { var p = iso.split('-'); return p[2] + '.' + p[1] + '.' + p[0] + (time ? ' ' + time : ''); }
+  function fullDate(iso, time) { var p = iso.split('-'); return p[2] + '.' + p[1] + '.' + p[0] + (time ? '\u00a0' + time : ''); }
   function txt(v) { return v == null ? '' : (typeof v === 'string' ? v : (v[LANG] || v.ru || '')); }
   function nameOf(p) { return p ? txt(p.name) : ''; }
   function ruleHref(rule) { return 'rules.html#r' + String(rule).replace('.', '-'); }
@@ -199,16 +199,16 @@
     if (!e.thread || !e.thread.length) return null;
     var box = el('div', 'thread');
     e.thread.forEach(function (m) {
-      box.appendChild(el('div', null, shortDT(m.t) + ' · ' + (nameOf(byId[m.from]) || m.from) + ': ' + m.text));
+      box.appendChild(el('div', null, shortDT(m.t) + '\u00a0· ' + (nameOf(byId[m.from]) || m.from) + ': ' + m.text));
     });
     return box;
   }
   function byText(e, byId) {
     if (!e.by) return '';
-    return ' · ' + S.by + (e.by === 'claude' ? S.claude : (nameOf(byId[e.by]) || e.by));
+    return '\u00a0· ' + S.by + (e.by === 'claude' ? S.claude : (nameOf(byId[e.by]) || e.by));
   }
   function localISO(s) { return s ? s.replace(' ', 'T') : s; }        // «2026-12-06T20:10:00» — местное время квартиры
-  function shortDT(s) { var d = s.slice(0, 10), t = s.slice(11, 16); return fullDate(d).slice(0, 5) + ' ' + t; }
+  function shortDT(s) { var d = s.slice(0, 10), t = s.slice(11, 16); return fullDate(d).slice(0, 5) + '\u00a0' + t; }
   function left(ms) {
     var s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600),
         m = Math.floor(s % 3600 / 60), x = s % 60, p = function (n) { return String(n).padStart(2, '0'); };
@@ -231,7 +231,7 @@
       if (c.rule) { var a = el('a', 'ref', S.rule + c.rule); a.href = ruleHref(c.rule); what.appendChild(a); }
       row.appendChild(what);
       var tm = el('div', 'lamt timer'); row.appendChild(tm);
-      var cm = el('div', 'lmeta', (c.who ? nameOf(byId[c.who]) : S.unknown) + ' · ' + S.opened(shortDT(c.opened)) + byText(c, byId) + ' ');
+      var cm = el('div', 'lmeta', (c.who ? nameOf(byId[c.who]) : S.unknown) + '\u00a0· ' + S.opened(shortDT(c.opened)) + byText(c, byId) + ' ');
       cm.appendChild(pen(S.penClaim(c.id, (txt(c.what) || c.kind) + (c.rule ? ', ' + S.rule + c.rule : ''))));
       row.appendChild(cm);
       var th = thread(c, byId); if (th) row.appendChild(th);
@@ -268,7 +268,7 @@
     if (st === 'off') return null;
     var row;
     if (st === 'open') {
-      row = el('div', 'nkey ok', S.keyOk + ' · ');
+      row = el('div', 'nkey ok', S.keyOk + '\u00a0· ');
       var fg = el('button', 'nkey-forget', S.keyForget); fg.type = 'button';
       fg.addEventListener('click', function () { AGENT.forget(); render(); renderNotify(data); });
       row.appendChild(fg);
@@ -388,8 +388,8 @@
       var plus = e.type === 'deposit' || e.type === 'bonus';
       row.appendChild(el('div', 'lamt' + (plus ? ' plus' : ''), money(plus ? cents(e.amount) : -cents(e.amount), true)));
       if (e.status) { row.classList.add(e.status === 'cancelled' ? 'off' : 'wait'); what.appendChild(el('span', 'chip st ' + e.status, S.status[e.status] || e.status)); }
-      var meta = el('div', 'lmeta', fullDate(e.date, e.time) + (state.who ? '' : ' · ' + nameOf(byId[e.who])) + byText(e, byId));
-      if (e.receipt) { var r = el('a', 'ref', ' · ' + S.receipt); r.href = e.receipt; r.target = '_blank'; r.rel = 'noopener'; meta.appendChild(r); }
+      var meta = el('div', 'lmeta', fullDate(e.date, e.time) + (state.who ? '' : '\u00a0· ' + nameOf(byId[e.who])) + byText(e, byId));
+      if (e.receipt) { var r = el('a', 'ref', '\u00a0· ' + S.receipt); r.href = e.receipt; r.target = '_blank'; r.rel = 'noopener'; meta.appendChild(r); }
       if (e.id && e.type !== 'bonus' && e.status !== 'cancelled') {
         meta.appendChild(document.createTextNode(' '));
         meta.appendChild(pen(S.penEntry(e.id, fullDate(e.date) + ', ' + (S.kind[e.type] || e.type) + ' ' + money(cents(e.amount)) + (e.rule ? ', ' + S.rule + e.rule : ''))));

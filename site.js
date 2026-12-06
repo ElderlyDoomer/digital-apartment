@@ -138,7 +138,8 @@
         if (iso(d) === iso(today)) {
           // черта «сейчас»: где мы внутри сегодняшнего дня (начало дня — у начала клетки)
           var line = el('i', 'nowline');
-          line.style.insetInlineStart = (100 * (today.getHours() * 60 + today.getMinutes()) / 1440).toFixed(1) + '%';
+          // ход черты — между отступами --now-in от краёв клетки (стиль: внутри кольца «сегодня»; нет переменной — от края до края)
+          line.style.insetInlineStart = 'calc(var(--now-in, 0px) + (100% - 2 * var(--now-in, 0px)) * ' + ((today.getHours() * 60 + today.getMinutes()) / 1440).toFixed(4) + ')';
           line.title = hhmm(today);
           cell.appendChild(line);
         }
@@ -162,13 +163,27 @@
   // ---------- Ссылки на пункты ----------
   var back = null, sheet = null, lastFocus = null;
   function currentPage() { return (location.pathname.split('/').pop() || 'index.html'); }
-  function close() {
+  function close(now) {
     if (!sheet) return;
-    sheet.remove(); back.remove(); sheet = back = null;
+    var s = sheet, b = back; sheet = back = null;
     document.removeEventListener('keydown', onKey);
     if (lastFocus) lastFocus.focus();
+    var quick = now === true || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (quick) { s.remove(); b.remove(); return; }
+    s.classList.add('out'); b.classList.add('out');   // уход — в style.css (.sheet.out, .sheet-back.out)
+    setTimeout(function () { s.remove(); b.remove(); }, 240);
   }
   function onKey(e) { if (e.key === 'Escape') close(); }
+  // лист сменяет лист: высота нового листа едет от высоты прежнего (верх стекла не прыгает); «меньше движения» — сразу
+  function resize(s, from) {
+    var to = s.getBoundingClientRect().height;
+    if (!from || Math.abs(to - from) < 2 || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    s.style.height = from + 'px';
+    s.getBoundingClientRect();   // прежняя высота — точка отсчёта (переход включается после: иначе с interpolate-size едет auto → прежняя)
+    s.classList.add('resize'); s.style.height = to + 'px';
+    var done = function () { s.removeEventListener('transitionend', done); s.classList.remove('resize'); s.style.height = ''; };
+    s.addEventListener('transitionend', done); setTimeout(done, 400);
+  }
   function reveal(t) {
     var d = t.closest('details');
     while (d) { d.open = true; d = d.parentElement ? d.parentElement.closest('details') : null; }
@@ -177,10 +192,12 @@
     setTimeout(function () { t.classList.remove('flash'); }, 2400);
   }
   function open(clause, href, samePage) {
-    close();
-    lastFocus = document.activeElement;
-    back = el('div', 'sheet-back'); back.addEventListener('click', close);
-    sheet = el('div', 'sheet');
+    var keep = sheet ? back : null;   // лист сменяет лист: затемнение и прежний фокус остаются
+    var fromH = keep ? sheet.getBoundingClientRect().height : 0;   // высота прежнего листа — новый едет от неё
+    if (keep) { sheet.remove(); sheet = null; document.removeEventListener('keydown', onKey); }
+    else { close(true); lastFocus = document.activeElement; }
+    back = keep || el('div', 'sheet-back'); if (!keep) back.addEventListener('click', close);
+    sheet = el('div', keep ? 'sheet swap' : 'sheet');
     sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true');
     var title = clause.getAttribute('data-title') || (S.rule + ' ' + (clause.getAttribute('data-n') || ''));
     sheet.setAttribute('aria-label', title);
@@ -200,7 +217,9 @@
     var go = el('a', 'btn sheet-go', S.open); go.href = href;
     if (samePage) go.addEventListener('click', function (e) { e.preventDefault(); close(); if (location.hash === href) reveal(clause); else location.hash = href; });
     sheet.appendChild(top); sheet.appendChild(body); sheet.appendChild(go);
-    document.body.appendChild(back); document.body.appendChild(sheet);
+    if (!keep) document.body.appendChild(back);   // то же затемнение не вставлять заново — его появление началось бы снова
+    document.body.appendChild(sheet);
+    if (keep) resize(sheet, fromH);
     document.addEventListener('keydown', onKey);
     x.focus();
   }
