@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-08",
  "start": 5,
  "bonusFrom": null,
  "people": [
@@ -81,7 +81,8 @@
  ],
  "cleaning": {
   "2026-12-06": {
-   "b": true
+   "b": true,
+   "t": true
   }
  },
  "claims": [],
@@ -124,7 +125,8 @@
  ],
  "cleaningBy": {
   "2026-12-06": {
-   "b": "denis"
+   "b": "denis",
+   "t": "denis"
   }
  }
 }
