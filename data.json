@@ -129,5 +129,15 @@
    "t": "denis"
   }
  },
- "rulesFrom": "2026-12-13"
+ "rulesFrom": "2026-12-13",
+ "pairs": [
+  [
+   "denis",
+   "nikita"
+  ],
+  [
+   "freshta",
+   "muzhgan"
+  ]
+ ]
 }
