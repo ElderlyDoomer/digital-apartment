@@ -19,7 +19,8 @@
       fail: 'Не удалось загрузить график.', nowLabel: 'сейчас',
       cleaningNow: function (d) { return 'идёт уборка, до пн ' + d + ' 23:59'; },
       nextCleaning: function (d) { return 'уборка с вс ' + d + ' 00:01'; },
-      warn: 'оспаривается', notRedone: 'не переубрано', redo: function (d) { return 'переубрать до ' + d; },
+      warn: 'оспаривается', confirm: 'ждёт подтверждения',
+      redone: function (d, n) { return 'переубрано' + (d ? ' ' + d : '') + ' — ждём «убрано» от ' + n; },
       voided: 'не засчитано', sep: ', ', doneAt: function (d) { return 'сдано ' + d; }, redoneAt: function (d) { return 'переубрано ' + d; }
     },
     en: {
@@ -32,7 +33,8 @@
       fail: 'Could not load the schedule.', nowLabel: 'now',
       cleaningNow: function (d) { return 'cleaning time, until Mon ' + d + ' 23:59'; },
       nextCleaning: function (d) { return 'next cleaning from Sun ' + d + ' 00:01'; },
-      warn: 'disputed', notRedone: 'not cleaned again', redo: function (d) { return 'clean again by ' + d; },
+      warn: 'disputed', confirm: 'waiting for confirmation',
+      redone: function (d, n) { return 'cleaned again' + (d ? ' ' + d : '') + ' — waiting for “it\'s clean” from ' + n; },
       voided: 'not counted', sep: ', ', doneAt: function (d) { return 'done ' + d; }, redoneAt: function (d) { return 'cleaned again ' + d; }
     },
     ps: {
@@ -45,7 +47,8 @@
       fail: 'مهال‌وېش پرانیستل نه شو.', nowLabel: 'اوس',
       cleaningNow: function (d) { return 'د پاکولو وخت دی، تر دوشنبې ' + d + ' 23:59 پورې'; },
       nextCleaning: function (d) { return 'پاکول له یکشنبې ' + d + ' 00:01 پیلېږي'; },
-      warn: 'اعتراض شوی', notRedone: 'بیا نه دی پاک شوی', redo: function (d) { return 'تر ' + d + ' پورې بیا پاک کړئ'; },
+      warn: 'اعتراض شوی', confirm: 'تایید ته انتظار',
+      redone: function (d, n) { return 'بیا پاک شوی' + (d ? ' ' + d : '') + ' — له ' + n + ' څخه «پاک دی» ته انتظار'; },
       voided: 'نه دی شمېرل شوی', sep: '، ', doneAt: function (d) { return 'سپارل شوی ' + d; }, redoneAt: function (d) { return 'بیا پاک شوی ' + d; }
     }
   }[LANG] || null;
@@ -94,29 +97,30 @@
     ZONES.forEach(function (z) {
       // нет записи за неделю — серый «нет отметки»; запись есть — зелёный «сдано» или красный «не сдано»
       var mark = statuses ? statuses[z.key] : undefined; // true — сдано, false — не сдано, нет ключа — нет отметки
-      // жалоба на сданную уборку (data.cleaningWarn): без claim и void — жёлтое «оспаривается», сутки переубрать;
-      // claim — не переубрано, красная; void — две жалобы, «убрал» не засчитан (ложь, п. 4.5) — красная, даже если
-      // cleaning ещё true
+      // жалоба на сданную уборку (data.cleaningWarn, простая схема 12.12, п. 2.7): redo — переубрал, ждём «убрано»
+      // жалобщика — жёлтая «ждёт подтверждения»; void (без redo) — две жалобы, «убрал» не засчитан (ложь, п. 4.5) —
+      // красная, даже если cleaning ещё true; иначе одна жалоба — жёлтая «оспаривается»: только пометка, без срока и штрафа
       var wn = isNow && warns ? warns[z.key] : null;
       var at = isNow && ats ? ats[z.key] : null;
-      var st = !isNow ? 'fut' : wn && wn.void ? 'void' : wn && wn.claim ? 'bad' : wn ? 'warn'
+      var st = !isNow ? 'fut' : wn && wn.redo ? 'confirm' : wn && wn.void ? 'void' : wn ? 'warn'
         : mark === true ? 'ok' : mark === false ? 'bad' : 'none';
-      var box = el('div', 'zone ' + z.cls + (st === 'ok' || st === 'bad' || st === 'warn' ? ' ' + st : st === 'void' ? ' bad' : ''));
+      var box = el('div', 'zone ' + z.cls + (st === 'ok' || st === 'bad' || st === 'warn' ? ' ' + st
+        : st === 'confirm' ? ' warn' : st === 'void' ? ' bad' : ''));
       box.appendChild(el('b', null, S.zones[z.key]));
       box.appendChild(el('span', 'who', nameOf(data, w.who[z.key])));
-      box.appendChild(el('span', 'st', st === 'warn' ? S.warn : st === 'void' ? S.voided : st === 'ok' ? S.done
-        : st === 'bad' ? (wn ? S.notRedone : S.notDone) : st === 'none' ? S.noMark : S.ahead));
+      box.appendChild(el('span', 'st', st === 'warn' ? S.warn : st === 'confirm' ? S.confirm : st === 'void' ? S.voided
+        : st === 'ok' ? S.done : st === 'bad' ? S.notDone : st === 'none' ? S.noMark : S.ahead));
       // когда сдано (data.cleaningAt: t — время сообщения «убрал» или фото; fix — когда переубрано после жалобы)
       if ((st === 'ok' || st === 'warn') && at) {
         var fx = atText(at.fix), tt = atText(at.t);
         if (fx || tt) box.appendChild(el('span', 'at', fx ? S.redoneAt(fx) : S.doneAt(tt)));
       }
       if (wn) {
-        // кто пожаловался: первый и второй (second — вторая жалоба: идёт спор или уже ложь)
+        // кто пожаловался: первый и второй (second — вторая жалоба: ложь); переубрал — когда и от кого ждём «убрано»
         var names = nameOf(data, wn.from) + (wn.second && wn.second.from ? S.sep + nameOf(data, wn.second.from) : '');
         var why = wn.why || (wn.second && wn.second.why) || '';
-        var head = names + (why ? ': ' + why : '');
-        var line = el('span', 'wn', head + (st === 'warn' && wn.due ? ' · ' + S.redo(shortDue(wn.due)) : ''));
+        var head = st === 'confirm' ? S.redone(wn.redo.t ? shortDue(wn.redo.t) : '', names) : names + (why ? ': ' + why : '');
+        var line = el('span', 'wn', head);
         line.title = head;
         box.appendChild(line);
       }
