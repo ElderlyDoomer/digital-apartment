@@ -1,0 +1,155 @@
+/* Страница «Мусор: что куда» — поиск «Найти вещь» (версия 10, пакет 11.12, С1; вопрос Research 11.12 22:2x — «да», можно убрать).
+   Включается атрибутом data-find у <section id="t3">: нет атрибута — поиска нет, страница как без скрипта (все группы — свёртки).
+   Что делает: поле над группами «Что куда»; набрано от 2 знаков — видны только строки, где есть все слова запроса (вещь, куда,
+   нюанс; без учёта регистра, ё = е, ä = a, ß = ss, неразрывный дефис = дефис (круг 2: «E‑bike»), у пушту — без огласовок и ZWNJ, ي = ی, цифры ۰–۹ = 0–9), найденное подсвечено;
+   группы с находками раскрыты, без находок — гаснут; в счётчике группы — «найдено / всего». Ничего — «По «…» ничего. Посмотри
+   «Коротко» или спроси агента» + «Сбросить». Очистить (✕, Esc, «Сбросить») — всё как было до поиска (и какие группы были раскрыты).
+   Плавность — style.css («Версия 10»); «меньше движения» — без анимации. Тексты — ниже, на трёх языках (пушту — черновик). */
+(function () {
+  'use strict';
+  var sec = document.getElementById('t3');
+  if (!sec || !sec.hasAttribute('data-find')) return;
+  var LANG = (document.documentElement.getAttribute('lang') || 'ru').slice(0, 2);
+  var L = {
+    ru: { ph: 'Найти вещь', clear: 'Очистить поиск', reset: 'Сбросить', found: function (n) { return 'Нашлось: ' + n; },
+          none: function (q, a1, a2) { return ['По «' + q + '» ничего. Посмотри ', a1, ' или ', a2, '.']; }, ask: 'спроси агента' },
+    en: { ph: 'Find an item', clear: 'Clear search', reset: 'Reset', found: function (n) { return 'Found: ' + n; },
+          none: function (q, a1, a2) { return ['Nothing for “' + q + '”. Check ', a1, ' or ', a2, '.']; }, ask: 'ask the agent' },
+    // пушту — черновик 11.12; 12.12 проверен обратным переводом (Research, без носителя): reset «پاک یې کړئ» («очистите его» —
+    // на странице о мусоре читается и как «вымойте это») → «لټون پاک کړئ» («очистите поиск», как у ✕); остальное — без явных ошибок
+    ps: { ph: 'یو شی ولټوئ', clear: 'لټون پاک کړئ', reset: 'لټون پاک کړئ', found: function (n) { return 'وموندل شول: ' + n; },
+          none: function (q, a1, a2) { return ['د «' + q + '» لپاره هېڅ ونه موندل شول. ', a1, ' وګورئ یا ', a2, '.']; }, ask: 'له اجنټ وپوښتئ' }
+  };
+  var T = L[LANG] || L.ru;
+  var groups = [].slice.call(sec.querySelectorAll('details'));
+  if (!groups.length) return;
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+
+  // ── поле ──
+  var box = el('div', 'wfind'); box.setAttribute('role', 'search');
+  var field = el('div', 'wfind-f');
+  var inp = el('input'); inp.type = 'search'; inp.id = 'wfind'; inp.placeholder = T.ph; inp.setAttribute('aria-label', T.ph);
+  inp.autocomplete = 'off'; inp.spellcheck = false; inp.setAttribute('enterkeyhint', 'search'); inp.setAttribute('autocapitalize', 'none');
+  var x = el('button', 'wfind-x'); x.type = 'button'; x.setAttribute('aria-label', T.clear); x.tabIndex = -1;
+  field.appendChild(inp); field.appendChild(x);
+  var live = el('p', 'wfind-live'); live.setAttribute('role', 'status'); live.setAttribute('aria-live', 'polite');
+  var none = el('div', 'wfind-none'); none.hidden = true;
+  var noneTx = el('p'), resetBtn = el('button', 'btn', T.reset); resetBtn.type = 'button';
+  none.appendChild(noneTx); none.appendChild(resetBtn);
+  box.appendChild(field); box.appendChild(live); box.appendChild(none);
+  var head = sec.querySelector('.sec-head');
+  head.parentNode.insertBefore(box, head.nextSibling);
+
+  // ── строки ──
+  function fold(s) {                                // строка → для сравнения; длины кусков записываются (подсветка — по исходному тексту)
+    return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/ß/g, 'ss').replace(/ё/g, 'е').replace(/\u2011/g, '-').replace(/[ً-ٰٟـ‌‍]/g, '')
+      .replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x660); })
+      .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x6f0); }).replace(/\s+/g, ' ');
+  }
+  var rows = [];
+  groups.forEach(function (d) {
+    var n = d.querySelector('.wg-n'); d._n = n ? n.textContent : ''; d._rows = [];
+    [].forEach.call(d.querySelectorAll('tbody tr'), function (tr) { var r = { tr: tr, d: d, text: fold([].map.call(tr.cells, function (c) { return c.textContent; }).join(' ')) }; rows.push(r); d._rows.push(r); });
+  });
+
+  // подсветка: в текстовых узлах строки — <mark class="hit"> вокруг найденного (сравнение — по fold() каждого знака)
+  function marks(tr, words) {
+    var walker = document.createTreeWalker(tr, NodeFilter.SHOW_TEXT, null), nodes = [], t;
+    while ((t = walker.nextNode())) nodes.push(t);
+    nodes.forEach(function (node) {
+      var src = node.nodeValue, map = [], low = '';
+      for (var i = 0; i < src.length; i++) { var f = fold(src[i]); for (var j = 0; j < f.length; j++) map.push(i); low += f; }
+      map.push(src.length);
+      var spans = [];
+      words.forEach(function (w) { var k = low.indexOf(w); while (k >= 0) { spans.push([map[k], map[k + w.length - 1] + 1]); k = low.indexOf(w, k + w.length); } });
+      if (!spans.length) return;
+      spans.sort(function (a, b) { return a[0] - b[0]; });
+      var merged = [spans[0]];
+      spans.slice(1).forEach(function (s) { var m = merged[merged.length - 1]; if (s[0] <= m[1]) m[1] = Math.max(m[1], s[1]); else merged.push(s); });
+      var frag = document.createDocumentFragment(), at = 0;
+      merged.forEach(function (s) {
+        if (s[0] > at) frag.appendChild(document.createTextNode(src.slice(at, s[0])));
+        frag.appendChild(el('mark', 'hit', src.slice(s[0], s[1]))); at = s[1];
+      });
+      if (at < src.length) frag.appendChild(document.createTextNode(src.slice(at)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+  function unmark() {
+    [].forEach.call(sec.querySelectorAll('mark.hit'), function (m) { var p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); });
+  }
+  function appear(n) {                              // показалось — проявляется (style.css: .w-in); «меньше движения» — сразу (правило сайта)
+    n.classList.remove('w-in', 'w-out'); void n.offsetWidth; n.classList.add('w-in');
+  }
+  var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function vanish(n) {                              // «ничего не нашлось» уходит — гаснет за 180 мс, потом убирается
+    if (n.hidden || n.classList.contains('w-out')) return;
+    if (RM) { n.hidden = true; return; }
+    n.classList.add('w-out');
+    setTimeout(function () { if (n.classList.contains('w-out')) { n.hidden = true; n.classList.remove('w-out'); } }, 180);
+  }
+
+  // поле не прыгает (круг 2, DesignQA 11.12 23:4x, «мешает» 2): пока идёт поиск, раздел не короче, чем нужно, чтобы страница
+  // доставала до низа окна там, где она сейчас, — находок мало или нет, а прокрутка не упирается в конец и не тянет поле вниз.
+  // Запас — min-height раздела (style.css: #t3 — содержимое сверху), считается до того, как группы гаснут; поиск сброшен — запаса нет.
+  function hold() {
+    var y = window.pageYOffset, r = sec.getBoundingClientRect();
+    var below = document.body.getBoundingClientRect().bottom - r.bottom;   // от низа раздела до конца страницы
+    var need = Math.ceil(y + document.documentElement.clientHeight - below - (r.top + y));
+    sec.style.minHeight = need > 0 ? need + 'px' : '';
+  }
+  var before = null;                                // какие группы были раскрыты до поиска
+  function apply() {
+    var raw = inp.value.trim(), q = fold(raw).trim(), words = q ? q.split(' ').filter(Boolean) : [];
+    var on = q.length >= 2;
+    if (on) hold();
+    field.classList.toggle('has', !!inp.value);
+    x.tabIndex = inp.value ? 0 : -1;
+    unmark();
+    if (!on) {
+      sec.classList.remove('w-search');
+      rows.forEach(function (r) { r.tr.classList.remove('w-off'); });
+      groups.forEach(function (d) { if (d.classList.contains('w-off')) { d.classList.remove('w-off'); appear(d); }
+        var n = d.querySelector('.wg-n'); if (n) n.textContent = d._n; d.classList.remove('w-hit'); });
+      if (before) { groups.forEach(function (d, i) { d.open = before[i]; }); before = null; }
+      vanish(none); live.textContent = '';
+      sec.style.minHeight = '';                      // поиск сброшен — запаса нет (группы уже на месте)
+      return;
+    }
+    if (!before) before = groups.map(function (d) { return d.open; });
+    sec.classList.add('w-search');
+    var total = 0;
+    groups.forEach(function (d) {
+      var hit = 0;
+      d._rows.forEach(function (r) {
+        var ok = words.every(function (w) { return r.text.indexOf(w) >= 0; });
+        if (ok) { hit++; if (r.tr.classList.contains('w-off')) { r.tr.classList.remove('w-off'); appear(r.tr); } marks(r.tr, words); }
+        else r.tr.classList.add('w-off');
+      });
+      total += hit;
+      var n = d.querySelector('.wg-n'); if (n) n.textContent = hit ? hit + ' / ' + d._n : d._n;
+      d.classList.toggle('w-hit', !!hit);
+      if (hit) { if (d.classList.contains('w-off')) { d.classList.remove('w-off'); appear(d); } d.open = true; }
+      else d.classList.add('w-off');
+    });
+    live.textContent = T.found(total);
+    if (total) { vanish(none); return; }
+    noneTx.textContent = '';
+    var a1 = el('a', null, '«' + (document.querySelector('#t1 h2') || {}).textContent + '»'); a1.href = '#t1';
+    if (LANG === 'en') a1.textContent = '“' + document.querySelector('#t1 h2').textContent + '”';
+    var a2 = el('a', null, T.ask); a2.href = '#agent';
+    T.none(raw, a1, a2).forEach(function (p) { noneTx.appendChild(typeof p === 'string' ? document.createTextNode(p) : p); });
+    if (none.hidden || none.classList.contains('w-out')) { none.hidden = false; appear(none); }
+  }
+  function clear(focus) { inp.value = ''; apply(); if (focus) inp.focus(); }
+  inp.addEventListener('input', apply);
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Escape' && inp.value) { e.preventDefault(); clear(true); } });
+  x.addEventListener('click', function () { clear(true); });
+  resetBtn.addEventListener('click', function () { clear(true); });
+  // «спроси агента» — к кнопке «Написать ИИ-агенту» внизу страницы, она подсвечивается (site.js: #agent → .flash), фокус — на ней
+  none.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#agent"]'); if (!a) return;
+    setTimeout(function () { var b = document.getElementById('agent-btn'); if (b) b.focus({ preventScroll: true }); }, 400);
+  });
+})();

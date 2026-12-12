@@ -187,7 +187,9 @@
   function reveal(t) {
     var d = t.closest('details');
     while (d) { d.open = true; d = d.parentElement ? d.parentElement.closest('details') : null; }
-    t.scrollIntoView({ block: 'center' });
+    // раздел (.sec — цель оглавления, «Коротко» из поиска «Мусора») — началом сразу под шапку (отступ — style.css, --bar-h);
+    // пункт правил, кнопка агента — серединой окна, как было (вокруг видно, откуда он, и подсветку)
+    t.scrollIntoView({ block: t.classList.contains('sec') ? 'start' : 'center' });
     t.classList.add('flash');
     setTimeout(function () { t.classList.remove('flash'); }, 2400);
   }
@@ -265,6 +267,17 @@
     update();
   }
 
-  function start() { if (!S) return; setupBack(); startHome(); revealHash(); window.addEventListener('hashchange', revealHash); }
+  // ---------- Высота шапки ----------
+  // Шапка в 1–3 ряда (зависит от ширины, языка, «← Назад»): её высота — переменная --bar-h у <html> (класс bar-h), по ней
+  // style.css ставит отступ разделов при переходе по оглавлению — начало раздела сразу под шапкой. Без скрипта — прежние числа.
+  function barHeight() {
+    var b = document.querySelector('.bar');
+    if (!b) return;
+    var set = function () { document.documentElement.style.setProperty('--bar-h', b.offsetHeight + 'px'); };
+    set(); document.documentElement.classList.add('bar-h');
+    if (window.ResizeObserver) new ResizeObserver(set).observe(b); else window.addEventListener('resize', set);
+  }
+
+  function start() { if (!S) return; barHeight(); setupBack(); startHome(); revealHash(); window.addEventListener('hashchange', revealHash); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

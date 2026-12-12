@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Мусор · Digital Apartment</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="style.css">
+<script src="flip.js" charset="utf-8"></script>
+<style>
+  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+
+  /* версия 10: вид страницы «Мусор» (карточки строк на телефоне и всё прочее) — в style.css, блок «Версия 10» */
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <div class="bar-left"><button class="back" type="button" id="back" hidden>← Назад</button><a class="brand" href="index.html">Digital Apartment</a></div>
+    <div class="bar-right">
+      <nav class="site-nav" aria-label="Сайт">
+        <a href="index.html">Главная</a>
+        <a href="rules.html">Правила</a>
+        <a href="board.html">Табло</a>
+        <a href="trash.html" aria-current="page">Мусор</a>
+      </nav>
+      <nav class="lang" aria-label="Язык"><a href="trash.html" aria-current="true" lang="ru">RU</a><a href="en/trash.html" lang="en">EN</a><a href="ps/trash.html" lang="ps">پښتو</a></nav>
+    </div>
+  </div>
+</header>
+
+<main class="page" data-lang="ru" data-root="">
+
+  <div class="head">
+    <h1>Мусор: что куда</h1>
+    <p class="lead">Общие правила по Германии и Регенсбургу. Не уверен&nbsp;— спроси в группе.</p>
+  </div>
+
+  <nav aria-label="Разделы">
+    <ul class="toc">
+      <li><a href="#t1"><span>1</span>Коротко</a></li>
+      <li><a href="#t2"><span>2</span>Стекло у дома</a></li>
+      <li><a href="#t3"><span>3</span>Что куда</a></li>
+      <li><a href="#t4"><span>4</span>Откуда это</a></li>
+    </ul>
+  </nav>
+
+  <section class="sec" id="t1">
+    <div class="sec-head"><span class="sec-num">1</span><h2>Коротко</h2></div>
+    <!-- версия 10: места — карточками со значком бака -->
+    <ul class="bins">
+      <li class="bin b-rest"><i class="bin-ic" aria-hidden="true"></i><span class="bin-tx"><b>Серый бак</b><span class="bin-de" lang="de">Restmüll</span><span class="bin-what">Остаточный мусор</span></span></li>
+      <li class="bin b-paper"><i class="bin-ic" aria-hidden="true"></i><span class="bin-tx"><b>Зелёный бак</b><span class="bin-what">Бумага и картон (так в Регенсбурге)</span></span></li>
+      <li class="bin b-yellow"><i class="bin-ic" aria-hidden="true"></i><span class="bin-tx"><b>Жёлтый мешок</b><span class="bin-de" lang="de">Gelber Sack</span><span class="bin-what">Упаковка из пластика и металла, Tetra&nbsp;Pak</span></span></li>
+      <li class="bin b-bio"><i class="bin-ic" aria-hidden="true"></i><span class="bin-tx"><b>Био-бак</b><span class="bin-de" lang="de">Biotonne</span><span class="bin-what">Остатки еды</span></span></li>
+      <li class="bin b-glass"><i class="bin-ic" aria-hidden="true"></i><span class="bin-tx"><b>Контейнеры для стекла</b><span class="bin-what">Белое, зелёное, коричневое; только пустая тара</span></span></li>
+      <li class="bin b-shop"><i class="bin-ic" aria-hidden="true"></i><span class="bin-tx"><b>Магазин</b><span class="bin-what">Бутылки и банки со значком Pfand (залог), батарейки</span></span></li>
+      <li class="bin b-hof"><i class="bin-ic" aria-hidden="true"></i><span class="bin-tx"><b>Recyclinghof</b><span class="bin-what">Крупное, лампы, масло, химия, техника</span></span></li>
+    </ul>
+  </section>
+
+  <section class="sec" id="t2">
+    <div class="sec-head"><span class="sec-num">2</span><h2>Стекло у дома</h2></div>
+    <!-- версия 10: карточка карт — вся нажимается; метка, адрес, «открыть на карте» -->
+    <a class="card-link map-card" id="glass-map" href="https://maps.app.goo.gl/D1vdtLYqxHz6q6n16" target="_blank" rel="noopener noreferrer" aria-label="Контейнеры для стекла на карте"><i class="pin-ic" aria-hidden="true"></i><span class="map-tx"><strong>Контейнеры для стекла</strong><small>Altmühlstraße 9–11, 93059&nbsp;Regensburg</small></span><span class="map-go">открыть на карте</span><span class="arrow" aria-hidden="true">↗</span></a>
+    <!-- версия 10: правила у контейнера — строками: время, ✓ можно, ✗ нельзя -->
+    <ul class="ticks">
+      <li class="when">Бросать можно <b>с 8:00 до 20:00, кроме воскресенья</b>.</li>
+      <li class="ok">Стекло сортируют по трём цветам: <b class="gc gc-w">белое</b> (прозрачное), <b class="gc gc-g">зелёное</b>, <b class="gc gc-b">коричневое</b>. Синее, красное и оранжевое&nbsp;— в зелёный.</li>
+      <li class="ban">Ничего не оставляй рядом с контейнером&nbsp;— ни коробки, ни пакеты.</li>
+      <li class="ok">Только пустые бутылки и банки. Крышки и пробки откручивать не обязательно.</li>
+      <li class="ok">Банки и бутылки выносит сам владелец&nbsp;— <a class="ref" href="rules.html#r3-6">п. 3.6</a> правил.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="t3" data-find><!-- версия 10: data-find — поиск «Найти вещь» (trash.js); убрать атрибут — поиска нет -->
+    <div class="sec-head"><span class="sec-num">3</span><h2>Что куда</h2></div>
+    <details open>
+      <summary><i class="wg-ic wg-glass" aria-hidden="true"></i><span class="wg-name">Стекло и залог</span><small class="wg-n">5</small></summary>
+      <div class="fold">
+        <div class="table-wrap">
+          <table class="waste"><!-- версия 10: «Куда» — метка места; запреты — span.no -->
+            <thead><tr><th>Вещь</th><th>Куда</th><th>Нюанс</th></tr></thead>
+            <tbody>
+              <tr><td>Бутылки и банки без залога: вино, масло, уксус, соки; банки из-под джема и огурцов</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-glass"></i></span><b>Контейнер для стекла&nbsp;— по цвету</b></span></td><td>Только пустые.</td></tr>
+              <tr><td>Синее, красное, оранжевое, розовое стекло</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-glass"></i></span><b>Зелёный контейнер</b></span></td><td>Сомневаешься между белым и зелёным&nbsp;— тоже в зелёный.</td></tr>
+              <tr><td>Бутылки и банки со значком Pfand (одноразовые)</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-shop"></i></span><b>В магазин, в автомат (Pfandautomat)</b></span></td><td>Залог 0,25&nbsp;€ за штуку. <span class="no">Не в контейнер для стекла и не в жёлтый мешок.</span></td></tr>
+              <tr><td>Многоразовые бутылки (Mehrweg)</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-shop"></i></span><b>Назад в магазин</b></span></td><td>Залог 0,08&nbsp;€ (пивные), чаще 0,15&nbsp;€. Магазин может отказать, если не продаёт такие. <span class="no">Не в контейнер для стекла.</span></td></tr>
+              <tr><td>Стаканы, чашки, тарелки, жаропрочная посуда, хрусталь, керамика, фарфор, вазы, цветочные горшки, зеркала, лампы накаливания</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-rest"></i></span><b>Остаточный мусор&nbsp;— серый бак</b></span></td><td><span class="no">Не в контейнер для стекла</span>: оно плавится иначе и портит переработку.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+    <details>
+      <summary><i class="wg-ic wg-paper" aria-hidden="true"></i><span class="wg-name">Бумага и упаковка</span><small class="wg-n">9</small></summary>
+      <div class="fold">
+        <div class="table-wrap">
+          <table class="waste">
+            <thead><tr><th>Вещь</th><th>Куда</th><th>Нюанс</th></tr></thead>
+            <tbody>
+              <tr><td>Газеты, журналы, письма, тетради, картон, чистые бумажные упаковки</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-paper"></i></span><b>Зелёный бак для бумаги</b></span></td><td>Без остатков еды. Картон сложи.</td></tr>
+              <tr><td>Коробка из-под пиццы</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-paper"></i></span><b>Бумага&nbsp;— если чистая или с небольшими пятнами</b></span></td><td>Сильно жирная или с едой&nbsp;— в остаточный мусор.</td></tr>
+              <tr><td>Кассовые чеки, билеты</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-rest"></i></span><b>Остаточный мусор</b></span></td><td>Термобумага&nbsp;— <span class="no">не в бумагу.</span></td></tr>
+              <tr><td>Копирка, вощёная и пергаментная бумага, фотобумага, обои</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-rest"></i></span><b>Остаточный мусор</b></span></td><td><span class="no">Не в бумагу.</span></td></tr>
+              <tr><td>Бумажные салфетки и носовые платки</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-rest"></i></span><b>Остаточный мусор</b></span></td><td>Грязная бумага не годится для переработки.</td></tr>
+              <tr><td>Упаковки из пластика и металла: йогурт, шампунь, моющее, плёнки, пакеты, консервные банки, крышки, фольга и алюминиевые лотки, Tetra&nbsp;Pak, пустые аэрозоли, пакеты от кофе</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-yellow"></i></span><b>Жёлтый мешок</b></span></td><td>Мыть не надо&nbsp;— достаточно выскрести. Не упаковка (игрушки, зубные щётки, диски)&nbsp;— <span class="no">не в мешок.</span></td></tr>
+              <tr><td>Пластиковые бутылки и банки без значка Pfand</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-yellow"></i></span><b>Жёлтый мешок</b></span></td><td>Со значком Pfand&nbsp;— в магазин.</td></tr>
+              <tr><td>Кофейные капсулы (алюминий, пластик)</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-yellow"></i></span><b>Жёлтый мешок</b></span></td><td>«Биоразлагаемые» капсулы&nbsp;— в остаточный мусор. <span class="no">В био&nbsp;— никогда.</span></td></tr>
+              <tr><td>Пенопласт из упаковки</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-yellow"></i></span><b>Жёлтый мешок</b></span></td><td>Строительный пенопласт (утеплитель)&nbsp;— <span class="no">не в мешок.</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+    <details>
+      <summary><i class="wg-ic wg-bio" aria-hidden="true"></i><span class="wg-name">Био и остаточный мусор</span><small class="wg-n">9</small></summary>
+      <div class="fold">
+        <div class="table-wrap">
+          <table class="waste">
+            <thead><tr><th>Вещь</th><th>Куда</th><th>Нюанс</th></tr></thead>
+            <tbody>
+              <tr><td>Остатки еды: овощи и фрукты, хлеб, скорлупа, кофейная гуща, чайные пакетики, варёные кости</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-bio"></i></span><b>Био-бак</b></span></td><td>В бумажном пакете или газете.</td></tr>
+              <tr><td>Сырое мясо, кофейные капсулы, подгузники, наполнитель для кошек, зола, окурки, упаковки, мешки пылесоса, пластиковые пакеты (и «биоразлагаемые» из супермаркета)</td><td class="to"><span class="to-in"><b><span class="no">Не в био</span></b></span></td><td><span class="no">Сырое мясо в Регенсбурге в био нельзя.</span> Упаковки&nbsp;— в жёлтый мешок, остальное&nbsp;— в остаточный мусор.</td></tr>
+              <tr><td>Подгузники, прокладки, тампоны, окурки, мешки пылесоса, кошачий наполнитель</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-rest"></i></span><b>Остаточный мусор</b></span></td><td><span class="no">Не в унитаз.</span></td></tr>
+              <tr><td>Влажные салфетки</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-rest"></i></span><b>Остаточный мусор</b></span></td><td><span class="no">Никогда в унитаз и в раковину</span>: они забивают трубы.</td></tr>
+              <tr><td>Зола, остывшие угли</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-rest"></i></span><b>Остаточный мусор</b></span></td><td>Только холодные, в бумажном пакете.</td></tr>
+              <tr><td>Рваная и грязная одежда</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-rest"></i></span><b>Остаточный мусор</b></span></td><td>Чистую&nbsp;— в контейнер для одежды.</td></tr>
+              <tr><td>Лекарства</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-rest"></i></span><b>Остаточный мусор, безопасно упакованные</b></span></td><td>Много&nbsp;— на Recyclinghof (пункт Problemmüll) или в аптеку. <span class="no">Не в унитаз и не в раковину.</span></td></tr>
+              <tr><td>Растительное масло, жир для фритюра</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-hof"></i></span><b>Recyclinghof (приём Altfett)</b></span></td><td><span class="no">Не в раковину и не в унитаз.</span></td></tr>
+              <tr><td>Краска, растворитель, химия</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-hof"></i></span><b>Recyclinghof, пункт Problemmüll</b></span></td><td><span class="no">Не в остаточный мусор.</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+    <details>
+      <summary><i class="wg-ic wg-batt" aria-hidden="true"></i><span class="wg-name">Батарейки, лампы, техника</span><small class="wg-n">3</small></summary>
+      <div class="fold">
+        <div class="table-wrap">
+          <table class="waste">
+            <thead><tr><th>Вещь</th><th>Куда</th><th>Нюанс</th></tr></thead>
+            <tbody>
+              <tr><td>Батарейки и аккумуляторы</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-shop"></i><i class="bm b-hof"></i></span><b>Ящик в магазине или Recyclinghof</b></span></td><td><span class="no">Не в остаточный мусор</span>: пожар и яд. Аккумуляторы велосипедов&nbsp;— только продавцу.</td></tr>
+              <tr><td>Электроприборы, зарядки, кабели, игрушки с батарейкой</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-hof"></i><i class="bm b-shop"></i></span><b>Recyclinghof или магазин</b></span></td><td>Вынь батарейки. Крупные магазины принимают мелкую технику (до 25&nbsp;см) без покупки.</td></tr>
+              <tr><td>LED-лампы, энергосберегающие лампы, лампы-трубки</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-hof"></i><i class="bm b-shop"></i></span><b>Recyclinghof или магазин</b></span></td><td><span class="no">Не в мусор</span>: энергосберегающие лампы и трубки содержат ртуть.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+    <details>
+      <summary><i class="wg-ic wg-bulky" aria-hidden="true"></i><span class="wg-name">Крупное и одежда</span><small class="wg-n">3</small></summary>
+      <div class="fold">
+        <div class="table-wrap">
+          <table class="waste">
+            <thead><tr><th>Вещь</th><th>Куда</th><th>Нюанс</th></tr></thead>
+            <tbody>
+              <tr><td>Чистая одежда, обувь, бельё</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-other"></i><i class="bm b-hof"></i></span><b>Контейнер Altkleider (у дома&nbsp;— на Altmühlstraße) или Recyclinghof</b></span></td><td>Чистое и сухое. <span class="no">Не оставляй мешки рядом с контейнером.</span></td></tr>
+              <tr><td>Мебель, матрасы, велосипеды, крупная техника</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-hof"></i></span><b>Recyclinghof</b></span></td><td>В Регенсбурге мебель у дома не забирают. Крупную технику и металл город забирает по записи: 0941&nbsp;507&#8209;2705.</td></tr>
+              <tr><td>Адрес Recyclinghof</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-hof"></i></span><b>Markomannenstraße&nbsp;3, 93053&nbsp;Regensburg</b></span></td><td>Часы работы меняются&nbsp;— смотри на сайте города.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="sec" id="t4">
+    <div class="sec-head"><span class="sec-num">4</span><h2>Откуда это</h2></div>
+    <p class="note">Проверено 11.12.2026 по сайту города Регенсбург, Umweltbundesamt, Verbraucherzentrale и «Mülltrennung wirkt». У каждого дома свои баки и свой вывоз&nbsp;— по вопросам спроси хозяина.</p>
+    <!-- версия 10: источники — строками-ссылками -->
+    <ul class="srcs">
+      <li><a class="src" href="https://www.regensburg.de/fm/121/umwelt-flyer-abfalltrennung-russisch.pdf" target="_blank" rel="noopener noreferrer"><i class="doc-ic" aria-hidden="true"></i><span>Листовка города на русском (PDF,&nbsp;2022)</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a class="src" href="https://www.regensburg.de/fm/121/umwelt-flyer-abfalltrennung-englisch.pdf" target="_blank" rel="noopener noreferrer"><i class="doc-ic" aria-hidden="true"></i><span>Листовка города на английском (PDF,&nbsp;2022)</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="agent-h" id="agent">
+    <a class="agent" id="agent-btn" href="index.html#settings">
+      <span class="agent-pic" id="agent-pic" role="img" aria-label="Агент онлайн"><img src="logo@2x.png" width="72" height="46" alt=""><img class="sleep" src="logo-sleep@2x.png" width="72" height="46" alt=""></span>
+      <span class="agent-tx"><strong id="agent-h">Написать ИИ&#8209;агенту</strong><small id="agent-sub">Нужен твой код&nbsp;— введи его в «Настройках» внизу главной</small></span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </section>
+
+  <footer class="foot">Digital Apartment · версия от 04.12.2026</footer>
+</main>
+<script src="site.js" charset="utf-8"></script>
+<script src="me.js" charset="utf-8"></script>
+<script src="settings.js" charset="utf-8"></script>
+<!-- версия 10: поиск «Найти вещь» и прочее поведение страницы «Мусор» -->
+<script src="trash.js" charset="utf-8"></script>
+</body>
+</html>

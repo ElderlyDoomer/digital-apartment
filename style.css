@@ -664,3 +664,214 @@ html[data-flip="back"]::view-transition-new(root) { animation-name: flip-in-left
 .set-state.dirty::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); }
 .set-state.sent { color: var(--accent-ink); }
 .set-body .nkey-forget { min-height: 32px; }   /* «забыть код»: 32 + 8 + 8 — на телефоне зона 44 и больше (своя проверка v9: было 42) */
+
+/* ---------- Версия 10 (пакет 11.12, С1–С2): страница «Мусор: что куда» (RU / EN / пушту), пункт «Мусор» в меню и карточка на
+   главной, кнопка «Написать ИИ-агенту» на каждой странице. Из готового: стекло панелей, капсулы, свёртки, поле — как «Код»
+   версии 9, движение — токены сайта; новое — значки мест (свои SVG прямо здесь, `tools/da2/значки-мусор.py`), метки мест,
+   запреты, поиск. Разметка страницы — `tools/da2/мусор-разметка.py`, поиск — trash.js. Всё с пометкой «версия 10». ---------- */
+:root {
+  /* цвета мест — только значками и точками, не текстом (версия 10) */
+  --bin-rest: #8e8e93; --bin-paper: #3aa76d; --bin-yellow: #ffd60a; --bin-bio: #a2845e;
+}
+
+/* версия 10: меню из четырёх пунктов (+ «Мусор») — в один ряд капсулы и на 320: ≤ 421 поля 10, ≤ 374 — 8 и буквы мельче
+   (на 320 «Мусор» уходил вторым рядом внутрь капсулы); шапка в два ряда (моя идея) — четыре равные части */
+@media (max-width: 421px) { .site-nav a { padding-inline: 10px; } }
+@media (max-width: 374px) { .site-nav a { padding-inline: 8px; font-size: .86rem; } .site-nav { gap: 0; } }
+@media (max-width: 560px) { html.hdr2 .site-nav a { padding-inline: 4px; } }
+
+/* версия 10: карточки главной — «Мусор» третьей; в два столбца третья не висит половинкой, а во всю ширину (flex вместо сетки) */
+.links { display: flex; flex-wrap: wrap; }
+.links > .card-link { flex: 1 1 14rem; min-width: 0; }
+
+/* версия 10: «Написать ИИ-агенту» — на каждой странице (главная — над «Настройками», правила и «Мусор» — над подвалом), один вид;
+   «спроси агента» из поиска «Мусора» ведёт сюда — кнопка подсвечивается, как пункт по ссылке */
+#agent .agent { transition: background-color var(--t) var(--ease), border-color var(--t-move) var(--ease), box-shadow var(--t-move) var(--ease), transform var(--t) var(--ease); }
+#agent.flash .agent { border-color: rgba(61, 174, 233, 0.6); box-shadow: var(--shadow-card), 0 0 0 3px var(--focus); }
+#agent { scroll-margin-top: 84px; }
+
+/* ── «Мусор»: «Коротко» — места карточками: значок 32, название (600), немецкое название (третье), что туда (подпись) ── */
+ul.bins { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 10px; }
+.bin { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: start; padding: 14px 16px; border-radius: var(--r-tile);
+  background: var(--glass-sheen); border: 1px solid var(--edge); box-shadow: var(--shadow-card); }
+.bin-ic { width: 32px; height: 32px; background: center / 32px 32px no-repeat; }
+.bin-tx { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-width: 0; padding-top: 1px; }
+.bin-tx b { font-weight: 600; color: var(--text); line-height: 1.35; }
+.bin-de { color: var(--text3); font-size: .8rem; font-weight: 500; }
+.bin-what { flex: 1 0 100%; color: var(--text2); font-size: .88rem; line-height: 1.4; margin-top: 3px; }
+@media (max-width: 559px) { .bin { padding: 12px 14px; } }
+
+/* ── «Стекло у дома»: карточка карт — вся нажимается: метка, название, адрес, «открыть на карте», стрелка ── */
+.card-link.map-card { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto auto; grid-template-areas: "pin tx go arrow"; align-items: center;
+  gap: 4px 14px; min-height: 72px; padding: 14px 16px; }
+.pin-ic { grid-area: pin; width: 40px; height: 40px; border-radius: 12px; background: var(--accent-soft) center / 22px 22px no-repeat; box-shadow: inset 0 0 0 1px rgba(61, 174, 233, 0.3); }
+.map-tx { grid-area: tx; display: grid; gap: 2px; min-width: 0; }
+.map-tx strong { font-size: 1.05rem; }
+.map-go { grid-area: go; color: var(--accent-ink); font-size: .87rem; font-weight: 600; white-space: nowrap; }
+.map-card .arrow { grid-area: arrow; }
+.map-card:hover .map-go { color: #9fd6f3; }
+@media (max-width: 559px) {
+  .card-link.map-card { grid-template-columns: 40px minmax(0, 1fr) auto; grid-template-areas: "pin tx arrow" "pin go arrow"; column-gap: 12px; }
+  .pin-ic { align-self: start; }
+  .map-go { white-space: normal; }
+}
+[dir="rtl"] .map-tx small, [dir="rtl"] .bin-de { unicode-bidi: plaintext; text-align: right; }   /* адрес латиницей — слева направо, но к правому краю, как весь текст пушту */
+
+/* правила у контейнера — строками в одной панели: время (часы), можно (✓ зелёный), нельзя (✗ красный) */
+ul.ticks { list-style: none; margin: 0; padding: 2px 16px; display: grid; border-radius: var(--r-tile);
+  background: var(--glass-sheen); border: 1px solid var(--edge); box-shadow: var(--shadow-card); }
+ul.ticks li { position: relative; padding-block: 11px; padding-inline-start: 34px; border-top: 1px solid var(--hair); }
+ul.ticks li:first-child { border-top: 0; }
+ul.ticks li::before { content: ""; position: absolute; inset-inline-start: 0; top: 12px; width: 22px; height: 22px; background: center / 22px 22px no-repeat; }
+ul.ticks li.when { font-weight: 500; }
+ul.ticks b { font-weight: 600; color: var(--text); }
+ul.ticks a.ref::before { content: ""; position: absolute; inset: -13px -4px; }   /* «п. 3.6» в строке правил — нажимается на 44 (рядом других целей нет) */
+/* три цвета стекла — точкой перед словом (точка и слово не разрываются: точка — фон самого слова) */
+b.gc { padding-inline-start: .95em; background: radial-gradient(circle closest-side, var(--gc) 92%, transparent 100%) no-repeat 0 55% / .62em .62em; }
+[dir="rtl"] b.gc { background-position: 100% 55%; }
+b.gc-w { --gc: #f2f2f7; } b.gc-g { --gc: #3aa76d; } b.gc-b { --gc: #a2845e; }
+
+/* ── «Что куда»: группы — свёртки со значком, названием и счётчиком; таблица «Вещь | Куда | Нюанс» ── */
+#t3 details { transition: opacity var(--t) var(--ease), display var(--t) allow-discrete; }
+#t3 summary { justify-content: flex-start; gap: 10px; min-height: 52px; }
+#t3 summary::after { margin-inline-start: auto; }
+.wg-ic { flex: none; width: 20px; height: 20px; background: center / 20px 20px no-repeat; }
+.wg-name { min-width: 0; }
+#t3 summary small.wg-n { flex: none; white-space: nowrap; display: inline-grid; place-items: center; min-width: 24px; height: 22px; padding: 0 7px; border-radius: var(--r-full); background: var(--glass-2);
+  box-shadow: inset 0 0 0 1px var(--edge); color: var(--text2); font-size: .76rem; font-weight: 600; transition: background-color var(--t) var(--ease), color var(--t) var(--ease); }
+#t3 details.w-hit summary small.wg-n { background: var(--accent-soft); color: var(--accent-ink); box-shadow: inset 0 0 0 1px rgba(61, 174, 233, 0.3); }
+#t3 .fold { padding: 0; }
+#t3 .table-wrap { background: none; border: 0; box-shadow: none; border-radius: 0; }
+table.waste { table-layout: fixed; }
+table.waste th:nth-child(1) { width: 36%; }
+table.waste th:nth-child(2) { width: 29%; }
+table.waste th { padding-block: 9px; }
+table.waste td { color: var(--text2); }
+table.waste td:first-child { color: var(--text); }
+table.waste tr { transition: opacity var(--t) var(--ease), display var(--t) allow-discrete; }
+/* «Куда»: метка места (точка цвета бака, три точки стекла, значок магазина / двора) + название; метка — по первой строке */
+td.to .to-in { display: flex; align-items: flex-start; gap: 8px; }
+td.to b { font-weight: 600; color: var(--text); }
+.bms { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 1.5em; }
+.bm { flex: none; display: block; width: 10px; height: 10px; border-radius: 50%; }
+.bm.b-glass { width: 20px; border-radius: 0; }
+.bm.b-shop, .bm.b-hof { width: 16px; height: 16px; border-radius: 0; }
+.bm.b-other { box-shadow: inset 0 0 0 1.5px var(--text3); }
+/* запрет «Не в …» — красным с ✗ (✗ — фон самого текста: от первого слова не отрывается) */
+.no { color: var(--red-ink); font-weight: 500; padding-inline-start: 1.02em; background: no-repeat 0 50% / .7em .7em; }
+[dir="rtl"] .no { background-position: 100% 50%; }
+td.to b .no { font-weight: 600; }
+/* телефон: строка — карточка: вещь (600), «Куда» — чипом, нюанс — подписью */
+@media (max-width: 640px) {
+  table.waste, table.waste tbody, table.waste td { display: block; width: auto; }
+  table.waste tr { display: grid; justify-items: start; gap: 6px; padding: 12px 16px 13px; border-bottom: 1px solid var(--hair); }
+  table.waste tr:last-child { border-bottom: 0; }
+  table.waste thead { display: none; }
+  table.waste td { border: 0; padding: 0; min-width: 0; max-width: 100%; }
+  table.waste td:first-child { font-weight: 600; font-size: .95rem; line-height: 1.4; }
+  td.to .to-in { display: inline-flex; align-items: flex-start; gap: 7px; padding: 4px 11px 4px 9px; border-radius: 12px; background: var(--glass-2);
+    box-shadow: inset 0 0 0 1px var(--edge); font-size: .86rem; line-height: 1.45; }
+  [dir="rtl"] td.to .to-in { padding: 4px 9px 4px 11px; }
+  table.waste td:nth-child(3) { font-size: .88rem; line-height: 1.45; }
+}
+table.waste tr.w-off { display: none; opacity: 0; }
+
+/* поиск «Найти вещь» (trash.js; есть, пока у #t3 атрибут data-find): поле — как «Код» в «Настройках» (44, поле RightSys) */
+.wfind { display: grid; gap: 10px; }
+.wfind-f { position: relative; display: flex; }
+.wfind-f input { flex: 1 1 0; width: 0; min-width: 0; min-height: 44px; margin: 0; padding-block: 0; padding-inline: 40px 46px; font: inherit; font-weight: 500; color: var(--text);
+  background: var(--field) no-repeat 12px 50% / 18px 18px; border: 1px solid var(--edge-hi); border-radius: var(--r-field); appearance: none; -webkit-appearance: none;
+  transition: border-color var(--t) var(--ease), box-shadow var(--t) var(--ease); }
+[dir="rtl"] .wfind-f input { background-position: calc(100% - 12px) 50%; font-family: var(--font-ar); }
+.wfind-f input::placeholder { color: var(--text3); opacity: 1; }
+.wfind-f input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
+.wfind-f input::-webkit-search-cancel-button, .wfind-f input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+.wfind-x { position: absolute; inset-block: 0; inset-inline-end: 0; width: 44px; margin: 0; padding: 0; border: 0; border-radius: 8px; background: none; cursor: pointer;
+  opacity: 0; visibility: hidden; transition: opacity var(--t) var(--ease), visibility 0s var(--t), background-color var(--t) var(--ease); }
+.wfind-x::before { content: ""; position: absolute; inset: 0; margin: auto; width: 22px; height: 22px; border-radius: 50%; background: var(--glass-press) center / 16px 16px no-repeat; }
+.wfind-x:hover::before { background-color: rgba(255, 255, 255, 0.22); }
+.wfind-f.has .wfind-x { opacity: 1; visibility: visible; transition: opacity var(--t) var(--ease), visibility 0s, background-color var(--t) var(--ease); }
+.wfind-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }   /* «Нашлось: N» — читалке */
+.wfind-none { display: grid; justify-items: start; gap: 12px; padding: 14px 16px; border-radius: var(--r-tile); background: var(--glass-sheen); border: 1px solid var(--edge); box-shadow: var(--shadow-card); }
+.wfind-none p { margin: 0; color: var(--text2); }
+.wfind-none a { position: relative; color: var(--accent-ink); font-weight: 600; text-decoration: none; display: inline-block; padding-block: 4px; }
+.wfind-none a::after { content: ""; position: absolute; inset: -9px -2px; }   /* в тексте — 27, нажимается на 45 */
+.wfind-none a:hover { color: #9fd6f3; text-decoration: underline; text-decoration-color: rgba(122, 198, 238, 0.5); }
+.wfind-none .btn { min-height: 44px; padding-inline: 18px; }
+mark.hit { color: var(--text); background: rgba(61, 174, 233, 0.3); border-radius: 3px; box-shadow: 0 0 0 1px rgba(61, 174, 233, 0.3); }
+/* появляется — проявляется; уходит — гаснет (группы, строки, «ничего не нашлось»); «меньше движения» — сразу (общее правило сайта) */
+#t3 details.w-off { opacity: 0; display: none; }
+.w-in { animation: mk-fold var(--t-move) var(--ease) both; }
+.wfind-none.w-out { opacity: 0; transition: opacity var(--t) var(--ease); }
+
+/* ── «Откуда это»: источники — строки-ссылки со значком документа и стрелкой (новая вкладка) ── */
+ul.srcs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+a.src { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 12px 8px 14px; border-radius: var(--r-tile); color: var(--text); text-decoration: none; font-weight: 500;
+  background: var(--glass-sheen); border: 1px solid var(--edge); box-shadow: var(--shadow-card);
+  transition: background-color var(--t) var(--ease), border-color var(--t) var(--ease), transform var(--t) var(--ease); }
+[dir="rtl"] a.src { padding: 8px 14px 8px 12px; }
+a.src > span:not(.arrow) { flex: 1 1 auto; min-width: 0; }
+a.src:hover { background: var(--glass-hover); border-color: var(--edge-hi); }
+a.src:active { transform: scale(0.99); }
+.doc-ic { flex: none; width: 22px; height: 22px; background: center / 22px 22px no-repeat; }
+a.src .arrow { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--r-full); background: var(--glass-2); box-shadow: inset 0 0 0 1px var(--edge); font-size: .95rem;
+  transition: background-color var(--t) var(--ease), color var(--t) var(--ease); }
+a.src:hover .arrow { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+
+@media (prefers-reduced-transparency: reduce) { .bin, ul.ticks, .wfind-none, a.src { background: #222224; } }
+
+/* ── версия 10, круг 2 (вердикт DesignQA 11.12 23:4x): ── */
+/* «мешает» 1 — оглавление и «Коротко» из поиска: раздел встаёт началом сразу под шапку (site.js: раздел — block: start; было — серединой
+   окна, заголовок и поле уходили под шапку). Отступ — высота шапки (1–3 ряда: site.js ставит --bar-h по настоящей шапке) + 12;
+   без скрипта — прежние 76 / 128 / 176 выше */
+html.bar-h .sec { scroll-margin-top: calc(var(--bar-h) + env(safe-area-inset-top, 0px) + 12px); }
+/* «мешает» 2 — пока идёт поиск, у «Что куда» запас высоты (trash.js, min-height): содержимое — сверху, ряды не растягиваются */
+#t3 { align-content: start; }
+/* «мешает» 3 — «Настройки» на телефоне до 374: в капсуле из четырёх вариантов («чистые … жёсткие») вариант вылезал за край на 9 (320) / 5 (340):
+   как сегмент RightSys — варианты поровну, текст мельче (.82rem), поля 3, без зазора; все капсулы формы — одним видом */
+@media (max-width: 374px) {
+  .seg { gap: 0; }
+  .seg label { padding-inline: 3px; font-size: .82rem; }
+}
+/* то же на 560–639 (своя проверка круга 2, в вердикте нет): рядом с названием (11rem) капсуле «чистые … жёсткие» нужно ≈ 351, а места
+   306–385 — «жёсткие» уходила за край на 45 (560) и обрезалась краем панели. Капсула — под название, во всю ширину, как на телефоне */
+@media (min-width: 560px) and (max-width: 639px) {
+  .set-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .seg { justify-self: stretch; }
+  .seg label { flex-basis: 0; padding-inline: 6px; }
+}
+/* «мешает» 5 — главная на 320: «кто убирает» — столбец не шире колонки (было minmax(19rem) = 304 при колонке 288: вся колонка
+   шире экрана на 16, поле справа 0, кнопка агента шире, чем на других страницах) */
+.weeks { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+
+/* значки мусора — tools/da2/значки-мусор.py (не править руками) */
+.bin.b-rest .bin-ic { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%238e8e93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%238e8e93' fill-opacity='.2' d='M7 11h18l-1.6 15.3A2 2 0 0 1 21.4 28H10.6a2 2 0 0 1-2-1.7z'/%3E%3Cpath fill='%238e8e93' fill-opacity='.2' d='M6 7h20a1.5 1.5 0 0 1 1.5 1.5V11h-23V8.5A1.5 1.5 0 0 1 6 7z'/%3E%3Cpath d='M12.5 7V5.3c0-.7.5-1.3 1.2-1.3h4.6c.7 0 1.2.6 1.2 1.3V7'/%3E%3Cpath d='M13 15v8.5M19 15v8.5'/%3E%3C/svg%3E"); }
+.bin.b-paper .bin-ic { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%233aa76d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%233aa76d' fill-opacity='.2' d='M7 11h18l-1.6 15.3A2 2 0 0 1 21.4 28H10.6a2 2 0 0 1-2-1.7z'/%3E%3Cpath fill='%233aa76d' fill-opacity='.2' d='M6 7h20a1.5 1.5 0 0 1 1.5 1.5V11h-23V8.5A1.5 1.5 0 0 1 6 7z'/%3E%3Cpath d='M12.5 7V5.3c0-.7.5-1.3 1.2-1.3h4.6c.7 0 1.2.6 1.2 1.3V7'/%3E%3Cpath d='M12.5 14.5h5l2 2v7.5h-7z'/%3E%3Cpath d='M14.5 19h3M14.5 21.5h3'/%3E%3C/svg%3E"); }
+.bin.b-bio .bin-ic { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23a2845e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23a2845e' fill-opacity='.2' d='M7 11h18l-1.6 15.3A2 2 0 0 1 21.4 28H10.6a2 2 0 0 1-2-1.7z'/%3E%3Cpath fill='%23a2845e' fill-opacity='.2' d='M6 7h20a1.5 1.5 0 0 1 1.5 1.5V11h-23V8.5A1.5 1.5 0 0 1 6 7z'/%3E%3Cpath d='M12.5 7V5.3c0-.7.5-1.3 1.2-1.3h4.6c.7 0 1.2.6 1.2 1.3V7'/%3E%3Cpath d='M11.5 24.5c0-5.4 3.4-8.8 9-9.3-.4 5.6-3.8 9-9 9.3z'/%3E%3Cpath d='M11.5 24.5l4.6-4.6'/%3E%3C/svg%3E"); }
+.bin.b-yellow .bin-ic { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23ffd60a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23ffd60a' fill-opacity='.2' d='M13 9h6c4.4 3.4 7.5 8.4 7.5 12.8 0 3.8-2.9 6.2-6.8 6.2h-7.4c-3.9 0-6.8-2.4-6.8-6.2C5.5 17.4 8.6 12.4 13 9z'/%3E%3Cpath d='M12.5 9h7M16 9c-1.4-2.3-3.4-3.8-5.6-4.3M16 9c1.4-2.3 3.4-3.8 5.6-4.3'/%3E%3C/svg%3E"); }
+.bin.b-glass .bin-ic { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23c7c7cc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23fff' fill-opacity='.08' d='M5 13.5C5 10.4 9.9 8 16 8s11 2.4 11 5.5V26a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z'/%3E%3Cpath d='M9 28v1.5M23 28v1.5'/%3E%3Ccircle cx='10' cy='16' r='2.4' fill='%23f2f2f7' stroke='none'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%233aa76d' stroke='none'/%3E%3Ccircle cx='22' cy='16' r='2.4' fill='%23a2845e' stroke='none'/%3E%3C/svg%3E"); }
+.bin.b-shop .bin-ic { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23c7c7cc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 5.5A11 11 0 1 1 6.5 11'/%3E%3Cpath d='M2.8 12.6L6.5 11l.5 4'/%3E%3Cpath fill='%23fff' fill-opacity='.1' d='M14.8 9.5h2.4v2.6l1.6 2.3v8.1a1 1 0 0 1-1 1h-3.6a1 1 0 0 1-1-1v-8.1l1.6-2.3z'/%3E%3C/svg%3E"); }
+.bin.b-hof .bin-ic { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23c7c7cc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23fff' fill-opacity='.08' d='M4 13.5L16 6l12 7.5V27a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z'/%3E%3Cpath d='M10.5 28v-9.5h11V28M10.5 21.7h11M10.5 24.9h11'/%3E%3C/svg%3E"); }
+.bm.b-rest { background: #8e8e93; }
+.bm.b-paper { background: #3aa76d; }
+.bm.b-yellow { background: #ffd60a; }
+.bm.b-bio { background: #a2845e; }
+.bm.b-glass { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 10'%3E%3Ccircle cx='4.5' cy='5' r='3.6' fill='%23f2f2f7'/%3E%3Ccircle cx='10' cy='5' r='3.6' fill='%233aa76d' stroke='%23262628' stroke-width='1'/%3E%3Ccircle cx='15.5' cy='5' r='3.6' fill='%23a2845e' stroke='%23262628' stroke-width='1'/%3E%3C/svg%3E") center / contain no-repeat; }
+.bm.b-shop { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23c7c7cc' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 5.5A11 11 0 1 1 6.5 11'/%3E%3Cpath d='M2.8 12.6L6.5 11l.5 4'/%3E%3Cpath fill='%23fff' fill-opacity='.1' d='M14.8 9.5h2.4v2.6l1.6 2.3v8.1a1 1 0 0 1-1 1h-3.6a1 1 0 0 1-1-1v-8.1l1.6-2.3z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.bm.b-hof { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23c7c7cc' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23fff' fill-opacity='.08' d='M4 13.5L16 6l12 7.5V27a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z'/%3E%3Cpath d='M10.5 28v-9.5h11V28M10.5 21.7h11M10.5 24.9h11'/%3E%3C/svg%3E") center / contain no-repeat; }
+.wg-ic.wg-glass { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23adadb2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 2.5h4M10.5 2.5v4.2L8.5 10v9.5A1.5 1.5 0 0 0 10 21h4a1.5 1.5 0 0 0 1.5-1.5V10l-2-3.3V2.5M8.5 13.5h7'/%3E%3C/svg%3E"); }
+.wg-ic.wg-paper { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23adadb2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 7.5L12 3.5l8.5 4v9L12 20.5l-8.5-4z'/%3E%3Cpath d='M3.5 7.5L12 11.5l8.5-4M12 11.5v9'/%3E%3C/svg%3E"); }
+.wg-ic.wg-bio { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23adadb2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19C5 10.5 10 5.5 19.5 4.5 19 14 13.5 19 5 19z'/%3E%3Cpath d='M5 19l7.5-7.5'/%3E%3C/svg%3E"); }
+.wg-ic.wg-batt { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23adadb2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM21.5 10.5v3'/%3E%3Cpath d='M11.5 9L9 12.5h4L10.5 16'/%3E%3C/svg%3E"); }
+.wg-ic.wg-bulky { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23adadb2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.5 3.5L12 5l3.5-1.5 5 3-2 4-2.5-1v11h-8v-11l-2.5 1-2-4z'/%3E%3C/svg%3E"); }
+ul.ticks li.ok::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%2352d974' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='11' fill='rgba(48,209,88,.16)' stroke='none'/%3E%3Cpath d='M6.8 11.4l2.9 2.9 5.6-6.2'/%3E%3C/svg%3E"); }
+ul.ticks li.ban::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%23ffa09a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='11' fill='rgba(255,105,97,.18)' stroke='none'/%3E%3Cpath d='M7.8 7.8l6.4 6.4M14.2 7.8l-6.4 6.4'/%3E%3C/svg%3E"); }
+ul.ticks li.when::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%23f5f5f7' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='11' fill='rgba(255,255,255,.075)' stroke='none'/%3E%3Ccircle cx='11' cy='11' r='5.6'/%3E%3Cpath d='M11 8v3.2l2.1 1.4'/%3E%3C/svg%3E"); }
+.no { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23ffa09a' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3l6 6M9 3L3 9'/%3E%3C/svg%3E"); }
+.pin-ic { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237ac6ee' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%233daee9' fill-opacity='.18' d='M12 21.5s-6.5-6-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15.5 12 21.5 12 21.5z'/%3E%3Ccircle cx='12' cy='10.3' r='2.3'/%3E%3C/svg%3E"); }
+.doc-ic { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23adadb2' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10.5A.5.5 0 0 1 6.5 20V4a.5.5 0 0 1 .5-.5z'/%3E%3Cpath d='M14 3.5V8h4M9.5 12.5h5M9.5 15.5h5'/%3E%3C/svg%3E"); }
+.wfind-f input { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23adadb2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l5 5'/%3E%3C/svg%3E"); }
+.wfind-x::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E"); }
+/* /значки мусора */
+/* версия 10, круг 3 (DesignQA 12.12 02:1x): календарь стал 288 (поля 16/16) — на 320–360 пушту у сетки поля 10 вместо 16, дни .6rem: зазор ≥ 4 */
+@media (max-width: 360px) { [dir="rtl"] .cal { padding-inline: 10px; } [dir="rtl"] .cal-dow { font-size: .6rem; } }

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Trash · Digital Apartment</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="../style.css">
+<script src="../flip.js" charset="utf-8"></script>
+<style>
+  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+
+  /* версия 10: вид страницы «Мусор» (карточки строк на телефоне и всё прочее) — в style.css, блок «Версия 10» */
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <div class="bar-left"><button class="back" type="button" id="back" hidden>← Back</button><a class="brand" href="index.html">Digital Apartment</a></div>
+    <div class="bar-right">
+      <nav class="site-nav" aria-label="Site">
+        <a href="index.html">Home</a>
+        <a href="rules.html">Rules</a>
+        <a href="board.html">Board</a>
+        <a href="trash.html" aria-current="page">Trash</a>
+      </nav>
+      <nav class="lang" aria-label="Language"><a href="../trash.html" lang="ru">RU</a><a href="trash.html" aria-current="true" lang="en">EN</a><a href="../ps/trash.html" lang="ps">پښتو</a></nav>
+    </div>
+  </div>
+</header>
+
+<main class="page" data-lang="en" data-root="../">
+
+  <div class="head">
+    <h1>Trash: what goes where</h1>
+    <p class="lead">General rules for Germany and Regensburg. Not sure&nbsp;— ask in the group.</p>
+  </div>
+
+  <nav aria-label="Sections">
+    <ul class="toc">
+      <li><a href="#t1"><span>1</span>In short</a></li>
+      <li><a href="#t2"><span>2</span>Glass near home</a></li>
+      <li><a href="#t3"><span>3</span>What goes where</a></li>
+      <li><a href="#t4"><span>4</span>Sources</a></li>
+    </ul>
+  </nav>
+
+  <section class="sec" id="t1">
+    <div class="sec-head"><span class="sec-num">1</span><h2>In short</h2></div>
+    <!-- версия 10: места — карточками со значком бака -->
+    <ul class="bins">
+      <li class="bin b-rest"><i class="bin-ic" aria-hidden="true"></i><span class="bin-tx"><b>Grey bin</b><span class="bin-de" lang="de">Restmüll</span><span class="bin-what">General waste</span></span></li>
+      <li class="bin b-paper"><i class="bin-ic" aria-hidden="true"></i><span class="bin-tx"><b>Green bin</b><span class="bin-what">Paper and cardboard (that is how it is in Regensburg)</span></span></li>
+      <li class="bin b-yellow"><i class="bin-ic" aria-hidden="true"></i><span class="bin-tx"><b>Yellow bag</b><span class="bin-de" lang="de">Gelber Sack</span><span class="bin-what">Plastic and metal packaging, Tetra&nbsp;Pak</span></span></li>
+      <li class="bin b-bio"><i class="bin-ic" aria-hidden="true"></i><span class="bin-tx"><b>Organic bin</b><span class="bin-de" lang="de">Biotonne</span><span class="bin-what">Food scraps</span></span></li>
+      <li class="bin b-glass"><i class="bin-ic" aria-hidden="true"></i><span class="bin-tx"><b>Glass containers</b><span class="bin-what">Clear, green, brown; empty bottles and jars only</span></span></li>
+      <li class="bin b-shop"><i class="bin-ic" aria-hidden="true"></i><span class="bin-tx"><b>The shop</b><span class="bin-what">Bottles and cans with the Pfand (deposit) sign, batteries</span></span></li>
+      <li class="bin b-hof"><i class="bin-ic" aria-hidden="true"></i><span class="bin-tx"><b>Recyclinghof</b><span class="bin-what">Bulky items, bulbs, cooking oil, chemicals, electronics</span></span></li>
+    </ul>
+  </section>
+
+  <section class="sec" id="t2">
+    <div class="sec-head"><span class="sec-num">2</span><h2>Glass near home</h2></div>
+    <!-- версия 10: карточка карт — вся нажимается; метка, адрес, «открыть на карте» -->
+    <a class="card-link map-card" id="glass-map" href="https://maps.app.goo.gl/D1vdtLYqxHz6q6n16" target="_blank" rel="noopener noreferrer" aria-label="Glass containers on the map"><i class="pin-ic" aria-hidden="true"></i><span class="map-tx"><strong>Glass containers</strong><small>Altmühlstraße 9–11, 93059&nbsp;Regensburg</small></span><span class="map-go">open on the map</span><span class="arrow" aria-hidden="true">↗</span></a>
+    <!-- версия 10: правила у контейнера — строками: время, ✓ можно, ✗ нельзя -->
+    <ul class="ticks">
+      <li class="when">You may drop glass <b>from 8:00 to 20:00, except on Sundays</b>.</li>
+      <li class="ok">Glass is sorted by three colours: <b class="gc gc-w">clear</b> (white), <b class="gc gc-g">green</b>, <b class="gc gc-b">brown</b>. Blue, red and orange glass goes into green.</li>
+      <li class="ban">Leave nothing next to the container&nbsp;— no boxes, no bags.</li>
+      <li class="ok">Empty bottles and jars only. You don’t have to unscrew the lids.</li>
+      <li class="ok">Jars and bottles are taken out by their owner&nbsp;— <a class="ref" href="rules.html#r3-6">rule 3.6</a>.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="t3" data-find><!-- версия 10: data-find — поиск «Найти вещь» (trash.js); убрать атрибут — поиска нет -->
+    <div class="sec-head"><span class="sec-num">3</span><h2>What goes where</h2></div>
+    <details open>
+      <summary><i class="wg-ic wg-glass" aria-hidden="true"></i><span class="wg-name">Glass and deposit</span><small class="wg-n">5</small></summary>
+      <div class="fold">
+        <div class="table-wrap">
+          <table class="waste"><!-- версия 10: «Куда» — метка места; запреты — span.no -->
+            <thead><tr><th>Item</th><th>Where</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Bottles and jars without a deposit: wine, oil, vinegar, juice; jam and pickle jars</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-glass"></i></span><b>Glass container&nbsp;— by colour</b></span></td><td>Empty ones only.</td></tr>
+              <tr><td>Blue, red, orange, pink glass</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-glass"></i></span><b>Green container</b></span></td><td>Unsure between clear and green&nbsp;— green too.</td></tr>
+              <tr><td>Bottles and cans with the Pfand sign (single-use)</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-shop"></i></span><b>Back to the shop, into the machine (Pfandautomat)</b></span></td><td>Deposit €0.25 each. <span class="no">Not into the glass container and not into the yellow bag.</span></td></tr>
+              <tr><td>Reusable bottles (Mehrweg)</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-shop"></i></span><b>Back to the shop</b></span></td><td>Deposit €0.08 (beer), usually €0.15. A shop may refuse if it doesn’t sell them. <span class="no">Not into the glass container.</span></td></tr>
+              <tr><td>Drinking glasses, cups, plates, heat-resistant dishes, crystal, ceramics, porcelain, vases, flower pots, mirrors, light bulbs (incandescent)</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-rest"></i></span><b>General waste&nbsp;— grey bin</b></span></td><td><span class="no">Not into the glass container</span>: it melts differently and spoils recycling.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+    <details>
+      <summary><i class="wg-ic wg-paper" aria-hidden="true"></i><span class="wg-name">Paper and packaging</span><small class="wg-n">9</small></summary>
+      <div class="fold">
+        <div class="table-wrap">
+          <table class="waste">
+            <thead><tr><th>Item</th><th>Where</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Newspapers, magazines, letters, notebooks, cardboard, clean paper packaging</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-paper"></i></span><b>Green paper bin</b></span></td><td>No food leftovers. Flatten cardboard.</td></tr>
+              <tr><td>Pizza box</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-paper"></i></span><b>Paper&nbsp;— if clean or only lightly stained</b></span></td><td>Very greasy or with food&nbsp;— general waste.</td></tr>
+              <tr><td>Receipts, tickets</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-rest"></i></span><b>General waste</b></span></td><td>Thermal paper&nbsp;— <span class="no">not into paper.</span></td></tr>
+              <tr><td>Carbon paper, waxed and parchment paper, photo paper, wallpaper</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-rest"></i></span><b>General waste</b></span></td><td><span class="no">Not into paper.</span></td></tr>
+              <tr><td>Paper tissues and napkins</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-rest"></i></span><b>General waste</b></span></td><td>Dirty paper can’t be recycled.</td></tr>
+              <tr><td>Plastic and metal packaging: yoghurt pots, shampoo, detergent, films, bags, tin cans, lids, foil and aluminium trays, Tetra&nbsp;Pak, empty aerosols, coffee bags</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-yellow"></i></span><b>Yellow bag</b></span></td><td>No need to wash&nbsp;— scraping out is enough. Not packaging (toys, toothbrushes, discs)&nbsp;— <span class="no">not into the bag.</span></td></tr>
+              <tr><td>Plastic bottles and cans without the Pfand sign</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-yellow"></i></span><b>Yellow bag</b></span></td><td>With the Pfand sign&nbsp;— back to the shop.</td></tr>
+              <tr><td>Coffee capsules (aluminium, plastic)</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-yellow"></i></span><b>Yellow bag</b></span></td><td>“Biodegradable” capsules&nbsp;— general waste. <span class="no">Never into the organic bin.</span></td></tr>
+              <tr><td>Polystyrene packaging</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-yellow"></i></span><b>Yellow bag</b></span></td><td>Building polystyrene (insulation)&nbsp;— <span class="no">not into the bag.</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+    <details>
+      <summary><i class="wg-ic wg-bio" aria-hidden="true"></i><span class="wg-name">Organic and general waste</span><small class="wg-n">9</small></summary>
+      <div class="fold">
+        <div class="table-wrap">
+          <table class="waste">
+            <thead><tr><th>Item</th><th>Where</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Food scraps: vegetables and fruit, bread, eggshells, coffee grounds, tea bags, cooked bones</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-bio"></i></span><b>Organic bin</b></span></td><td>In a paper bag or newspaper.</td></tr>
+              <tr><td>Raw meat, coffee capsules, nappies, cat litter, ash, cigarette butts, packaging, vacuum-cleaner bags, plastic bags (including “biodegradable” supermarket bags)</td><td class="to"><span class="to-in"><b><span class="no">Not into the organic bin</span></b></span></td><td><span class="no">Raw meat is not allowed in the organic bin in Regensburg.</span> Packaging&nbsp;— yellow bag, the rest&nbsp;— general waste.</td></tr>
+              <tr><td>Nappies, sanitary pads, tampons, cigarette butts, vacuum-cleaner bags, cat litter</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-rest"></i></span><b>General waste</b></span></td><td><span class="no">Not down the toilet.</span></td></tr>
+              <tr><td>Wet wipes</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-rest"></i></span><b>General waste</b></span></td><td><span class="no">Never down the toilet or the sink</span>: they block the pipes.</td></tr>
+              <tr><td>Ash, cooled charcoal</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-rest"></i></span><b>General waste</b></span></td><td>Only cold, in a paper bag.</td></tr>
+              <tr><td>Torn and dirty clothes</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-rest"></i></span><b>General waste</b></span></td><td>Clean ones&nbsp;— into the clothes container.</td></tr>
+              <tr><td>Medicines</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-rest"></i></span><b>General waste, packed safely</b></span></td><td>Large amounts&nbsp;— to the Recyclinghof (Problemmüll point) or a pharmacy. <span class="no">Not down the toilet or the sink.</span></td></tr>
+              <tr><td>Cooking oil, frying fat</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-hof"></i></span><b>Recyclinghof (Altfett collection)</b></span></td><td><span class="no">Not down the sink or the toilet.</span></td></tr>
+              <tr><td>Paint, solvent, chemicals</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-hof"></i></span><b>Recyclinghof, Problemmüll point</b></span></td><td><span class="no">Not into general waste.</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+    <details>
+      <summary><i class="wg-ic wg-batt" aria-hidden="true"></i><span class="wg-name">Batteries, bulbs, electronics</span><small class="wg-n">3</small></summary>
+      <div class="fold">
+        <div class="table-wrap">
+          <table class="waste">
+            <thead><tr><th>Item</th><th>Where</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Batteries and rechargeable batteries</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-shop"></i><i class="bm b-hof"></i></span><b>Box in a shop or the Recyclinghof</b></span></td><td><span class="no">Not into general waste</span>: fire and poison. E&#8209;bike batteries&nbsp;— only to the seller.</td></tr>
+              <tr><td>Electrical appliances, chargers, cables, toys with a battery</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-hof"></i><i class="bm b-shop"></i></span><b>Recyclinghof or a shop</b></span></td><td>Take the batteries out. Large shops take small electronics (up to 25&nbsp;cm) without a purchase.</td></tr>
+              <tr><td>LED bulbs, energy-saving bulbs, tube lamps</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-hof"></i><i class="bm b-shop"></i></span><b>Recyclinghof or a shop</b></span></td><td><span class="no">Not into the trash</span>: energy-saving bulbs and tubes contain mercury.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+    <details>
+      <summary><i class="wg-ic wg-bulky" aria-hidden="true"></i><span class="wg-name">Bulky items and clothes</span><small class="wg-n">3</small></summary>
+      <div class="fold">
+        <div class="table-wrap">
+          <table class="waste">
+            <thead><tr><th>Item</th><th>Where</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Clean clothes, shoes, bedding</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-other"></i><i class="bm b-hof"></i></span><b>Altkleider container (near home&nbsp;— on Altmühlstraße) or the Recyclinghof</b></span></td><td>Clean and dry. <span class="no">Don’t leave bags next to the container.</span></td></tr>
+              <tr><td>Furniture, mattresses, bicycles, large appliances</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-hof"></i></span><b>Recyclinghof</b></span></td><td>In Regensburg furniture is not collected from your door. Large appliances and metal are collected by the city by appointment: 0941&nbsp;507&#8209;2705.</td></tr>
+              <tr><td>Recyclinghof address</td><td class="to"><span class="to-in"><span class="bms" aria-hidden="true"><i class="bm b-hof"></i></span><b>Markomannenstraße&nbsp;3, 93053&nbsp;Regensburg</b></span></td><td>Opening hours change&nbsp;— check the city website.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="sec" id="t4">
+    <div class="sec-head"><span class="sec-num">4</span><h2>Sources</h2></div>
+    <p class="note">Checked on 11.12.2026 against the City of Regensburg website, Umweltbundesamt, Verbraucherzentrale and “Mülltrennung wirkt”. Every building has its own bins and collection&nbsp;— ask the landlord.</p>
+    <!-- версия 10: источники — строками-ссылками -->
+    <ul class="srcs">
+      <li><a class="src" href="https://www.regensburg.de/fm/121/umwelt-flyer-abfalltrennung-russisch.pdf" target="_blank" rel="noopener noreferrer"><i class="doc-ic" aria-hidden="true"></i><span>City leaflet in Russian (PDF,&nbsp;2022)</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a class="src" href="https://www.regensburg.de/fm/121/umwelt-flyer-abfalltrennung-englisch.pdf" target="_blank" rel="noopener noreferrer"><i class="doc-ic" aria-hidden="true"></i><span>City leaflet in English (PDF,&nbsp;2022)</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="agent-h" id="agent">
+    <a class="agent" id="agent-btn" href="index.html#settings">
+      <span class="agent-pic" id="agent-pic" role="img" aria-label="Agent online"><img src="../logo@2x.png" width="72" height="46" alt=""><img class="sleep" src="../logo-sleep@2x.png" width="72" height="46" alt=""></span>
+      <span class="agent-tx"><strong id="agent-h">Message the AI agent</strong><small id="agent-sub">Needs your code&nbsp;— enter it in “Settings” at the bottom of Home</small></span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </section>
+
+  <footer class="foot">Digital Apartment · version of 04.12.2026</footer>
+</main>
+<script src="../site.js" charset="utf-8"></script>
+<script src="../me.js" charset="utf-8"></script>
+<script src="../settings.js" charset="utf-8"></script>
+<!-- версия 10: поиск «Найти вещь» и прочее поведение страницы «Мусор» -->
+<script src="../trash.js" charset="utf-8"></script>
+</body>
+</html>

@@ -26,7 +26,7 @@
   var NK = ['claim', 'soon', 'fine', 'week', 'minus', 'dispute'];
   var L = {
     ru: {
-      lead: 'У каждого жильца свой код — его даёт Денис. С кодом здесь твои настройки бота, а кнопка «Написать ИИ-агенту» — она на каждой странице — открывает его чат.',
+      lead: 'У каждого жильца свой код — его даёт Денис. С кодом здесь твои настройки бота, а кнопка «Написать ИИ\u2011агенту» — она на каждой странице — открывает его чат.',
       code: 'Твой код', go: 'Ввести', wait: 'Проверяю…', bad: 'Код не подошёл — проверь и набери ещё раз',
       you: function (n) { return '✓ Ты — ' + n; }, forget: 'забыть код',
       rows: { tone: 'Тон бота', swear: 'Мат', tease: 'Подъёбки', stickers: 'Стикеры', stickerLevel: 'Цензура стикеров',
@@ -41,8 +41,8 @@
       sent: 'Нажми «Отправить» в WhatsApp — агент применит',
       wa: function (n, lines) { return 'Мои настройки бота (' + n + '): ' + lines.join('; ') + '.'; }, nwa: 'уведомления: ',
       online: 'Агент онлайн', asleep: 'Агент спит',
-      agentLocked: 'Нужен твой код — введи его в «Настройках» внизу главной',
-      agentOpen: 'Откроется его чат в WhatsApp — опиши, что хочешь: оспорить, спросить, поменять'
+      agentLocked: 'Нужен твой код\u00a0— введи его в «Настройках» внизу главной',
+      agentOpen: 'Откроется его чат в WhatsApp\u00a0— опиши, что хочешь: оспорить, спросить, поменять'
     },
     en: {
       lead: 'Each housemate has their own code — Denis gives it out. With your code you see your bot settings here, and “Message the AI agent” — on every page — opens its chat.',
@@ -60,8 +60,8 @@
       sent: 'Tap “Send” in WhatsApp — the agent will apply it',
       wa: function (n, lines) { return 'My bot settings (' + n + '): ' + lines.join('; ') + '.'; }, nwa: 'notifications: ',
       online: 'Agent online', asleep: 'Agent asleep',
-      agentLocked: 'Needs your code — enter it in “Settings” at the bottom of Home',
-      agentOpen: 'Its WhatsApp chat opens — say what you want: dispute, ask, change something'
+      agentLocked: 'Needs your code\u00a0— enter it in “Settings” at the bottom of Home',
+      agentOpen: 'Its WhatsApp chat opens\u00a0— say what you want: dispute, ask, change something'
     },
     ps: {   // черновик — проверить обратным переводом (Research)
       lead: 'هر اوسېدونکی خپل کوډ لري — دېنیس یې ورکوي. له کوډ سره دلته د بوټ خپل تنظیمات وینئ، او په هره پاڼه کې د «ای‌آی اجنټ ته ولیکئ» تڼۍ د هغه چټ خلاصوي.',
@@ -79,8 +79,8 @@
       sent: 'په واټساپ کې «ولېږئ» کېکاږئ — اجنټ به یې پلي کړي',
       wa: function (n, lines) { return 'د بوټ زما تنظیمات (' + n + '): ' + lines.join('؛ ') + '.'; }, nwa: 'خبرتیاوې: ',
       online: 'اجنټ آنلاین دی', asleep: 'اجنټ ویده دی',
-      agentLocked: 'ستاسو کوډ پکار دی — د کور پاڼې لاندې په «تنظیمات» کې یې ولیکئ',
-      agentOpen: 'په واټساپ کې یې چټ خلاصېږي — ولیکئ چې څه غواړئ: اعتراض، پوښتنه، بدلون'
+      agentLocked: 'ستاسو کوډ پکار دی\u00a0— د کور پاڼې لاندې په «تنظیمات» کې یې ولیکئ',
+      agentOpen: 'په واټساپ کې یې چټ خلاصېږي\u00a0— ولیکئ چې څه غواړئ: اعتراض، پوښتنه، بدلون'
     }
   };
   var T = L[LANG] || L.ru;
