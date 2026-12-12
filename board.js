@@ -13,6 +13,26 @@
   var FINE = { fine: 1, microwave: 1 };
   function counted(e) { return e.status !== 'cancelled' && e.status !== 'disputed'; }
 
+  // «штраф идёт с» — одно правило с окном и сообщением жильцу (учётчик, fine_since.py, 12.12): время первого настоящего
+  // штрафа по претензии (не отменён, не оспаривается, не «ложь» п. 4.5), нет его — срок вверх до целой минуты
+  // (23:59:59 → 00:00 следующего дня)
+  function firstFines(entries) {
+    var out = {};
+    (entries || []).forEach(function (e) {
+      if (!e || !e.claim || !FINE[e.type] || !counted(e) || e.lie || !e.date) return;
+      var t = e.date + 'T' + (e.time || '00:00');
+      if (!out[e.claim] || t < out[e.claim]) out[e.claim] = t;
+    });
+    return out;
+  }
+  function ceilMinute(s) {
+    var m = /^(\d{4})-(\d\d)-(\d\d)[T ](\d\d):(\d\d)(?::(\d\d)(\.\d+)?)?/.exec(s || '');
+    if (!m) return String(s || '').slice(0, 16);
+    var up = Number(m[6] || 0) > 0 || Number(m[7] || 0) > 0 ? 1 : 0;
+    return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5] + up)).toISOString().slice(0, 16);
+  }
+  function fineSince(c, first) { return (first && first[c.id]) || (c.deadline ? ceilMinute(c.deadline) : null); }
+
   // 1-е числа месяцев с даты начала бонусов по сегодня
   function monthStarts(fromISO, todayISO) {
     var out = [];
@@ -89,7 +109,7 @@
     log.sort(order);
     var claims = (data.claims || []).filter(function (c) { return c.status === 'open' || c.status === 'confirmed'; });
     claims.sort(function (a, b) { var ka = a.deadline || a.opened, kb = b.deadline || b.opened; return ka < kb ? -1 : ka > kb ? 1 : 0; });
-    return { people: people, cash: cashIn - cashOut, cashIn: cashIn, cashOut: cashOut, purchases: purchases.reverse(), log: log.reverse(), claims: claims };
+    return { people: people, cash: cashIn - cashOut, cashIn: cashIn, cashOut: cashOut, purchases: purchases.reverse(), log: log.reverse(), claims: claims, first: firstFines(all) };
   }
 
   // белый при балансе ≥ 0, к −10 € — красный
@@ -101,7 +121,7 @@
   // ссылка в WhatsApp: с номером агента (открыт код-фразой, agent-lock.js) — сразу его чат, без номера — чат выбирают сами
   function waLink(text, number) { return 'https://wa.me/' + (/^\d{8,15}$/.test(number || '') ? number : '') + '?text=' + encodeURIComponent(text); }
 
-  if (typeof module !== 'undefined' && module.exports) module.exports = { computeBoard: computeBoard, balanceColor: balanceColor, waLink: waLink };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { computeBoard: computeBoard, balanceColor: balanceColor, waLink: waLink, fineSince: fineSince, firstFines: firstFines, ceilMinute: ceilMinute };
   if (typeof document === 'undefined') return;
 
   // ---------- страница ----------
@@ -178,7 +198,7 @@
   function todayISO() { var t = new Date(); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 
-  var state = { data: null, who: null, claims: [] };
+  var state = { data: null, who: null, claims: [], first: {} };
 
   var AGENT = window.DAAgent || null;                                 // agent-lock.js; нет его — всё по-старому
   // номер агента — по своему коду (settings.js, договор window.DAMe; задание 3, п. 9–10); запомненная код-фраза (agent-lock.js) — как раньше
@@ -215,7 +235,7 @@
       return { t: S.admitBy(shortDT(addDays(c.opened.slice(0, 10), 1) + 'T23:59')), cls: 'wait' };
     if (!c.deadline) return { t: S.waiting, cls: 'wait' };
     var ms = new Date(localISO(c.deadline)).getTime() - Date.now();
-    return ms > 0 ? { t: S.fineIn(left(ms)), cls: '' } : { t: S.fineRun(shortDT(c.deadline)), cls: 'late' };
+    return ms > 0 ? { t: S.fineIn(left(ms)), cls: '' } : { t: S.fineRun(shortDT(fineSince(c, state.first))), cls: 'late' };
   }
   function renderClaims(claims, byId) {
     var box = document.getElementById('claims'), block = document.getElementById('claims-block');
@@ -315,6 +335,7 @@
       pb.appendChild(tr);
     });
 
+    state.first = b.first;                                  // «штраф идёт с» — первый настоящий штраф претензии
     renderClaims(b.claims.filter(function (c) { return !state.who || c.who === state.who; }), byId);
 
     var rows = b.log.filter(function (e) { return !state.who || e.who === state.who; });
