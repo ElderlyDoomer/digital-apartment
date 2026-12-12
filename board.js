@@ -122,6 +122,7 @@
       unknown: 'виновный не назван', fineIn: function (t) { return 'штраф через ' + t; },
       fineRun: function (d) { return 'штраф идёт с ' + d; }, waiting: 'ждём второе фото или признание',
       admitBy: function (d) { return 'ждём признание до ' + d; },
+      fixBy: function (d) { return '«убрал» оспаривается\u00a0— исправить до ' + d; },
       paused: 'оспаривается\u00a0— срок стоит', opened: function (d) { return 'открыта ' + d; },
       pen: 'оспорить\u00a0— написать агенту в\u00a0WhatsApp',
       penEntry: function (id, what) { return 'Оспариваю запись ' + id + ' (' + what + '). Почему: '; },
@@ -139,6 +140,7 @@
       unknown: 'nobody admitted yet', fineIn: function (t) { return 'fine in ' + t; },
       fineRun: function (d) { return 'fine running since ' + d; }, waiting: 'waiting for a second photo or an admission',
       admitBy: function (d) { return 'waiting for an admission until ' + d; },
+      fixBy: function (d) { return '“cleaned” disputed\u00a0— fix by ' + d; },
       paused: 'disputed\u00a0— the deadline is paused', opened: function (d) { return 'opened ' + d; },
       pen: 'dispute\u00a0— write to the agent on WhatsApp',
       penEntry: function (id, what) { return 'I dispute entry ' + id + ' (' + what + '). Why: '; },
@@ -156,6 +158,7 @@
       unknown: 'مسؤل لا نه دی معلوم', fineIn: function (t) { return 'تر جریمې پورې ' + t; },
       fineRun: function (d) { return 'له ' + d + ' راهیسې جریمه روانه ده'; }, waiting: 'دویم عکس یا اعتراف ته انتظار',
       admitBy: function (d) { return 'تر ' + d + ' پورې اعتراف ته انتظار'; },
+      fixBy: function (d) { return '«پاک مو کړ» اعتراض شوی\u00a0— تر ' + d + ' پورې یې سم کړئ'; },
       paused: 'اعتراض شوی\u00a0— موده ودرول شوه', opened: function (d) { return 'ثبت شوی ' + d; },
       pen: 'اعتراض\u00a0— اجنټ ته په واټساپ کې ولیکئ',
       penEntry: function (id, what) { return 'پر ثبت ' + id + ' اعتراض لرم (' + what + '). ولې: '; },
@@ -205,6 +208,8 @@
   }
   function timerText(c) {
     if (c.disputed) return { t: S.paused, cls: 'disputed' };
+    // жалоба «не убрано» после «убрал» (учётчик, lie.py: c.undone): сутки исправить; прошли (late) или ложь (void) — как обычно
+    if (c.undone && !c.undone.late && !c.undone.void && c.undone.due) return { t: S.fixBy(shortDT(c.undone.due)), cls: '' };
     // виновного нет — штраф не идёт (учётчик: штраф только виновному); ждём признание до 23:59 следующих суток (п. 1.7)
     if ((c.kind === 'mess' || c.kind === 'soak') && !c.who && c.status === 'confirmed' && c.opened)
       return { t: S.admitBy(shortDT(addDays(c.opened.slice(0, 10), 1) + 'T23:59')), cls: 'wait' };
