@@ -1,6 +1,7 @@
 /* Страница «Мусор: что куда» — поиск «Найти вещь» (версия 10, пакет 11.12, С1; вопрос Research 11.12 22:2x — «да», можно убрать).
    Включается атрибутом data-find у <section id="t3">: нет атрибута — поиска нет, страница как без скрипта (все группы — свёртки).
-   Что делает: поле над группами «Что куда»; набрано от 2 знаков — видны только строки, где есть все слова запроса (вещь, куда,
+   Что делает: поле над группами «Что куда»; набрано от 2 знаков — видны только строки, где есть все слова запроса в любой форме
+   (по основе слова, 12.12 — см. stems() ниже: «стекло» = «стекла» = «стеклянная»; кусок слова, как «стекл», — тоже) (вещь, куда,
    нюанс; без учёта регистра, ё = е, ä = a, ß = ss, неразрывный дефис = дефис (круг 2: «E‑bike»), у пушту — без огласовок и ZWNJ, ي = ی, цифры ۰–۹ = 0–9), найденное подсвечено;
    группы с находками раскрыты, без находок — гаснут; в счётчике группы — «найдено / всего». Ничего — «По «…» ничего. Посмотри
    «Коротко» или спроси агента» + «Сбросить». Очистить (✕, Esc, «Сбросить») — всё как было до поиска (и какие группы были раскрыты).
@@ -14,7 +15,7 @@
     ru: { ph: 'Найти вещь', clear: 'Очистить поиск', reset: 'Сбросить', found: function (n) { return 'Нашлось: ' + n; },
           none: function (q, a1, a2) { return ['По «' + q + '» ничего. Посмотри ', a1, ' или ', a2, '.']; }, ask: 'спроси агента' },
     en: { ph: 'Find an item', clear: 'Clear search', reset: 'Reset', found: function (n) { return 'Found: ' + n; },
-          none: function (q, a1, a2) { return ['Nothing for “' + q + '”. Check ', a1, ' or ', a2, '.']; }, ask: 'ask the agent' },
+          none: function (q, a1, a2) { return ['Nothing found for “' + q + '”. Check ', a1, ' or ', a2, '.']; }, ask: 'ask the agent' },
     // пушту — черновик 11.12; 12.12 проверен обратным переводом (Research, без носителя): reset «پاک یې کړئ» («очистите его» —
     // на странице о мусоре читается и как «вымойте это») → «لټون پاک کړئ» («очистите поиск», как у ✕); остальное — без явных ошибок
     ps: { ph: 'یو شی ولټوئ', clear: 'لټون پاک کړئ', reset: 'لټون پاک کړئ', found: function (n) { return 'وموندل شول: ' + n; },
@@ -43,10 +44,78 @@
   // ── строки ──
   function fold(s) {                                // строка → для сравнения; длины кусков записываются (подсветка — по исходному тексту)
     return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
-      .replace(/ß/g, 'ss').replace(/ё/g, 'е').replace(/\u2011/g, '-').replace(/[ً-ٰٟـ‌‍]/g, '')
+      .replace(/ß/g, 'ss').replace(/ё/g, 'е').replace(/\u2011/g, '-').replace(/\u00ad/g, '').replace(/[ً-ٰٟـ‌‍]/g, '')
       .replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x660); })
       .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x6f0); }).replace(/\s+/g, ' ');
   }
+  // ── основа слова (12.12, Research): «стекло» находит и «стекла», и «стеклянная»; «bottles» — «bottle»; «ښیښه» — «ښیښې».
+  // Без библиотек: у слова запроса отрезается типичное окончание — основа (stems). Строка находится, если в ней есть слово, которое
+  // начинается с основы, а дальше — только окончание (tailOk). Прежний поиск куском («стекл», «automat» в «Pfandautomat») — как был.
+  // RU: падежи и прилагательные (-ая, -ые, -ого…), у прилагательных ещё -янн-/-енн-/-ов-/-ск-/-н- («стеклянная» → «стекл»,
+  // «пластиковый» → «пластик», «бумажный» → «бумаж» / «бумаг»), уменьшительное -очк- («лампочка» → «ламп»), беглая «о» («окурок» → «окурк»).
+  // EN: множественное число и -y («batteries» / «battery» → «batter»). Пушту: -ونه / -ونو (мн. ч.), -ه / -ې / -ۍ / -و / -ی.
+  // Основа — не короче 3 букв. Подсветка: совпало куском — этот кусок; по основе — слово целиком.
+  var WL = /[\p{L}\p{N}'’]/u;                         // буква слова (апостроф — внутри слова: «can’t» — не «can»)
+  function isL(c) { return !!c && WL.test(c); }
+  // окончания — после fold(): «й» там уже «и» (fold снимает значок над буквой), поэтому «-ый» записано как «-ыи»
+  var RU_END = ['иями', 'ями', 'ами', 'ого', 'его', 'ому', 'ему', 'ыми', 'ими', 'иеи', 'иях', 'иям', 'ием', 'ои', 'еи', 'ии', 'ыи', 'ая',
+    'яя', 'ое', 'ее', 'ые', 'ие', 'ую', 'юю', 'ых', 'их', 'ым', 'им', 'ом', 'ем', 'ам', 'ям', 'ах', 'ях', 'ов', 'ев', 'ью', 'ия',
+    'а', 'я', 'о', 'е', 'ы', 'и', 'у', 'ю', 'ь'];
+  var RU_ADJ = /^(ого|его|ому|ему|ыми|ими|ои|еи|ии|ыи|ая|яя|ое|ее|ые|ие|ую|юю|ых|их|ым|им)$/;
+  var PS_END = ['ګانې', 'ګانو', 'ونه', 'ونو', 'انو', 'ې', 'ه', 'ۍ', 'و', 'ی'];
+  var EN_TAIL = { '': 1, s: 1, es: 1, y: 1, ies: 1 };
+  var PS_TAIL = { '': 1, 'ونه': 1, 'ونو': 1, 'انو': 1, 'ان': 1, 'ګانې': 1, 'ګانو': 1, 'ګان': 1, 'ې': 1, 'ه': 1, 'ۍ': 1, 'و': 1, 'ی': 1 };
+  function script(w) { return /[а-я]/.test(w) ? 'ru' : /[a-z]/.test(w) ? 'en' : /[؀-ۿ]/.test(w) ? 'ps' : ''; }
+  // RU: после основы в слове текста — окончание или суффикс + окончание («стекл|янная», «пластик|овые», «батаре|ик|и»);
+  // после основы, полученной отрезанием суффикса (strict: «крас» из «красное»), — только окончание: «краска» не находится
+  var RU_DER = ['янн', 'енн', 'анн', 'нн', 'ян', 'ан', 'ов', 'ев', 'ск', 'н', 'очк', 'ечк', 'ик'];
+  var RU_TAIL = { '': 1 }, RU_TAIL0 = { '': 1 };
+  RU_END.forEach(function (e) { RU_TAIL[e] = RU_TAIL0[e] = 1; });
+  RU_DER.forEach(function (d) { RU_TAIL[d] = 1; RU_END.forEach(function (e) { RU_TAIL[d + e] = 1; }); });
+  function stems(w) {                               // слово запроса (уже fold) → основы [{ v, strict }], отличные от самого слова
+    var out = [], sc = script(w), base = w, end = '', i, e;
+    function add(s, strict) { if (s.length >= 3 && s !== w && !out.some(function (o) { return o.v === s; })) out.push({ v: s, strict: !!strict }); }
+    if (sc === 'ru') {
+      for (i = 0; i < RU_END.length; i++) { e = RU_END[i]; if (w.length - e.length >= 3 && w.slice(-e.length) === e) { base = w.slice(0, -e.length); end = e; break; } }
+      add(base);
+      var d = null;
+      if (/(очк|ечк)$/.test(base)) d = base.slice(0, -3);
+      else if (RU_ADJ.test(end)) d = /(янн|енн)$/.test(base) ? base.slice(0, -3) : /нн$/.test(base) ? base.slice(0, -1)
+        : /(ян|ов|ев|ск)$/.test(base) ? base.slice(0, -2) : /н$/.test(base) ? base.slice(0, -1) : null;
+      if (d) add(d, true);
+      if (!end && base.length >= 5 && /[^аеиоуыэюя](ок|ек)$/.test(base)) add(base.slice(0, -2) + base.slice(-1), true);   // окурок → окурк
+      if (!end && base.length >= 5 && /ец$/.test(base)) add(base.slice(0, -2) + 'ц', true);                                // огурец → огурц
+      out.slice().forEach(function (o) {            // чередование на конце основы: «бумаж» → «бумаг», «молоч» → «молок»
+        if (/ж$/.test(o.v)) add(o.v.slice(0, -1) + 'г', true); if (/ч$/.test(o.v)) add(o.v.slice(0, -1) + 'к', true);
+      });
+    } else if (sc === 'en') {
+      if (w.length >= 5 && /ies$/.test(w)) add(w.slice(0, -3));
+      else if (w.length >= 5 && /(s|x|z|ch|sh)es$/.test(w)) add(w.slice(0, -2));
+      else if (w.length >= 4 && /[^su’']s$/.test(w)) add(w.slice(0, -1));
+      else if (w.length >= 5 && /[^aeiou]y$/.test(w)) add(w.slice(0, -1));
+    } else if (sc === 'ps') {
+      for (i = 0; i < PS_END.length; i++) { e = PS_END[i]; if (w.length - e.length >= 3 && w.slice(-e.length) === e) { add(w.slice(0, -e.length)); break; } }
+    }
+    return out;
+  }
+  function tailOk(sc, o, tail) {                    // после основы в слове текста — только окончание
+    if (sc === 'en') return EN_TAIL.hasOwnProperty(tail);
+    if (sc === 'ps') return PS_TAIL.hasOwnProperty(tail);
+    return (o.strict ? RU_TAIL0 : RU_TAIL).hasOwnProperty(tail);
+  }
+  function spans(low, w) {                          // где в low (уже fold) слово запроса w: [начало, конец)
+    var out = [], k = low.indexOf(w), sc = script(w);
+    while (k >= 0) { out.push([k, k + w.length]); k = low.indexOf(w, k + w.length); }
+    stems(w).forEach(function (o) {
+      for (var k = low.indexOf(o.v); k >= 0; k = low.indexOf(o.v, k + 1)) {
+        if (k && isL(low[k - 1])) continue;            // основа — только с начала слова
+        var e = k + o.v.length; while (e < low.length && isL(low[e])) e++;
+        if (tailOk(sc, o, low.slice(k + o.v.length, e))) out.push([k, e]);
+      }
+    });
+    return out;
+  }
+
   var rows = [];
   groups.forEach(function (d) {
     var n = d.querySelector('.wg-n'); d._n = n ? n.textContent : ''; d._rows = [];
@@ -61,12 +130,12 @@
       var src = node.nodeValue, map = [], low = '';
       for (var i = 0; i < src.length; i++) { var f = fold(src[i]); for (var j = 0; j < f.length; j++) map.push(i); low += f; }
       map.push(src.length);
-      var spans = [];
-      words.forEach(function (w) { var k = low.indexOf(w); while (k >= 0) { spans.push([map[k], map[k + w.length - 1] + 1]); k = low.indexOf(w, k + w.length); } });
-      if (!spans.length) return;
-      spans.sort(function (a, b) { return a[0] - b[0]; });
-      var merged = [spans[0]];
-      spans.slice(1).forEach(function (s) { var m = merged[merged.length - 1]; if (s[0] <= m[1]) m[1] = Math.max(m[1], s[1]); else merged.push(s); });
+      var hits = [];
+      words.forEach(function (w) { spans(low, w).forEach(function (s) { hits.push([map[s[0]], map[s[1] - 1] + 1]); }); });
+      if (!hits.length) return;
+      hits.sort(function (a, b) { return a[0] - b[0]; });
+      var merged = [hits[0]];
+      hits.slice(1).forEach(function (s) { var m = merged[merged.length - 1]; if (s[0] <= m[1]) m[1] = Math.max(m[1], s[1]); else merged.push(s); });
       var frag = document.createDocumentFragment(), at = 0;
       merged.forEach(function (s) {
         if (s[0] > at) frag.appendChild(document.createTextNode(src.slice(at, s[0])));
@@ -123,7 +192,7 @@
     groups.forEach(function (d) {
       var hit = 0;
       d._rows.forEach(function (r) {
-        var ok = words.every(function (w) { return r.text.indexOf(w) >= 0; });
+        var ok = words.every(function (w) { return spans(r.text, w).length > 0; });
         if (ok) { hit++; if (r.tr.classList.contains('w-off')) { r.tr.classList.remove('w-off'); appear(r.tr); } marks(r.tr, words); }
         else r.tr.classList.add('w-off');
       });

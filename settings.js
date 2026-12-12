@@ -26,29 +26,29 @@
   var NK = ['claim', 'soon', 'fine', 'week', 'minus', 'dispute'];
   var L = {
     ru: {
-      lead: 'У каждого жильца свой код — его даёт Денис. С кодом здесь твои настройки бота, а кнопка «Написать ИИ\u2011агенту» — она на каждой странице — открывает его чат.',
-      code: 'Твой код', go: 'Ввести', wait: 'Проверяю…', bad: 'Код не подошёл — проверь и набери ещё раз',
-      you: function (n) { return '✓ Ты — ' + n; }, forget: 'забыть код',
+      lead: 'У каждого жильца свой код\u00a0— его даёт Денис. С\u00a0кодом здесь твои настройки бота, а\u00a0кнопка «Написать ИИ\u2011агенту»\u00a0— она на\u00a0каждой странице\u00a0— открывает его чат.',
+      code: 'Твой код', go: 'Ввести', wait: 'Проверяю…', bad: 'Код не\u00a0подошёл\u00a0— проверь и\u00a0набери ещё раз',
+      you: function (n) { return '✓ Ты\u00a0— ' + n; }, forget: 'забыть код',
       rows: { tone: 'Тон бота', swear: 'Мат', tease: 'Подъёбки', stickers: 'Стикеры', stickerLevel: 'Цензура стикеров',
               voice: 'Голосовые', voiceLevel: 'Цензура голосовых' },
       opts: { tone: { calm: 'спокойный', harsh: 'агрессивный' }, swear: ['нет', 'да'], tease: ['нет', 'иногда', 'часто'],
               lvl: ['выкл', 'редко', 'иногда', 'часто'], cens: ['чистые', 'дерзкие', 'грязные', 'жёсткие'] },
-      voiceNo: 'агент шлёт их только Денису и Никите',
+      voiceNo: 'агент шлёт их только Денису и\u00a0Никите',
       nh: 'Уведомления в личку', nsub: 'что присылать',
-      nk: { claim: 'претензия против меня', soon: 'срок по претензии скоро', fine: 'мне начислен штраф', week: 'моя неделя уборки кончается без фото', minus: 'минус вот-вот станет платным', dispute: 'ответ по моему спору' },
+      nk: { claim: 'претензия против меня', soon: 'срок по\u00a0претензии скоро', fine: 'мне начислен штраф', week: 'моя неделя уборки кончается без\u00a0фото', minus: 'минус вот-вот станет платным', dispute: 'ответ по\u00a0моему спору' },
       yes: 'да', no: 'нет',
-      save: 'Сохранить — отправить агенту', clean: 'Так сейчас у агента', dirty: 'Изменено — не отправлено',
-      sent: 'Нажми «Отправить» в WhatsApp — агент применит',
+      save: 'Сохранить\u00a0— отправить агенту', clean: 'Так сейчас у\u00a0агента', dirty: 'Изменено\u00a0— не\u00a0отправлено',
+      sent: 'Нажми «Отправить» в\u00a0WhatsApp\u00a0— агент применит',
       wa: function (n, lines) { return 'Мои настройки бота (' + n + '): ' + lines.join('; ') + '.'; }, nwa: 'уведомления: ',
       online: 'Агент онлайн', asleep: 'Агент спит',
-      agentLocked: 'Нужен твой код\u00a0— введи его в «Настройках» внизу главной',
-      agentOpen: 'Откроется его чат в WhatsApp\u00a0— опиши, что хочешь: оспорить, спросить, поменять'
+      agentLocked: 'Нужен твой код\u00a0— введи его в\u00a0«Настройках» внизу главной',
+      agentOpen: 'Откроется его чат в\u00a0WhatsApp\u00a0— опиши, что хочешь: оспорить, спросить, поменять'
     },
     en: {
-      lead: 'Each housemate has their own code — Denis gives it out. With your code you see your bot settings here, and “Message the AI agent” — on every page — opens its chat.',
-      code: 'Your code', go: 'Enter', wait: 'Checking…', bad: 'That code didn’t work — check it and type it again',
+      lead: 'Each housemate has their own code\u00a0— Denis gives it out. With your code you see your agent settings here, and “Message the AI agent”\u00a0— on every page\u00a0— opens its chat.',
+      code: 'Your code', go: 'Enter', wait: 'Checking…', bad: 'That code didn’t work\u00a0— check it and type it again',
       you: function (n) { return '✓ You are ' + n; }, forget: 'forget code',
-      rows: { tone: 'Bot’s tone', swear: 'Swearing', tease: 'Teasing', stickers: 'Stickers', stickerLevel: 'Sticker content',
+      rows: { tone: 'Agent’s tone', swear: 'Swearing', tease: 'Teasing', stickers: 'Stickers', stickerLevel: 'Sticker content',
               voice: 'Voice messages', voiceLevel: 'Voice content' },
       opts: { tone: { calm: 'calm', harsh: 'aggressive' }, swear: ['no', 'yes'], tease: ['none', 'sometimes', 'often'],
               lvl: ['off', 'rarely', 'sometimes', 'often'], cens: ['clean', 'cheeky', 'dirty', 'hardcore'] },
@@ -56,17 +56,17 @@
       nh: 'Private notifications', nsub: 'what to send',
       nk: { claim: 'a complaint against me', soon: 'a complaint deadline is near', fine: 'I got a fine', week: 'my cleaning week ends without photos', minus: 'my negative balance is about to cost money', dispute: 'an answer to my dispute' },
       yes: 'yes', no: 'no',
-      save: 'Save — send to the agent', clean: 'This is what the agent has now', dirty: 'Changed — not sent',
-      sent: 'Tap “Send” in WhatsApp — the agent will apply it',
-      wa: function (n, lines) { return 'My bot settings (' + n + '): ' + lines.join('; ') + '.'; }, nwa: 'notifications: ',
+      save: 'Save\u00a0— send to the agent', clean: 'This is what the agent has now', dirty: 'Changed\u00a0— not sent',
+      sent: 'Tap “Send” in WhatsApp\u00a0— the agent will apply it',
+      wa: function (n, lines) { return 'My agent settings (' + n + '): ' + lines.join('; ') + '.'; }, nwa: 'notifications: ',
       online: 'Agent online', asleep: 'Agent asleep',
       agentLocked: 'Needs your code\u00a0— enter it in “Settings” at the bottom of Home',
-      agentOpen: 'Its WhatsApp chat opens\u00a0— say what you want: dispute, ask, change something'
+      agentOpen: 'Opens the agent’s WhatsApp chat\u00a0— say what you want: dispute, ask, change something'
     },
     ps: {   // черновик — проверить обратным переводом (Research)
-      lead: 'هر اوسېدونکی خپل کوډ لري — دېنیس یې ورکوي. له کوډ سره دلته د بوټ خپل تنظیمات وینئ، او په هره پاڼه کې د «ای‌آی اجنټ ته ولیکئ» تڼۍ د هغه چټ خلاصوي.',
-      code: 'ستاسو کوډ', go: 'تایید', wait: 'کتل کېږي…', bad: 'کوډ سم نه دی — وګورئ او بیا یې ولیکئ',
-      you: function (n) { return '✓ تاسو — ' + n; }, forget: 'کوډ هېر کړئ',
+      lead: 'هر اوسېدونکی خپل کوډ لري\u00a0— دېنیس یې ورکوي. له کوډ سره دلته د بوټ خپل تنظیمات وینئ، او په هره پاڼه کې د «ای‌آی اجنټ ته ولیکئ» تڼۍ د هغه چټ خلاصوي.',
+      code: 'ستاسو کوډ', go: 'تایید', wait: 'کتل کېږي…', bad: 'کوډ سم نه دی\u00a0— وګورئ او بیا یې ولیکئ',
+      you: function (n) { return '✓ تاسو\u00a0— ' + n; }, forget: 'کوډ هېر کړئ',
       rows: { tone: 'د بوټ لهجه', swear: 'کنځل', tease: 'ټوکې', stickers: 'سټیکرونه', stickerLevel: 'د سټیکرونو کچه',
               voice: 'غږیز پیغامونه', voiceLevel: 'د غږیزو پیغامونو کچه' },
       opts: { tone: { calm: 'ارام', harsh: 'تند' }, swear: ['نه', 'هو'], tease: ['نه', 'کله ناکله', 'ډېر'],
@@ -75,8 +75,8 @@
       nh: 'شخصي خبرتیاوې', nsub: 'څه ولېږل شي',
       nk: { claim: 'زما پر ضد شکایت', soon: 'د شکایت موده نږدې ده', fine: 'ماته جریمه ولګېده', week: 'زما د پاکولو اونۍ بې عکسه پای ته رسېږي', minus: 'منفي بیلانس مې ژر پیسې غواړي', dispute: 'زما د اعتراض ځواب' },
       yes: 'هو', no: 'نه',
-      save: 'خوندي کړئ — اجنټ ته ولېږئ', clean: 'اوس اجنټ همدا لري', dirty: 'بدل شوی — نه دی لېږل شوی',
-      sent: 'په واټساپ کې «ولېږئ» کېکاږئ — اجنټ به یې پلي کړي',
+      save: 'خوندي کړئ\u00a0— اجنټ ته ولېږئ', clean: 'اوس اجنټ همدا لري', dirty: 'بدل شوی\u00a0— نه دی لېږل شوی',
+      sent: 'په واټساپ کې «ولېږئ» کېکاږئ\u00a0— اجنټ به یې پلي کړي',
       wa: function (n, lines) { return 'د بوټ زما تنظیمات (' + n + '): ' + lines.join('؛ ') + '.'; }, nwa: 'خبرتیاوې: ',
       online: 'اجنټ آنلاین دی', asleep: 'اجنټ ویده دی',
       agentLocked: 'ستاسو کوډ پکار دی\u00a0— د کور پاڼې لاندې په «تنظیمات» کې یې ولیکئ',
@@ -115,7 +115,8 @@
     var st = status(), m = st === 'open' ? ME.me() : null;
     body.classList.toggle('in', !!m);
     if (!m) { body.appendChild(el('p', 'nlead set-lead', T.lead)); if (st !== 'off') body.appendChild(codeForm(focus)); return; }
-    var ok = el('div', 'nkey ok', T.you(nameOf(m)) + ' · ');
+    // 12.12 «на потом» п. 18: без «·» перед «забыть код» — при переносе точка висела в конце строки; капсула кнопки и так отдельна
+    var ok = el('div', 'nkey ok'); ok.appendChild(el('span', 'nkey-you', T.you(nameOf(m))));
     var fg = el('button', 'nkey-forget', T.forget); fg.type = 'button';
     fg.addEventListener('click', function () { ME.forget(); render(true); agentButton(); });
     ok.appendChild(fg); body.appendChild(ok);

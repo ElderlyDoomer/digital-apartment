@@ -114,14 +114,14 @@
       payBy: function (d) { return 'пополнить до ' + d; }, late: function (d) { return 'просрочка с ' + d; },
       balance: 'Баланс', start: 'Старт', fines: 'Штрафы', deposits: 'Пополнения', bonuses: 'Бонусы',
       kind: { fine: 'штраф', microwave: 'микроволновка', deposit: 'пополнение', bonus: 'бонус', refund: 'возврат' }, bonusText: 'Бонус месяца',
-      flow: function (a, b) { return 'пришло ' + a + ' · потрачено ' + b; },
+      flow: function (a, b) { return 'пришло ' + a + '\u00a0· потрачено ' + b; },
       demoOn: 'Показать настоящее табло', demoOff: 'Показать пример',
       by: 'внёс\u00a0', claude: 'Клод', status: { disputed: 'оспаривается', cancelled: 'отменено' }, receipt: 'чек', disputedRow: 'Оспаривается', bonusRow: 'Из них бонусные', penShort: 'оспорить',
       zones: { k: 'кухня', t: 'туалет', c: 'коридор', b: 'ванная' }, day: 'д',
       unknown: 'виновный не назван', fineIn: function (t) { return 'штраф через ' + t; },
       fineRun: function (d) { return 'штраф идёт с ' + d; }, waiting: 'ждём второе фото или признание',
-      paused: 'оспаривается — срок стоит', opened: function (d) { return 'открыта ' + d; },
-      pen: 'оспорить — написать агенту в WhatsApp',
+      paused: 'оспаривается\u00a0— срок стоит', opened: function (d) { return 'открыта ' + d; },
+      pen: 'оспорить\u00a0— написать агенту в\u00a0WhatsApp',
       penEntry: function (id, what) { return 'Оспариваю запись ' + id + ' (' + what + '). Почему: '; },
       penClaim: function (id, what) { return 'Оспариваю претензию ' + id + ' (' + what + '). Почему: '; }
     },
@@ -130,14 +130,14 @@
       payBy: function (d) { return 'top up by ' + d; }, late: function (d) { return 'overdue since ' + d; },
       balance: 'Balance', start: 'Start', fines: 'Fines', deposits: 'Top-ups', bonuses: 'Bonuses',
       kind: { fine: 'fine', microwave: 'microwave', deposit: 'top-up', bonus: 'bonus', refund: 'refund' }, bonusText: 'Monthly bonus',
-      flow: function (a, b) { return 'in ' + a + ' · spent ' + b; },
+      flow: function (a, b) { return 'in ' + a + '\u00a0· spent ' + b; },
       demoOn: 'Show the real board', demoOff: 'Show example',
       by: 'by\u00a0', claude: 'Claude', status: { disputed: 'disputed', cancelled: 'cancelled' }, receipt: 'receipt', disputedRow: 'Disputed', bonusRow: 'Of which bonus', penShort: 'dispute',
       zones: { k: 'kitchen', t: 'toilet', c: 'hallway', b: 'bathroom' }, day: 'd',
       unknown: 'nobody admitted yet', fineIn: function (t) { return 'fine in ' + t; },
       fineRun: function (d) { return 'fine running since ' + d; }, waiting: 'waiting for a second photo or an admission',
-      paused: 'disputed — the deadline is paused', opened: function (d) { return 'opened ' + d; },
-      pen: 'dispute — write to the agent on WhatsApp',
+      paused: 'disputed\u00a0— the deadline is paused', opened: function (d) { return 'opened ' + d; },
+      pen: 'dispute\u00a0— write to the agent on WhatsApp',
       penEntry: function (id, what) { return 'I dispute entry ' + id + ' (' + what + '). Why: '; },
       penClaim: function (id, what) { return 'I dispute complaint ' + id + ' (' + what + '). Why: '; }
     },
@@ -146,14 +146,14 @@
       payBy: function (d) { return 'تر ' + d + ' پورې پیسې زیاتې کړئ'; }, late: function (d) { return 'له ' + d + ' راهیسې ځنډ'; },
       balance: 'بیلانس', start: 'پیل', fines: 'جریمې', deposits: 'زیاتې شوې پیسې', bonuses: 'بونسونه',
       kind: { fine: 'جریمه', microwave: 'مایکروویو', deposit: 'پیسې زیاتول', bonus: 'بونس', refund: 'بېرته ورکړه' }, bonusText: 'د میاشتې بونس',
-      flow: function (a, b) { return 'راغلي ' + a + ' · لګول شوي ' + b; },
+      flow: function (a, b) { return 'راغلي ' + a + '\u00a0· لګول شوي ' + b; },
       demoOn: 'ریښتینی حساب وښایاست', demoOff: 'بېلګه وښایاست',
       by: 'ثبت:\u00a0', claude: 'کلاډ', status: { disputed: 'اعتراض شوی', cancelled: 'لغوه شوی' }, receipt: 'رسید', disputedRow: 'اعتراض شوی', bonusRow: 'له دې جملې بونس', penShort: 'اعتراض',
       zones: { k: 'پخلنځی', t: 'تشناب', c: 'دهلېز', b: 'حمام' }, day: 'ورځ',
       unknown: 'مسؤل لا نه دی معلوم', fineIn: function (t) { return 'تر جریمې پورې ' + t; },
       fineRun: function (d) { return 'له ' + d + ' راهیسې جریمه روانه ده'; }, waiting: 'دویم عکس یا اعتراف ته انتظار',
-      paused: 'اعتراض شوی — موده ودرول شوه', opened: function (d) { return 'ثبت شوی ' + d; },
-      pen: 'اعتراض — اجنټ ته په واټساپ کې ولیکئ',
+      paused: 'اعتراض شوی\u00a0— موده ودرول شوه', opened: function (d) { return 'ثبت شوی ' + d; },
+      pen: 'اعتراض\u00a0— اجنټ ته په واټساپ کې ولیکئ',
       penEntry: function (id, what) { return 'پر ثبت ' + id + ' اعتراض لرم (' + what + '). ولې: '; },
       penClaim: function (id, what) { return 'پر شکایت ' + id + ' اعتراض لرم (' + what + '). ولې: '; }
     }
@@ -212,7 +212,7 @@
     claims.forEach(function (c) {
       var row = el('div', 'lrow');
       var what = el('div', 'lmain');
-      what.appendChild(document.createTextNode((txt(c.what) || c.kind) + (c.kind === 'zone' && S.zones[c.zone] ? ' — ' + S.zones[c.zone] : '') + ' '));
+      what.appendChild(document.createTextNode((txt(c.what) || c.kind) + (c.kind === 'zone' && S.zones[c.zone] ? '\u00a0— ' + S.zones[c.zone] : '') + ' '));
       if (c.rule) { var a = el('a', 'ref', S.rule + c.rule); a.href = ruleHref(c.rule); what.appendChild(a); }
       row.appendChild(what);
       var tm = el('div', 'lamt timer'); row.appendChild(tm);

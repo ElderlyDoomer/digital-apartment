@@ -278,6 +278,24 @@
     if (window.ResizeObserver) new ResizeObserver(set).observe(b); else window.addEventListener('resize', set);
   }
 
-  function start() { if (!S) return; barHeight(); setupBack(); startHome(); revealHash(); window.addEventListener('hashchange', revealHash); }
+  // «На потом» п. 22 (12.12, Research): адрес с якорем открыт сразу — браузер сам держит цель у верха окна, пока страница грузится,
+  // а шапка за это время вырастает («← Назад», шрифты): пункт правил вставал под шапку на 17–25 px, раздел — на 18,6 (RU 768).
+  // После загрузки — ещё раз по своему правилу (пункт — серединой окна, раздел — сразу под шапкой), если человек сам ещё не листал.
+  // Только пункты правил и разделы (.clause, .sec): «Настройки» (#settings) и прочее — как было.
+  function revealAfterLoad() {
+    if (!location.hash) return;
+    var moved = false, mark = function () { moved = true; };
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (e) { window.addEventListener(e, mark, { once: true, passive: true }); });
+    var go = function () {
+      setTimeout(function () {
+        var id = decodeURIComponent(location.hash.slice(1)), t = id && document.getElementById(id);
+        if (moved || !t || !(t.classList.contains('clause') || t.classList.contains('sec'))) return;
+        t.scrollIntoView({ block: t.classList.contains('sec') ? 'start' : 'center' });
+      }, 60);
+    };
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
+  }
+
+  function start() { if (!S) return; barHeight(); setupBack(); startHome(); revealHash(); revealAfterLoad(); window.addEventListener('hashchange', revealHash); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
