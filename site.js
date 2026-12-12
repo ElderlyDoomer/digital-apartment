@@ -18,7 +18,8 @@
       rule: 'Пункт', close: 'Закрыть', open: 'Открыть в правилах →',
       fail: 'Не удалось загрузить график.', nowLabel: 'сейчас',
       cleaningNow: function (d) { return 'идёт уборка, до пн ' + d + ' 23:59'; },
-      nextCleaning: function (d) { return 'уборка с вс ' + d + ' 00:01'; }
+      nextCleaning: function (d) { return 'уборка с вс ' + d + ' 00:01'; },
+      warn: 'предупреждение', notRedone: 'не переубрано', redo: function (d) { return 'переубрать до ' + d; }
     },
     en: {
       thisWeek: 'This week', nextWeek: 'Next week', week: 'week', A: 'A', B: 'B',
@@ -29,7 +30,8 @@
       rule: 'Rule', close: 'Close', open: 'Open in the rules →',
       fail: 'Could not load the schedule.', nowLabel: 'now',
       cleaningNow: function (d) { return 'cleaning time, until Mon ' + d + ' 23:59'; },
-      nextCleaning: function (d) { return 'next cleaning from Sun ' + d + ' 00:01'; }
+      nextCleaning: function (d) { return 'next cleaning from Sun ' + d + ' 00:01'; },
+      warn: 'warning', notRedone: 'not cleaned again', redo: function (d) { return 'clean again by ' + d; }
     },
     ps: {
       thisWeek: 'دا اونۍ', nextWeek: 'راتلونکې اونۍ', week: 'اونۍ', A: 'الف', B: 'ب',
@@ -40,7 +42,8 @@
       rule: 'بند', close: 'بندول', open: 'په مقرراتو کې یې پرانیزئ ←',
       fail: 'مهال‌وېش پرانیستل نه شو.', nowLabel: 'اوس',
       cleaningNow: function (d) { return 'د پاکولو وخت دی، تر دوشنبې ' + d + ' 23:59 پورې'; },
-      nextCleaning: function (d) { return 'پاکول له یکشنبې ' + d + ' 00:01 پیلېږي'; }
+      nextCleaning: function (d) { return 'پاکول له یکشنبې ' + d + ' 00:01 پیلېږي'; },
+      warn: 'خبرداری', notRedone: 'بیا نه دی پاک شوی', redo: function (d) { return 'تر ' + d + ' پورې بیا پاک کړئ'; }
     }
   }[LANG] || null;
   var S = T || null;
@@ -68,7 +71,10 @@
   // ---------- Главная: кто убирает ----------
   var ZONES = [{ key: 'k', cls: 'z-k' }, { key: 't', cls: 'z-t' }, { key: 'b', cls: 'z-b' }, { key: 'c', cls: 'z-c' }];
 
-  function panel(data, title, w, statuses, isNow) {
+  // «2026-12-14T15:00:00» → «14.12 15:00»
+  function shortDue(s) { s = String(s || ''); return s.slice(8, 10) + '.' + s.slice(5, 7) + ' ' + s.slice(11, 16); }
+
+  function panel(data, title, w, statuses, isNow, warns) {
     var p = el('div', 'wkp' + (isNow ? ' now' : ''));
     var t = el('div', 'wkp-title');
     t.appendChild(el('strong', null, title));
@@ -78,11 +84,20 @@
     ZONES.forEach(function (z) {
       // нет записи за неделю — серый «нет отметки»; запись есть — зелёный «сдано» или красный «не сдано»
       var mark = statuses ? statuses[z.key] : undefined; // true — сдано, false — не сдано, нет ключа — нет отметки
-      var st = !isNow ? 'fut' : mark === true ? 'ok' : mark === false ? 'bad' : 'none';
-      var box = el('div', 'zone ' + z.cls + (st === 'ok' || st === 'bad' ? ' ' + st : ''));
+      // жёлтое предупреждение (data.cleaningWarn, учётчик 12.12): кто-то недоволен сданной уборкой — сутки переубрать;
+      // не переубрано (есть claim) — красная, как «не сдано»
+      var wn = isNow && warns ? warns[z.key] : null;
+      var st = !isNow ? 'fut' : wn && !wn.claim ? 'warn' : mark === true ? 'ok' : mark === false ? 'bad' : 'none';
+      var box = el('div', 'zone ' + z.cls + (st === 'ok' || st === 'bad' || st === 'warn' ? ' ' + st : ''));
       box.appendChild(el('b', null, S.zones[z.key]));
       box.appendChild(el('span', 'who', nameOf(data, w.who[z.key])));
-      box.appendChild(el('span', 'st', st === 'ok' ? S.done : st === 'bad' ? S.notDone : st === 'none' ? S.noMark : S.ahead));
+      box.appendChild(el('span', 'st', st === 'warn' ? S.warn : st === 'ok' ? S.done : st === 'bad' ? (wn ? S.notRedone : S.notDone) : st === 'none' ? S.noMark : S.ahead));
+      if (wn) {
+        var why = nameOf(data, wn.from) + (wn.why ? ': ' + wn.why : '');
+        var line = el('span', 'wn', why + (wn.due && !wn.claim ? ' · ' + S.redo(shortDue(wn.due)) : ''));
+        line.title = why;
+        box.appendChild(line);
+      }
       plan.appendChild(box);
     });
     plan.appendChild(el('div', 'plan-mid', S.week + ' ' + w.label));
@@ -99,7 +114,7 @@
     if (!box) return;
     var sun = sundayOf(new Date());
     box.textContent = '';
-    box.appendChild(panel(data, S.thisWeek, weekInfo(data, sun), cleaning[iso(sun)], true));
+    box.appendChild(panel(data, S.thisWeek, weekInfo(data, sun), cleaning[iso(sun)], true, (data.cleaningWarn || {})[iso(sun)]));
     box.appendChild(panel(data, S.nextWeek, weekInfo(data, addDays(sun, 7)), null, false));
   }
 

@@ -62,7 +62,8 @@
         if (bal < 0 && negSince === null) negSince = e.date;
         if (bal >= 0) negSince = null;
       });
-      var due = negSince ? addDays(negSince, 7) : null;
+      var from = negSince && data.rulesFrom && negSince < data.rulesFrom ? data.rulesFrom : negSince;   // 7 суток — не раньше старта правил (учётчик 12.12)
+      var due = from ? addDays(from, 7) : null;
       // оспариваемое: в баланс не идёт, на полосе — жёлтый участок от баланса до «баланс с оспариваемым»
       // бонусные деньги (старт 5 € и бонусы) отдельно от своих: свои — пополнения минус возвраты, но не больше баланса;
       // штрафы сначала съедают бонусные (как предел возврата при выезде, п. 6.9, rules.refund_cap)
@@ -120,6 +121,7 @@
       zones: { k: 'кухня', t: 'туалет', c: 'коридор', b: 'ванная' }, day: 'д',
       unknown: 'виновный не назван', fineIn: function (t) { return 'штраф через ' + t; },
       fineRun: function (d) { return 'штраф идёт с ' + d; }, waiting: 'ждём второе фото или признание',
+      admitBy: function (d) { return 'ждём признание до ' + d; },
       paused: 'оспаривается\u00a0— срок стоит', opened: function (d) { return 'открыта ' + d; },
       pen: 'оспорить\u00a0— написать агенту в\u00a0WhatsApp',
       penEntry: function (id, what) { return 'Оспариваю запись ' + id + ' (' + what + '). Почему: '; },
@@ -136,6 +138,7 @@
       zones: { k: 'kitchen', t: 'toilet', c: 'hallway', b: 'bathroom' }, day: 'd',
       unknown: 'nobody admitted yet', fineIn: function (t) { return 'fine in ' + t; },
       fineRun: function (d) { return 'fine running since ' + d; }, waiting: 'waiting for a second photo or an admission',
+      admitBy: function (d) { return 'waiting for an admission until ' + d; },
       paused: 'disputed\u00a0— the deadline is paused', opened: function (d) { return 'opened ' + d; },
       pen: 'dispute\u00a0— write to the agent on WhatsApp',
       penEntry: function (id, what) { return 'I dispute entry ' + id + ' (' + what + '). Why: '; },
@@ -152,6 +155,7 @@
       zones: { k: 'پخلنځی', t: 'تشناب', c: 'دهلېز', b: 'حمام' }, day: 'ورځ',
       unknown: 'مسؤل لا نه دی معلوم', fineIn: function (t) { return 'تر جریمې پورې ' + t; },
       fineRun: function (d) { return 'له ' + d + ' راهیسې جریمه روانه ده'; }, waiting: 'دویم عکس یا اعتراف ته انتظار',
+      admitBy: function (d) { return 'تر ' + d + ' پورې اعتراف ته انتظار'; },
       paused: 'اعتراض شوی\u00a0— موده ودرول شوه', opened: function (d) { return 'ثبت شوی ' + d; },
       pen: 'اعتراض\u00a0— اجنټ ته په واټساپ کې ولیکئ',
       penEntry: function (id, what) { return 'پر ثبت ' + id + ' اعتراض لرم (' + what + '). ولې: '; },
@@ -201,6 +205,9 @@
   }
   function timerText(c) {
     if (c.disputed) return { t: S.paused, cls: 'disputed' };
+    // виновного нет — штраф не идёт (учётчик: штраф только виновному); ждём признание до 23:59 следующих суток (п. 1.7)
+    if ((c.kind === 'mess' || c.kind === 'soak') && !c.who && c.status === 'confirmed' && c.opened)
+      return { t: S.admitBy(shortDT(addDays(c.opened.slice(0, 10), 1) + 'T23:59')), cls: 'wait' };
     if (!c.deadline) return { t: S.waiting, cls: 'wait' };
     var ms = new Date(localISO(c.deadline)).getTime() - Date.now();
     return ms > 0 ? { t: S.fineIn(left(ms)), cls: '' } : { t: S.fineRun(shortDT(c.deadline)), cls: 'late' };
