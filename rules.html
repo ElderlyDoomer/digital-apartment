@@ -12,6 +12,8 @@
   :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
   img { max-width: 100%; }
   [hidden] { display: none !important; }
+  ol.core { margin: 0; padding-inline-start: 1.15rem; display: grid; gap: 7px; }
+  ol.core li::marker { color: var(--text2); font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
@@ -34,7 +36,6 @@
 
   <div class="head">
     <h1>Правила</h1>
-    <p class="lead">Нажми на&nbsp;номер пункта&nbsp;— увидишь его текст.</p>
   </div>
 
   <nav aria-label="Разделы">
@@ -42,7 +43,7 @@
       <li><a href="#s1"><span>1</span>Каждый день</a></li>
       <li><a href="#s2"><span>2</span>Уборка</a></li>
       <li><a href="#s3"><span>3</span>Мусор</a></li>
-      <li><a href="#s4"><span>4</span>Фото и&nbsp;споры</a></li>
+      <li><a href="#s4"><span>4</span>Жалобы и&nbsp;споры</a></li>
       <li><a href="#s5"><span>5</span>Штрафы</a></li>
       <li><a href="#s6"><span>6</span>Деньги</a></li>
       <li><a href="#s7"><span>7</span>Особые случаи</a></li>
@@ -56,24 +57,23 @@
     <div class="sec-head"><span class="sec-num">1</span><h2>Каждый день: кухня и&nbsp;туалет</h2></div>
     <ul class="core">
       <li>После тебя на&nbsp;кухне и&nbsp;в&nbsp;туалете&nbsp;— чисто.</li>
-      <li>Увидел беспорядок&nbsp;— фото в&nbsp;группу. С&nbsp;этой минуты&nbsp;— <span class="t">30 минут</span> на&nbsp;исправление.</li>
+      <li>Беспорядок&nbsp;— фото в&nbsp;группу. Не&nbsp;исправлен за&nbsp;<span class="t">30 минут</span>&nbsp;— штраф тому, чьё это: кухня <span class="m">1&nbsp;€</span>, туалет <span class="m">2&nbsp;€</span>.</li>
       <li>Убрал&nbsp;— напиши в&nbsp;группу (фото&nbsp;— по&nbsp;желанию).</li>
-      <li>Не&nbsp;исправлено&nbsp;— штраф тому, чьё это: кухня <span class="m">1&nbsp;€</span>, туалет <span class="m">2&nbsp;€</span>.</li>
       <li>Чьё&nbsp;— по&nbsp;признанию. Никто не&nbsp;признался&nbsp;— грязная посуда в&nbsp;мусор, остальное убирает дежурный.</li>
       <li>Лишние вещи на&nbsp;кухонном столе убирает и&nbsp;платит только владелец; никто не&nbsp;признался&nbsp;— без&nbsp;штрафа (<a class="ref" href="#r1-9">п. 1.9</a>).</li>
     </ul>
     <details>
       <summary>Все нюансы <small>1.1–&#8288;1.9</small></summary>
       <div class="fold">
-        <div class="clause" id="r1-1" data-n="1.1"><span class="n">1.1</span><div class="c-body"><p><b>Порядок с&nbsp;фото.</b></p><ol class="steps"><li>Увидел нарушение&nbsp;— сразу фото в&nbsp;группу (<a class="ref" href="#r4-1">п. 4.1</a>). Знать, чьё это, не&nbsp;нужно.</li><li>С&nbsp;времени этого сообщения идут 30 минут.</li><li>Через 30 минут или&nbsp;позже&nbsp;— второе фото с&nbsp;того же места. Ничего не&nbsp;изменилось&nbsp;— нарушение есть.</li></ol></div></div>
-        <div class="clause" id="r1-2" data-n="1.2"><span class="n">1.2</span><div class="c-body"><p><b>Цены.</b> Кухня (посуда, стол, плита)&nbsp;— <span class="m">1&nbsp;€</span> за&nbsp;случай, туалет&nbsp;— <span class="m">2&nbsp;€</span>. Не&nbsp;исправил и&nbsp;после штрафа&nbsp;— каждые новые сутки ещё столько же. Убрал&nbsp;— напиши в&nbsp;группу, что убрал (фото&nbsp;— по&nbsp;желанию): штраф дальше не&nbsp;растёт.</p></div></div>
+        <div class="clause" id="r1-1" data-n="1.1"><span class="n">1.1</span><div class="c-body"><p><b>Порядок с&nbsp;фото.</b></p><ol class="steps"><li>Фото нарушения в&nbsp;группу (<a class="ref" href="#r4-1">п. 4.1</a>); знать, чьё это, не&nbsp;нужно.</li><li>С&nbsp;этого сообщения идут 30 минут.</li><li>Через 30 минут или&nbsp;позже&nbsp;— второе фото с&nbsp;того же места; ничего не&nbsp;изменилось&nbsp;— нарушение есть.</li></ol></div></div>
+        <div class="clause" id="r1-2" data-n="1.2"><span class="n">1.2</span><div class="c-body"><p><b>Цены.</b> Кухня (посуда, стол, плита)&nbsp;— <span class="m">1&nbsp;€</span> за&nbsp;случай, туалет&nbsp;— <span class="m">2&nbsp;€</span>. Не&nbsp;исправлено&nbsp;— каждые новые сутки ещё столько&nbsp;же, пока не&nbsp;напишешь в&nbsp;группу, что убрал (фото&nbsp;— по&nbsp;желанию).</p></div></div>
         <div class="clause" id="r1-3" data-n="1.3"><span class="n">1.3</span><div class="c-body"><p><b>Один случай</b>&nbsp;— всё, что один человек оставил за&nbsp;один раз. Одно нарушение&nbsp;— один штраф, сколько бы человек его ни&nbsp;сфотографировало.</p></div></div>
         <div class="clause" id="r1-4" data-n="1.4"><span class="n">1.4</span><div class="c-body"><p><b>Пока готовишь или&nbsp;ешь</b>&nbsp;— не&nbsp;нарушение.</p></div></div>
         <div class="clause" id="r1-5" data-n="1.5"><span class="n">1.5</span><div class="c-body"><p><b>Еда под&nbsp;крышкой на&nbsp;плите</b>&nbsp;— не&nbsp;нарушение.</p></div></div>
         <div class="clause" id="r1-6" data-n="1.6"><span class="n">1.6</span><div class="c-body"><p><b>Замачивание.</b> Кастрюля или&nbsp;сковорода с&nbsp;водой&nbsp;— <span class="t">5 часов</span> вместо 30 минут.</p></div></div>
-        <div class="clause" id="r1-7" data-n="1.7"><span class="n">1.7</span><div class="c-body"><p><b>Чьё&nbsp;— по&nbsp;признанию.</b> Никто не&nbsp;признался до&nbsp;23:59 следующих суток&nbsp;— грязная посуда отправляется в&nbsp;мусор, а&nbsp;стол, плиту или&nbsp;туалет убирает дежурный по&nbsp;зоне (<a class="ref" href="#r8-6">п. 8.6</a>) до&nbsp;23:59&nbsp;суток, следующих за&nbsp;этим сроком, и&nbsp;пишет в&nbsp;группу, что убрал; иначе <span class="m">1&nbsp;€</span> в&nbsp;сутки. «Не&nbsp;моё»&nbsp;— не&nbsp;спор: агент передаст учётчику, срок признания идёт. Кроме лишних вещей на&nbsp;кухонном столе&nbsp;— они только за&nbsp;владельцем (<a class="ref" href="#r1-9">п. 1.9</a>).</p></div></div>
+        <div class="clause" id="r1-7" data-n="1.7"><span class="n">1.7</span><div class="c-body"><p><b>Чьё&nbsp;— по&nbsp;признанию.</b> Никто не&nbsp;признался до&nbsp;23:59 следующих суток&nbsp;— грязная посуда в&nbsp;мусор, а&nbsp;стол, плиту или&nbsp;туалет убирает дежурный по&nbsp;зоне (<a class="ref" href="#r8-6">п. 8.6</a>) до&nbsp;23:59&nbsp;суток, следующих за&nbsp;этим сроком, и&nbsp;пишет в&nbsp;группу, что убрал; иначе <span class="m">1&nbsp;€</span> в&nbsp;сутки. «Не&nbsp;моё»&nbsp;— не&nbsp;спор: срок признания идёт. Лишние вещи на&nbsp;кухонном столе&nbsp;— только за&nbsp;владельцем (<a class="ref" href="#r1-9">п. 1.9</a>).</p></div></div>
         <div class="clause" id="r1-8" data-n="1.8"><span class="n">1.8</span><div class="c-body"><p><b>Гости.</b> За&nbsp;гостей отвечает тот, кто их привёл.</p></div></div>
-        <div class="clause" id="r1-9" data-n="1.9"><span class="n">1.9</span><div class="c-body"><p><b>Вещи на&nbsp;кухонном столе.</b> Лишние вещи на&nbsp;кухонном столе&nbsp;— тоже беспорядок: порядок с&nbsp;фото (<a class="ref" href="#r1-1">п. 1.1</a>), 30 минут, <span class="m">1&nbsp;€</span> и&nbsp;дальше <span class="m">1&nbsp;€</span> в&nbsp;сутки. Что лишнее&nbsp;— решает тот, кто фотографирует; не&nbsp;согласен&nbsp;— <a class="ref" href="#r4-3">п. 4.3</a>. Убирает и&nbsp;платит только владелец вещей&nbsp;— по&nbsp;признанию. Дежурному не&nbsp;переходит: никто не&nbsp;признался до&nbsp;23:59 следующих суток&nbsp;— претензия закрывается без&nbsp;штрафа. На&nbsp;сдачу уборки кухни не&nbsp;влияет.</p></div></div>
+        <div class="clause" id="r1-9" data-n="1.9"><span class="n">1.9</span><div class="c-body"><p><b>Вещи на&nbsp;кухонном столе.</b> Лишние вещи на&nbsp;столе&nbsp;— беспорядок: порядок с&nbsp;фото (<a class="ref" href="#r1-1">п. 1.1</a>), 30 минут, <span class="m">1&nbsp;€</span> и&nbsp;дальше <span class="m">1&nbsp;€</span> в&nbsp;сутки. Что лишнее&nbsp;— решает тот, кто фотографирует; не&nbsp;согласен&nbsp;— <a class="ref" href="#r4-3">п. 4.3</a>. Убирает и&nbsp;платит только владелец (по&nbsp;признанию), не&nbsp;дежурный: никто не&nbsp;признался до&nbsp;23:59 следующих суток&nbsp;— без&nbsp;штрафа. На&nbsp;сдачу уборки кухни не&nbsp;влияет.</p></div></div>
       </div>
     </details>
   </section>
@@ -82,11 +82,10 @@
   <section class="sec" id="s2">
     <div class="sec-head"><span class="sec-num">2</span><h2>Уборка раз в&nbsp;неделю</h2></div>
     <ul class="core">
-      <li>Неделя начинается в&nbsp;воскресенье. За&nbsp;каждой зоной&nbsp;— свой дежурный; каждую неделю все сдвигаются на&nbsp;одну зону против часовой стрелки. Кто когда&nbsp;— на&nbsp;<a href="index.html">главной</a>.</li>
-      <li>Убирать&nbsp;— с&nbsp;воскресенья <span class="t">00:01</span> до&nbsp;понедельника <span class="t">23:59</span>.</li>
-      <li>Сдать&nbsp;— написать в&nbsp;группу, что убрал, или&nbsp;прислать фото зоны.</li>
+      <li>Кто когда&nbsp;— на&nbsp;<a href="index.html">главной</a>; каждую неделю все сдвигаются на&nbsp;одну зону.</li>
+      <li>Убрать&nbsp;— с&nbsp;воскресенья <span class="t">00:01</span> до&nbsp;понедельника <span class="t">23:59</span> и&nbsp;написать в&nbsp;группу, что убрал (или&nbsp;прислать фото зоны).</li>
       <li>Не&nbsp;сдал&nbsp;— <span class="m">1&nbsp;€</span> за&nbsp;каждые новые сутки, начиная со&nbsp;вторника.</li>
-      <li>Недоволен сданной уборкой&nbsp;— напиши в&nbsp;группу до&nbsp;23:59 следующих суток: зона «оспаривается»&nbsp;— только пометка, без&nbsp;срока и&nbsp;штрафа. Написал и&nbsp;второй жилец&nbsp;— «убрал» не&nbsp;засчитан и&nbsp;+<span class="m">1&nbsp;€</span> за&nbsp;ложь. Дежурный переубрал и&nbsp;снова написал «убрал»&nbsp;— кто-то из&nbsp;жалобщиков пишет «убрано», и&nbsp;зона снова сдана (<a class="ref" href="#r2-7">п. 2.7</a>, <a class="ref" href="#r4-5">4.5</a>).</li>
+      <li>Недоволен сданной уборкой&nbsp;— <a href="#s4">раздел 4</a>.</li>
     </ul>
     <div class="window" aria-label="Убирать в воскресенье и понедельник; со вторника — штраф">
       <div class="win-ok"><div class="wd"><b>Вс</b><span>с&nbsp;00:01</span></div><div class="wd"><b>Пн</b><span>до&nbsp;23:59</span></div></div>
@@ -106,18 +105,13 @@
     <details>
       <summary>Все нюансы <small>2.1–&#8288;2.12</small></summary>
       <div class="fold">
-        <div class="clause" id="r2-1" data-n="2.1"><span class="n">2.1</span><div class="c-body"><p><b>График.</b> Каждую неделю (<a class="ref" href="#r8-3">неделя</a>) каждый сдвигается на&nbsp;одну зону против часовой стрелки по&nbsp;схеме на&nbsp;главной: кухня → туалет → коридор → ванная → кухня. Круг&nbsp;— 4 недели (таблица выше), неделя 1 началась 29.11.2026. Пары каждую неделю вместе держат пакет: кухня + коридор или&nbsp;ванная + туалет.</p></div></div>
-        <div class="clause" id="r2-2" data-n="2.2"><span class="n">2.2</span><div class="c-body"><p><b>Срок.</b> Убирать&nbsp;— с&nbsp;воскресенья 00:01 до&nbsp;понедельника 23:59 своей недели. Агент напоминает в&nbsp;личку дежурному, у&nbsp;которого зона ещё не&nbsp;сдана: в&nbsp;воскресенье 12:00, в&nbsp;понедельник 12:00 и&nbsp;в&nbsp;понедельник 21:00. Срок перенесён по&nbsp;болезни (<a class="ref" href="#r2-11">п. 2.11</a>)&nbsp;— второе напоминание в&nbsp;день нового срока в&nbsp;12:00, третье&nbsp;— за&nbsp;3&nbsp;часа до&nbsp;него.</p>
-          <div class="window" aria-hidden="true">
-            <div class="win-ok"><div class="wd"><b>Вс</b><span>с&nbsp;00:01</span></div><div class="wd"><b>Пн</b><span>до&nbsp;23:59</span></div></div>
-            <div class="win-bad"><div class="wd"><b>Вт</b><span>1&nbsp;€</span></div><div class="wd"><b>Ср</b><span>2&nbsp;€</span></div><div class="wd"><b>Чт</b><span>3&nbsp;€</span></div><div class="wd"><b>Пт</b><span>4&nbsp;€</span></div><div class="wd"><b>Сб</b><span>5&nbsp;€</span></div></div>
-          </div>
-        </div></div>
-        <div class="clause" id="r2-3" data-n="2.3"><span class="n">2.3</span><div class="c-body"><p><b>Сдача.</b> Сдано&nbsp;— когда дежурный написал в&nbsp;группу, что убрал, или&nbsp;прислал туда фото зоны. Фото&nbsp;— по&nbsp;желанию. Убрано должно быть всё по&nbsp;чек-листу (<a class="ref" href="#r2-12">п. 2.12</a>). Время сдачи&nbsp;— время сообщения; оно видно на&nbsp;главной.</p></div></div>
-        <div class="clause" id="r2-4" data-n="2.4"><span class="n">2.4</span><div class="c-body"><p><b>Просрочка.</b> Не&nbsp;сдано к&nbsp;понедельнику 23:59&nbsp;— каждые новые сутки +<span class="m">1&nbsp;€</span>: во&nbsp;вторник долг 1&nbsp;€, в&nbsp;среду 2&nbsp;€, в&nbsp;четверг 3&nbsp;€ и&nbsp;так далее, пока не&nbsp;сдашь. Штраф уборку не&nbsp;отменяет; занятость сроков не&nbsp;меняет.</p></div></div>
+        <div class="clause" id="r2-1" data-n="2.1"><span class="n">2.1</span><div class="c-body"><p><b>График.</b> Каждую неделю (<a class="ref" href="#r8-3">неделя</a>) каждый сдвигается на&nbsp;одну зону против часовой стрелки: кухня → туалет → коридор → ванная → кухня. Круг&nbsp;— 4 недели (таблица выше), неделя 1 началась 29.11.2026. Пары каждую неделю вместе держат пакет: кухня + коридор или&nbsp;ванная + туалет.</p></div></div>
+        <div class="clause" id="r2-2" data-n="2.2"><span class="n">2.2</span><div class="c-body"><p><b>Срок.</b> Убирать&nbsp;— с&nbsp;воскресенья 00:01 до&nbsp;понедельника 23:59 своей недели. Пока зона не&nbsp;сдана, агент напоминает дежурному в&nbsp;личку: вс 12:00, пн 12:00 и&nbsp;пн 21:00; срок перенесён по&nbsp;болезни (<a class="ref" href="#r2-11">п. 2.11</a>)&nbsp;— второе и&nbsp;третье напоминание в&nbsp;12:00 дня нового срока и&nbsp;за&nbsp;3&nbsp;часа до&nbsp;него.</p></div></div>
+        <div class="clause" id="r2-3" data-n="2.3"><span class="n">2.3</span><div class="c-body"><p><b>Сдача.</b> Сдано&nbsp;— когда дежурный написал в&nbsp;группу, что убрал, или&nbsp;прислал туда фото зоны; время сдачи&nbsp;— время сообщения. Убрано должно быть всё по&nbsp;чек-листу (<a class="ref" href="#r2-12">п. 2.12</a>).</p></div></div>
+        <div class="clause" id="r2-4" data-n="2.4"><span class="n">2.4</span><div class="c-body"><p><b>Просрочка.</b> Не&nbsp;сдано к&nbsp;понедельнику 23:59&nbsp;— +<span class="m">1&nbsp;€</span> за&nbsp;каждые новые сутки, пока не&nbsp;сдашь. Штраф уборку не&nbsp;отменяет; занятость сроков не&nbsp;меняет.</p></div></div>
         <div class="clause" id="r2-5" data-n="2.5"><span class="n">2.5</span><div class="c-body"><p><b>Дежурный платит.</b> Зона не&nbsp;сдана&nbsp;— штраф платит её дежурный по&nbsp;графику (<a class="ref" href="#r2-1">п. 2.1</a>) или&nbsp;тот, кто взял её по&nbsp;обмену (<a class="ref" href="#r2-8">п. 2.8</a>).</p></div></div>
-        <div class="clause" id="r2-6" data-n="2.6"><span class="n">2.6</span><div class="c-body"><p><b>Долг не&nbsp;переходит.</b> Пропущенная зона остаётся за&nbsp;тем, кто её пропустил, даже на&nbsp;новой неделе. Следующий по&nbsp;графику за&nbsp;неё не&nbsp;отвечает, пока долг не&nbsp;закрыт.</p></div></div>
-        <div class="clause" id="r2-7" data-n="2.7"><span class="n">2.7</span><div class="c-body"><p><b>Оспаривается (жёлтый).</b> Недоволен сданной уборкой&nbsp;— напиши в&nbsp;группу, что не&nbsp;так, или&nbsp;пришли фото, до&nbsp;23:59 следующих суток после «убрал». Одна жалоба&nbsp;— только пометка: зона на&nbsp;главной жёлтая «оспаривается», дежурному придёт сообщение; срока и&nbsp;штрафа нет. Второй жилец (не&nbsp;дежурный и&nbsp;не&nbsp;тот, кто пожаловался первым) пишет то&nbsp;же&nbsp;— «убрал» не&nbsp;засчитан: зона «не&nbsp;сдано», +<span class="m">1&nbsp;€</span> за&nbsp;ложь (<a class="ref" href="#r4-5">п. 4.5</a>), не&nbsp;сдано к&nbsp;сроку&nbsp;— штраф по&nbsp;<a class="ref" href="#r2-4">п. 2.4</a>. Переубрал&nbsp;— снова напиши в&nbsp;группу «убрал»: бот попросит жалобщиков посмотреть, зона «ждёт подтверждения». Кто-то из&nbsp;них пишет «убрано»&nbsp;— снова сдано, временем переуборки: штраф за&nbsp;неуборку после неё снимается, +<span class="m">1&nbsp;€</span> за&nbsp;ложь остаётся. Жалобщики молчат сутки&nbsp;— засчитано так&nbsp;же. Жалоба&nbsp;— одна от&nbsp;человека; повторное «убрал» счёт не&nbsp;обнуляет. Ошибся&nbsp;— напиши «убрано» до&nbsp;переуборки: твоя жалоба снимается (была одной из&nbsp;двух&nbsp;— ложь тоже). Это решают жильцы, без&nbsp;Дениса: возражение дежурного записывается, но&nbsp;срок не&nbsp;останавливает.</p></div></div>
+        <div class="clause" id="r2-6" data-n="2.6"><span class="n">2.6</span><div class="c-body"><p><b>Долг не&nbsp;переходит.</b> Пропущенная зона остаётся за&nbsp;тем, кто её пропустил, и&nbsp;на&nbsp;новой неделе; следующий по&nbsp;графику за&nbsp;неё не&nbsp;отвечает.</p></div></div>
+        <div class="clause" id="r2-7" data-n="2.7"><span class="n">2.7</span><div class="c-body"><p><b>Оспаривается (жёлтый).</b> Недоволен сданной уборкой&nbsp;— до&nbsp;23:59 следующих суток после «убрал» напиши в&nbsp;группу, что не&nbsp;так, или&nbsp;пришли фото. Одна жалоба&nbsp;— только пометка: зона на&nbsp;главной жёлтая «оспаривается», срока и&nbsp;штрафа нет. Вторая жалоба от&nbsp;другого жильца (не&nbsp;дежурного и&nbsp;не&nbsp;первого жалобщика)&nbsp;— «убрал» не&nbsp;засчитан: зона «не&nbsp;сдано», +<span class="m">1&nbsp;€</span> за&nbsp;ложь (<a class="ref" href="#r4-5">п. 4.5</a>), не&nbsp;сдано к&nbsp;сроку&nbsp;— штраф по&nbsp;<a class="ref" href="#r2-4">п. 2.4</a>. Переубрал&nbsp;— снова напиши в&nbsp;группу «убрал»: зона «ждёт подтверждения», бот просит жалобщиков проверить. Кто-то из&nbsp;них пишет «убрано» или&nbsp;все молчат сутки&nbsp;— сдано временем переуборки: штраф за&nbsp;неуборку после неё снимается, +<span class="m">1&nbsp;€</span> за&nbsp;ложь остаётся. Жалоба&nbsp;— одна от&nbsp;человека; повторное «убрал» счёт не&nbsp;обнуляет. Жалобщик до&nbsp;переуборки пишет «убрано»&nbsp;— его жалоба снята (была одной из&nbsp;двух&nbsp;— ложь тоже). Решают жильцы, без&nbsp;Дениса: возражение дежурного срок не&nbsp;останавливает.</p></div></div>
         <div class="clause" id="r2-8" data-n="2.8"><span class="n">2.8</span><div class="c-body"><p><b>Обмен.</b> Поменяться зоной или&nbsp;неделей можно, если согласны оба,&nbsp;— сообщением в&nbsp;группе до&nbsp;субботы 23:59.</p></div></div>
         <div class="clause" id="r2-9" data-n="2.9"><span class="n">2.9</span><div class="c-body"><p><b>Отсутствие.</b> Тебя не&nbsp;будет всё воскресенье и&nbsp;понедельник своей недели&nbsp;— напиши в&nbsp;группу до&nbsp;субботы 23:59. Твою зону убирает союзник (<a class="ref" href="#r8-5">п. 8.5</a>) и&nbsp;отвечает за&nbsp;неё сам. Вернулся&nbsp;— в&nbsp;ближайшую неделю пары убираешь обе зоны, союзник отдыхает. Не&nbsp;предупредил&nbsp;— обычная просрочка.</p></div></div>
         <div class="clause" id="r2-10" data-n="2.10"><span class="n">2.10</span><div class="c-body"><p><b>Уезжает вся пара</b>&nbsp;— заранее поменяйтесь неделями с&nbsp;другой парой (<a class="ref" href="#r2-8">п. 2.8</a>).</p></div></div>
@@ -155,7 +149,7 @@
         <div class="clause" id="r3-6" data-n="3.6"><span class="n">3.6</span><div class="c-body"><p><b>Крупное и&nbsp;стекло</b> (коробки, мебель, техника, банки, бутылки) выносит сам владелец; в&nbsp;баки квартиры не&nbsp;кладут.</p></div></div>
         <div class="clause" id="r3-7" data-n="3.7" data-title="Пункт 3.7 · Регламент мойки баков"><span class="n">3.7</span><div class="c-body"><p><b>Регламент мойки баков.</b> Моем в&nbsp;ванной или&nbsp;в&nbsp;душе.</p>
           <ul class="plain">
-            <li><b>Органика</b>&nbsp;— сам бак, при&nbsp;каждом выносе. Самая горячая вода, лейка&nbsp;— в&nbsp;режиме высокого давления (тонкая мощная струя). Не&nbsp;меньше 5 минут: вымочить, распарить и&nbsp;сбить всю грязь, смыть. В&nbsp;идеале&nbsp;— с&nbsp;моющим средством.</li>
+            <li><b>Органика</b>&nbsp;— сам бак, при&nbsp;каждом выносе: самая горячая вода, лейка в&nbsp;режиме высокого давления, не&nbsp;меньше 5 минут, пока не&nbsp;сойдёт вся грязь; в&nbsp;идеале&nbsp;— с&nbsp;моющим средством.</li>
             <li><b>Пластик</b>&nbsp;— сам бак не&nbsp;обязательно; крышку&nbsp;— обязательно, при&nbsp;каждом выносе.</li>
             <li><b>Бумага</b>&nbsp;— раз в&nbsp;неделю, в&nbsp;день уборки, если бак грязный.</li>
             <li><b>Другие баки</b>&nbsp;— как бумага.</li>
@@ -168,21 +162,27 @@
 
   <!-- 4 -->
   <section class="sec" id="s4">
-    <div class="sec-head"><span class="sec-num">4</span><h2>Фото и&nbsp;споры</h2></div>
+    <div class="sec-head"><span class="sec-num">4</span><h2>Жалобы и&nbsp;споры</h2></div>
+    <ol class="core">
+      <li>«Убрал» или&nbsp;фото в&nbsp;группе&nbsp;— сдано.</li>
+      <li>Одна жалоба в&nbsp;группе (до&nbsp;23:59 следующих суток)&nbsp;— только пометка «оспаривается», без&nbsp;срока и&nbsp;штрафа (<a class="ref" href="#r2-7">п. 2.7</a>).</li>
+      <li>Вторая жалоба от&nbsp;другого жильца&nbsp;— «убрал» не&nbsp;засчитан, +<span class="m">1&nbsp;€</span> за&nbsp;ложь (<a class="ref" href="#r4-5">п. 4.5</a>).</li>
+      <li>Переубрал&nbsp;— снова «убрал», бот попросит жалобщиков проверить: «убрано» от&nbsp;одного из&nbsp;них или&nbsp;сутки молчания&nbsp;— засчитано с&nbsp;этого «убрал»; ложь остаётся.</li>
+      <li>Жалобу можно забрать&nbsp;— «убрано» до&nbsp;переуборки (снимается и&nbsp;ложь).</li>
+    </ol>
     <ul class="core">
-      <li>Нет фото&nbsp;— нет штрафа.</li>
-      <li>Не&nbsp;согласен со&nbsp;штрафом&nbsp;— зови независимого оценщика (<a class="ref" href="#r4-3">п. 4.3</a>).</li>
-      <li>Оспорить запись на&nbsp;табло&nbsp;— кнопка «✎&nbsp;оспорить» у&nbsp;неё (<a class="ref" href="#r4-4">п. 4.4</a>).</li>
-      <li>Написал «убрал», а&nbsp;двое показали, что не&nbsp;убрано,&nbsp;— +<span class="m">1&nbsp;€</span> за&nbsp;ложь (<a class="ref" href="#r4-5">п. 4.5</a>).</li>
+      <li>Вещи на&nbsp;кухонном столе&nbsp;— не&nbsp;жалоба на&nbsp;уборку: только владелец (<a class="ref" href="#r1-9">п. 1.9</a>).</li>
+      <li>Беспорядок&nbsp;— штраф только по&nbsp;фото (<a class="ref" href="#r4-2">п. 4.2</a>).</li>
+      <li>Не&nbsp;согласен со&nbsp;штрафом&nbsp;— независимый оценщик (<a class="ref" href="#r4-3">п. 4.3</a>), запись на&nbsp;табло&nbsp;— «✎&nbsp;оспорить» (<a class="ref" href="#r4-4">п. 4.4</a>).</li>
     </ul>
     <details>
       <summary>Все нюансы <small>4.1–&#8288;4.5</small></summary>
       <div class="fold">
         <div class="clause" id="r4-1" data-n="4.1"><span class="n">4.1</span><div class="c-body"><p><b>Фото</b>&nbsp;— в&nbsp;группу обычным сообщением, не&nbsp;«одноразовым»; время сообщения&nbsp;— время фото. Доказательства из&nbsp;группы не&nbsp;удаляем; удалённая сдача считается неприсланной.</p></div></div>
-        <div class="clause" id="r4-2" data-n="4.2"><span class="n">4.2</span><div class="c-body"><p><b>Нет фото&nbsp;— нет штрафа.</b></p></div></div>
+        <div class="clause" id="r4-2" data-n="4.2"><span class="n">4.2</span><div class="c-body"><p><b>Фото для&nbsp;штрафа.</b> Беспорядок (<a class="ref" href="#r1-1">п. 1.1</a>, <a class="ref" href="#r1-9">1.9</a>)&nbsp;— штраф только по&nbsp;фото; жалоба на&nbsp;«убрал» и&nbsp;несданная зона&nbsp;— без&nbsp;фото (<a class="ref" href="#r2-7">п. 2.7</a>, <a class="ref" href="#r2-4">2.4</a>).</p></div></div>
         <div class="clause" id="r4-3" data-n="4.3"><span class="n">4.3</span><div class="c-body"><p><b>Независимый оценщик.</b> Не&nbsp;согласен со&nbsp;штрафом (в&nbsp;течение 7&nbsp;суток после записи на&nbsp;табло)&nbsp;— оспорь (<a class="ref" href="#r4-4">п. 4.4</a>) и&nbsp;зови человека, который не&nbsp;участвует в&nbsp;споре. Он решает по&nbsp;фото; его решение окончательное. Пока идёт спор, срок оплаты стоит. Жалобы на&nbsp;уборку (<a class="ref" href="#r2-7">п. 2.7</a>) решают жильцы&nbsp;— оценщик не&nbsp;нужен.</p></div></div>
-        <div class="clause" id="r4-4" data-n="4.4"><span class="n">4.4</span><div class="c-body"><p><b>Оспорить</b>&nbsp;— кнопка «✎&nbsp;оспорить» у&nbsp;записи или&nbsp;претензии на&nbsp;табло: откроется WhatsApp с&nbsp;готовым сообщением агенту (<a class="ref" href="#r6-4">п. 6.4</a>)&nbsp;— допиши, почему, и&nbsp;отправь. Можно и&nbsp;просто написать агенту в&nbsp;личку. Ошибка на&nbsp;табло (сумма, дата, имя)&nbsp;— так же, в&nbsp;течение 7&nbsp;суток после записи; учётчик исправляет. Пока спор не&nbsp;решён, запись жёлтая и&nbsp;в&nbsp;баланс не&nbsp;идёт.</p></div></div>
-        <div class="clause" id="r4-5" data-n="4.5"><span class="n">4.5</span><div class="c-body"><p><b>Ложь.</b> Написал «убрал» (сдал зону или&nbsp;закрыл беспорядок), а&nbsp;двое других жильцов, каждый своим сообщением, пишут в&nbsp;группу, что не&nbsp;убрано (до&nbsp;23:59 следующих суток после «убрал»),&nbsp;— +<span class="m">1&nbsp;€</span> разово, и&nbsp;«убрал» не&nbsp;засчитывается: штраф за&nbsp;неуборку идёт, как будто ты не&nbsp;писал. Переубрал&nbsp;— снова напиши «убрал»: кто-то из&nbsp;двоих пишет «убрано» (или&nbsp;оба молчат сутки)&nbsp;— снова убрано, временем переуборки; +<span class="m">1&nbsp;€</span> остаётся. Жалобщик забрал жалобу («ошибся»)&nbsp;— ложь снимается. Решают жильцы, без&nbsp;Дениса: возражение записывается, срок не&nbsp;стоит на&nbsp;месте.</p></div></div>
+        <div class="clause" id="r4-4" data-n="4.4"><span class="n">4.4</span><div class="c-body"><p><b>Оспорить</b>&nbsp;— кнопка «✎&nbsp;оспорить» у&nbsp;записи или&nbsp;претензии на&nbsp;табло (откроется WhatsApp с&nbsp;сообщением агенту, <a class="ref" href="#r6-4">п. 6.4</a>; допиши причину) или&nbsp;сообщение агенту в&nbsp;личку. Ошибка на&nbsp;табло (сумма, дата, имя)&nbsp;— так&nbsp;же, в&nbsp;течение 7&nbsp;суток после записи; исправляет учётчик. Пока спор не&nbsp;решён, запись жёлтая и&nbsp;в&nbsp;баланс не&nbsp;идёт.</p></div></div>
+        <div class="clause" id="r4-5" data-n="4.5"><span class="n">4.5</span><div class="c-body"><p><b>Ложь.</b> Написал «убрал» (сдал зону или&nbsp;закрыл беспорядок), а&nbsp;двое других жильцов, каждый своим сообщением, до&nbsp;23:59 следующих суток пишут в&nbsp;группу, что не&nbsp;убрано,&nbsp;— +<span class="m">1&nbsp;€</span> разово, и&nbsp;«убрал» не&nbsp;засчитывается: штраф за&nbsp;неуборку идёт, как будто ты не&nbsp;писал. Переуборка, «убрано», отзыв жалобы и&nbsp;возражения&nbsp;— как в&nbsp;<a class="ref" href="#r2-7">п. 2.7</a>; после переуборки +<span class="m">1&nbsp;€</span> остаётся.</p></div></div>
       </div>
     </details>
   </section>
@@ -208,7 +208,7 @@
         </tbody>
       </table>
     </div>
-    <p class="note">* Фото пришло после 20:00&nbsp;— до&nbsp;23:59 следующих суток. Все штрафы списываются с&nbsp;баланса (<a class="ref" href="#r6-1">п. 6.1</a>).</p>
+    <p class="note">* Фото пришло после 20:00&nbsp;— до&nbsp;23:59 следующих суток.</p>
   </section>
 
   <!-- 6 -->
@@ -216,22 +216,22 @@
     <div class="sec-head"><span class="sec-num">6</span><h2>Деньги: баланс, табло, касса</h2></div>
     <ul class="core">
       <li>У&nbsp;каждого жильца в&nbsp;графике&nbsp;— баланс на&nbsp;<a href="board.html">табло</a>. На&nbsp;старте&nbsp;— <span class="t">5&nbsp;€</span>, каждый месяц +1&nbsp;€ бонусом (выше 5&nbsp;€ бонусы не&nbsp;поднимают).</li>
-      <li>Штрафы списываются с&nbsp;баланса. Пополнить&nbsp;— деньгами кассиру: пополнение идёт и&nbsp;на&nbsp;твой баланс (он защищает от&nbsp;штрафов), и&nbsp;в&nbsp;общую кассу. Баланс не&nbsp;возвращается&nbsp;— кроме выезда (<a class="ref" href="#r6-9">п. 6.9</a>).</li>
+      <li>Штрафы списываются с&nbsp;баланса. Пополнить&nbsp;— деньгами кассиру: пополнение идёт и&nbsp;на&nbsp;твой баланс, и&nbsp;в&nbsp;общую кассу. Баланс не&nbsp;возвращается&nbsp;— кроме выезда (<a class="ref" href="#r6-9">п. 6.9</a>).</li>
       <li>Баланс ушёл в&nbsp;минус&nbsp;— пополни хотя бы до&nbsp;нуля за&nbsp;<span class="t">7&nbsp;суток</span>.</li>
       <li>Деньги кассы&nbsp;— только на&nbsp;средства для&nbsp;уборки.</li>
     </ul>
     <details>
       <summary>Все нюансы <small>6.1–&#8288;6.9</small></summary>
       <div class="fold">
-        <div class="clause" id="r6-1" data-n="6.1"><span class="n">6.1</span><div class="c-body"><p><b>Баланс.</b> На&nbsp;старте 5&nbsp;€ (новому жильцу&nbsp;— со&nbsp;дня въезда). 1-го числа каждого месяца&nbsp;— +1&nbsp;€ бонусом, но&nbsp;бонусами баланс выше 5&nbsp;€ не&nbsp;поднимается. Штрафы списываются, пополнения добавляются.</p></div></div>
+        <div class="clause" id="r6-1" data-n="6.1"><span class="n">6.1</span><div class="c-body"><p><b>Баланс.</b> На&nbsp;старте 5&nbsp;€ (новому жильцу&nbsp;— со&nbsp;дня въезда). 1-го числа каждого месяца&nbsp;— +1&nbsp;€ бонусом, но&nbsp;бонусами баланс выше 5&nbsp;€ не&nbsp;поднимается.</p></div></div>
         <div class="clause" id="r6-2" data-n="6.2"><span class="n">6.2</span><div class="c-body"><p><b>Пополнение</b>&nbsp;— наличными кассиру или&nbsp;переводом кассиру, любой суммой. Кассир подтверждает в&nbsp;группе&nbsp;— агент вносит пополнение на&nbsp;табло (<a class="ref" href="#r6-4">п. 6.4</a>).</p></div></div>
         <div class="clause" id="r6-3" data-n="6.3"><span class="n">6.3</span><div class="c-body"><p><b>Минус.</b> Пополни хотя бы до&nbsp;нуля в&nbsp;течение 7&nbsp;суток с&nbsp;того дня, как баланс ушёл в&nbsp;минус; иначе <span class="m">−1&nbsp;€</span> за&nbsp;каждую начатую неделю. Пока идёт спор (<a class="ref" href="#r4-3">п. 4.3</a>), срок стоит.</p></div></div>
-        <div class="clause" id="r6-4" data-n="6.4"><span class="n">6.4</span><div class="c-body"><p><b>Кто есть кто.</b> Учётчик&nbsp;— Денис: отвечает за&nbsp;табло. Записи&nbsp;— штрафы, пополнения, покупки, отметки уборки&nbsp;— вносит его помощник, агент Клод, сам: по&nbsp;сообщениям и&nbsp;фото из&nbsp;группы и&nbsp;по&nbsp;этим правилам. Денис проверяет и&nbsp;исправляет; у&nbsp;каждой записи видно, кто внёс,&nbsp;— Клод или&nbsp;Денис. Свои штрафы Денис получает так же, как все. Агент есть в&nbsp;группе квартиры; ему можно писать в&nbsp;личку: баланс, штрафы, спор. Кассир хранит деньги кассы и&nbsp;покупает средства для&nbsp;уборки. Кассир&nbsp;— Фрешта или&nbsp;Мужган, если захочет держать кассу (захотят обе&nbsp;— жребий); не&nbsp;захочет ни&nbsp;одна&nbsp;— Денис. Сменить кассира можно, если согласны все, кроме самого кассира.</p></div></div>
+        <div class="clause" id="r6-4" data-n="6.4"><span class="n">6.4</span><div class="c-body"><p><b>Кто есть кто.</b> Учётчик&nbsp;— Денис: отвечает за&nbsp;табло. Записи (штрафы, пополнения, покупки, отметки уборки) вносит агент Клод&nbsp;— по&nbsp;сообщениям и&nbsp;фото из&nbsp;группы и&nbsp;по&nbsp;этим правилам; Денис проверяет и&nbsp;исправляет, у&nbsp;каждой записи видно, кто внёс. Свои штрафы Денис получает, как все. Агенту можно писать в&nbsp;личку: баланс, штрафы, спор. Кассир хранит деньги кассы и&nbsp;покупает средства для&nbsp;уборки. Кассир&nbsp;— Фрешта или&nbsp;Мужган, если захочет (захотят обе&nbsp;— жребий); не&nbsp;захочет ни&nbsp;одна&nbsp;— Денис. Сменить кассира можно, если согласны все, кроме самого кассира.</p></div></div>
         <div class="clause" id="r6-5" data-n="6.5"><span class="n">6.5</span><div class="c-body"><p><b>Запись.</b> Штраф вносится на&nbsp;табло не&nbsp;позже 7&nbsp;суток после нарушения, с&nbsp;датой и&nbsp;временем фото.</p></div></div>
         <div class="clause" id="r6-6" data-n="6.6"><span class="n">6.6</span><div class="c-body"><p><b>Покупки.</b> Кончилось средство&nbsp;— пишут в&nbsp;группу, кассир покупает в&nbsp;течение 3&nbsp;суток. Дороже 15&nbsp;€ за&nbsp;раз&nbsp;— сначала спросить в&nbsp;группе. Чек&nbsp;— фото в&nbsp;группу, покупка&nbsp;— на&nbsp;табло.</p></div></div>
         <div class="clause" id="r6-7" data-n="6.7"><span class="n">6.7</span><div class="c-body"><p><b>Денег не&nbsp;хватает</b>&nbsp;— недостающее кассир собирает поровну со&nbsp;всех жильцов в&nbsp;графике до&nbsp;покупки.</p></div></div>
         <div class="clause" id="r6-8" data-n="6.8"><span class="n">6.8</span><div class="c-body"><p><b>Касса</b>&nbsp;— отдельно от&nbsp;своих денег кассира. Недостачу кладёт кассир. Новый кассир принимает деньги при&nbsp;всех или&nbsp;с&nbsp;фото в&nbsp;группе.</p></div></div>
-        <div class="clause" id="r6-9" data-n="6.9"><span class="n">6.9</span><div class="c-body"><p><b>Выезд.</b> Минус закрыть до&nbsp;выезда. При&nbsp;выезде плюс на&nbsp;балансе возвращается деньгами из&nbsp;кассы, но&nbsp;не&nbsp;больше, чем ты сам пополнил (стартовые 5&nbsp;€ и&nbsp;бонусы&nbsp;— не&nbsp;деньги). До&nbsp;выезда баланс не&nbsp;возвращается.</p></div></div>
+        <div class="clause" id="r6-9" data-n="6.9"><span class="n">6.9</span><div class="c-body"><p><b>Выезд.</b> Минус закрыть до&nbsp;выезда. При&nbsp;выезде плюс на&nbsp;балансе возвращается деньгами из&nbsp;кассы, но&nbsp;не&nbsp;больше, чем ты сам пополнил (стартовые 5&nbsp;€ и&nbsp;бонусы&nbsp;— не&nbsp;деньги).</p></div></div>
       </div>
     </details>
   </section>
@@ -242,14 +242,14 @@
     <ul class="core">
       <li>Дед в&nbsp;график не&nbsp;входит.</li>
       <li>Новый жилец получает баланс 5&nbsp;€ и&nbsp;место в&nbsp;графике.</li>
-      <li>Правила начинают действовать, когда все в&nbsp;графике ответят в&nbsp;группе «I&nbsp;agree».</li>
+      <li>Правила действуют с&nbsp;13.12.2026.</li>
     </ul>
     <details>
       <summary>Все нюансы <small>7.1–&#8288;7.5</small></summary>
       <div class="fold">
         <div class="clause" id="r7-1" data-n="7.1"><span class="n">7.1</span><div class="c-body"><p><b>Не&nbsp;в&nbsp;графике.</b> Жилец, которого остальные освободили по&nbsp;возрасту или&nbsp;здоровью, не&nbsp;убирает по&nbsp;графику и&nbsp;не&nbsp;штрафуется. Сейчас это дед. Что не&nbsp;убрал&nbsp;— убирает дежурный по&nbsp;зоне, как в&nbsp;<a class="ref" href="#r1-7">п. 1.7</a>.</p></div></div>
         <div class="clause" id="r7-2" data-n="7.2"><span class="n">7.2</span><div class="c-body"><p><b>Новый жилец</b> получает ссылку на&nbsp;этот сайт, баланс 5&nbsp;€ и&nbsp;место выехавшего в&nbsp;графике, если его не&nbsp;освободили (<a class="ref" href="#r7-1">п. 7.1</a>).</p></div></div>
-        <div class="clause" id="r7-3" data-n="7.3"><span class="n">7.3</span><div class="c-body"><p><b>Начало.</b> Правила действуют с&nbsp;воскресенья, которое мы объявим в&nbsp;группе, когда каждый жилец в&nbsp;графике ответит «I&nbsp;agree». До&nbsp;этого&nbsp;— прежние договорённости.</p></div></div>
+        <div class="clause" id="r7-3" data-n="7.3"><span class="n">7.3</span><div class="c-body"><p><b>Начало.</b> Правила действуют с&nbsp;13.12.2026.</p></div></div>
         <div class="clause" id="r7-4" data-n="7.4"><span class="n">7.4</span><div class="c-body"><p><b>Изменения.</b> Поправку может предложить любой&nbsp;— в&nbsp;группе. Принимается, если согласны все жильцы в&nbsp;графике; действует с&nbsp;того дня, как появилась на&nbsp;сайте.</p></div></div>
         <div class="clause" id="r7-5" data-n="7.5"><span class="n">7.5</span><div class="c-body"><p><b>Сайт главнее переписки.</b> Договорённость в&nbsp;группе действует, только если правила её разрешают: обмен (<a class="ref" href="#r2-8">п. 2.8</a>), отсутствие (<a class="ref" href="#r2-9">п. 2.9</a>), болезнь (<a class="ref" href="#r2-11">п. 2.11</a>).</p></div></div>
       </div>
@@ -263,7 +263,7 @@
       <summary>Что значат слова в&nbsp;правилах <small>8.1–&#8288;8.7</small></summary>
       <div class="fold">
         <div class="clause" id="r8-1" data-n="8.1"><span class="n">8.1</span><div class="c-body"><p><b>Группа</b>&nbsp;— общая группа квартиры в&nbsp;WhatsApp.</p></div></div>
-        <div class="clause" id="r8-2" data-n="8.2"><span class="n">8.2</span><div class="c-body"><p><b>Сутки</b>&nbsp;— календарный день; новые сутки начинаются в&nbsp;полночь, считаем не&nbsp;«24 часа с&nbsp;момента».</p></div></div>
+        <div class="clause" id="r8-2" data-n="8.2"><span class="n">8.2</span><div class="c-body"><p><b>Сутки</b>&nbsp;— календарный день, с&nbsp;полуночи, а&nbsp;не&nbsp;«24 часа с&nbsp;момента».</p></div></div>
         <div class="clause" id="r8-3" data-n="8.3"><span class="n">8.3</span><div class="c-body"><p><b>Неделя</b>&nbsp;— с&nbsp;воскресенья по&nbsp;субботу.</p></div></div>
         <div class="clause" id="r8-4" data-n="8.4"><span class="n">8.4</span><div class="c-body"><p><b>Зона</b>&nbsp;— кухня, коридор, ванная или&nbsp;туалет. <b>Пакет</b>&nbsp;— кухня + коридор или&nbsp;ванная + туалет.</p></div></div>
         <div class="clause" id="r8-5" data-n="8.5"><span class="n">8.5</span><div class="c-body"><p><b>Пара</b>&nbsp;— Денис и&nbsp;Никита; Фрешта и&nbsp;Мужган. <b>Союзник</b>&nbsp;— второй человек в&nbsp;твоей паре.</p></div></div>
@@ -294,7 +294,7 @@
     <details>
       <summary>Все нюансы <small>9.1–&#8288;9.9</small></summary>
       <div class="fold">
-        <div class="clause" id="r9-1" data-n="9.1"><span class="n">9.1</span><div class="c-body"><p><b>Как.</b> Написал в&nbsp;группу, что берёшь микроволновку,&nbsp;— грей, разрешения не&nbsp;жди. 0,50&nbsp;€ за&nbsp;раз: монетой на&nbsp;микроволновку сразу или&nbsp;в&nbsp;течение 7&nbsp;суток&nbsp;— тот же срок, что у&nbsp;штрафа.</p></div></div>
+        <div class="clause" id="r9-1" data-n="9.1"><span class="n">9.1</span><div class="c-body"><p><b>Как.</b> Написал в&nbsp;группу, что берёшь микроволновку,&nbsp;— грей, разрешения не&nbsp;жди. 0,50&nbsp;€ за&nbsp;раз: монетой на&nbsp;микроволновку сразу или&nbsp;в&nbsp;течение 7&nbsp;суток.</p></div></div>
         <div class="clause" id="r9-2" data-n="9.2"><span class="n">9.2</span><div class="c-body"><p><b>Один раз</b>&nbsp;— одно блюдо, сколько бы раз ни&nbsp;включал подряд.</p></div></div>
         <div class="clause" id="r9-3" data-n="9.3"><span class="n">9.3</span><div class="c-body"><p><b>Без&nbsp;сообщения или&nbsp;без&nbsp;оплаты.</b> Погрел до&nbsp;сообщения в&nbsp;группе или&nbsp;вообще без&nbsp;него&nbsp;— <span class="m">10&nbsp;€</span> с&nbsp;баланса (<a class="ref" href="#r6-1">п. 6.1</a>). Не&nbsp;заплатил 0,50&nbsp;€ за&nbsp;7&nbsp;суток&nbsp;— тоже 10&nbsp;€. Вместо 10&nbsp;€ можно отмыть микроволновку до&nbsp;23:59 следующих суток; принимают только владельцы, все. Не&nbsp;приняли&nbsp;— 10&nbsp;€.</p></div></div>
         <div class="clause" id="r9-4" data-n="9.4"><span class="n">9.4</span><div class="c-body"><p><b>Второй такой случай</b>&nbsp;— дальше греть можно, только войдя в&nbsp;долю (<a class="ref" href="#r9-6">п. 9.6</a>).</p></div></div>

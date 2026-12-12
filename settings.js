@@ -26,7 +26,7 @@
   var NK = ['claim', 'soon', 'fine', 'week', 'minus', 'dispute'];
   var L = {
     ru: {
-      lead: 'У каждого жильца свой код\u00a0— его даёт Денис. С\u00a0кодом здесь твои настройки бота, а\u00a0кнопка «Написать ИИ\u2011агенту»\u00a0— она на\u00a0каждой странице\u00a0— открывает его чат.',
+      lead: 'Свой код каждому даёт Денис. С\u00a0ним здесь твои настройки бота, а\u00a0кнопка «Написать ИИ\u2011агенту» открывает его чат.',
       code: 'Твой код', go: 'Ввести', wait: 'Проверяю…', bad: 'Код не\u00a0подошёл\u00a0— проверь и\u00a0набери ещё раз',
       you: function (n) { return '✓ Ты\u00a0— ' + n; }, forget: 'забыть код',
       rows: { tone: 'Тон бота', swear: 'Мат', tease: 'Подъёбки', stickers: 'Стикеры', stickerLevel: 'Цензура стикеров',
@@ -45,7 +45,7 @@
       agentOpen: 'Откроется его чат в\u00a0WhatsApp\u00a0— опиши, что хочешь: оспорить, спросить, поменять'
     },
     en: {
-      lead: 'Each housemate has their own code\u00a0— Denis gives it out. With your code you see your agent settings here, and “Message the AI agent”\u00a0— on every page\u00a0— opens its chat.',
+      lead: 'Denis gives each housemate their own code. With it you see your agent settings here, and “Message the AI agent” opens its chat.',
       code: 'Your code', go: 'Enter', wait: 'Checking…', bad: 'That code didn’t work\u00a0— check it and type it again',
       you: function (n) { return '✓ You are ' + n; }, forget: 'forget code',
       rows: { tone: 'Agent’s tone', swear: 'Swearing', tease: 'Teasing', stickers: 'Stickers', stickerLevel: 'Sticker content',
@@ -64,7 +64,7 @@
       agentOpen: 'Opens the agent’s WhatsApp chat\u00a0— say what you want: dispute, ask, change something'
     },
     ps: {   // черновик — проверить обратным переводом (Research)
-      lead: 'هر اوسېدونکی خپل کوډ لري\u00a0— دېنیس یې ورکوي. له کوډ سره دلته د بوټ خپل تنظیمات وینئ، او په هره پاڼه کې د «ای‌آی اجنټ ته ولیکئ» تڼۍ د هغه چټ خلاصوي.',
+      lead: 'هر اوسېدونکی خپل کوډ لري\u00a0— دېنیس یې ورکوي. له کوډ سره دلته د بوټ خپل تنظیمات وینئ، او د «ای‌آی اجنټ ته ولیکئ» تڼۍ د هغه چټ خلاصوي.',
       code: 'ستاسو کوډ', go: 'تایید', wait: 'کتل کېږي…', bad: 'کوډ سم نه دی\u00a0— وګورئ او بیا یې ولیکئ',
       you: function (n) { return '✓ تاسو\u00a0— ' + n; }, forget: 'کوډ هېر کړئ',
       rows: { tone: 'د بوټ لهجه', swear: 'کنځل', tease: 'ټوکې', stickers: 'سټیکرونه', stickerLevel: 'د سټیکرونو کچه',
