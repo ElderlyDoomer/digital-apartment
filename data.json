@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "start": 5,
  "bonusFrom": null,
  "people": [
@@ -139,5 +139,8 @@
    "freshta",
    "muzhgan"
   ]
- ]
+ ],
+ "roles": {
+  "cashier": "denis"
+ }
 }
