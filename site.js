@@ -338,6 +338,81 @@
     if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
   }
 
-  function start() { if (!S) return; barHeight(); setupBack(); startHome(); revealHash(); revealAfterLoad(); window.addEventListener('hashchange', revealHash); }
+  // ---------- Финал 13.12 (Дизайнер), 1: таблица на узком — без прокрутки вбок ----------
+  // Договор: каждая .table-wrap > table, кроме table.waste («Мусор» — свой вид на телефоне). Колонки сначала ужимаются переносом слов
+  // (обычная раскладка таблицы); не влезла — снимается запас ширины у сумм (класс tt-tight: td.money без min-width 7rem); не влезла и так
+  // (самая узкая колонка уже своего самого длинного слова) — класс tt-stack: строка — блок, в ячейке «заголовок колонки: значение»
+  // (data-th — текст <th> своей колонки; вид — style.css «Финал 13.12»). Порог — замер самой таблицы в браузере (scrollWidth рамки
+  // больше clientWidth), не число: другой язык, шрифт, текст — свой порог. Замер заново, когда меняется ширина рамки (окно, поворот,
+  // раскрытие «Все нюансы»), догрузился шрифт, board.js перерисовал строки. Без скрипта — как было (листается вбок).
+  function fitTables() {
+    var tables = [].slice.call(document.querySelectorAll('.table-wrap > table:not(.waste)'));
+    if (!tables.length || !window.ResizeObserver) return;
+    function label(t) {
+      var hs = t.tHead && t.tHead.rows[0] ? [].map.call(t.tHead.rows[0].cells, function (c) { return c.textContent.trim(); }) : [];
+      [].forEach.call(t.tBodies, function (b) { [].forEach.call(b.rows, function (r) { [].forEach.call(r.cells, function (c, i) {
+        if (hs[i] && c.getAttribute('data-th') !== hs[i]) c.setAttribute('data-th', hs[i]); }); }); });
+    }
+    function fit(t) {
+      var w = t.parentNode, over = function () { return w.scrollWidth > w.clientWidth; };
+      if (!w.clientWidth) return;                         // скрыта (нет покупок, свёрнуто) — замер, когда появится
+      t.classList.remove('tt-stack', 'tt-tight');
+      if (!over()) return;
+      t.classList.add('tt-tight');
+      if (!over()) return;
+      t.classList.remove('tt-tight'); label(t); t.classList.add('tt-stack');
+    }
+    var ro = new ResizeObserver(function (es) {
+      es.forEach(function (e) { var t = e.target.querySelector('table'); if (t && e.contentRect.width !== t._ttw) { t._ttw = e.contentRect.width; fit(t); } });
+    });
+    tables.forEach(function (t) {
+      ro.observe(t.parentNode);
+      if (window.MutationObserver) new MutationObserver(function () { fit(t); }).observe(t, { childList: true, subtree: true });
+    });
+    var again = function () { tables.forEach(fit); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
+    window.addEventListener('load', again, { once: true });
+  }
+
+  // ---------- Финал 13.12 (Дизайнер), 2: заголовки и подписи кнопок — без одного слова в последней строке ----------
+  // Перенос ровными строками (style.css: text-wrap: balance) и неразрывный пробел между двумя последними словами, если оба короткие
+  // (до 12 знаков: «Написать ИИ‑агенту», «остаточный мусор», «bulbs, electronics», «AI agent», «забыть код»): последняя строка — не меньше
+  // двух слов.
+  // Только внутри одной строки текста элемента (подпись-капсула «8.1–8.7» у «Все нюансы» — отдельный блок, её не трогаем);
+  // уже неразрывное — как есть. То же для добавленного скриптами потом (settings.js, trash.js, board.js) — следит MutationObserver.
+  var GLUE = 'h1, h2, h3, h4, summary, .card-link strong, .agent-tx strong, .map-tx strong, .wg-name, .set-sum b, button, .btn, .back, .toc a, a.src > span:not(.arrow)';
+  var SHORT = 12;
+  function glue(el) {
+    var inline = function (n) { for (var p = n.parentNode; p && p !== el; p = p.parentNode) { var d = getComputedStyle(p).display; if (d !== 'inline' && d !== 'contents') return false; } return true; };
+    var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+    while ((n = tw.nextNode())) if (inline(n)) nodes.push(n);
+    var s = nodes.map(function (x) { return x.nodeValue; }).join(''), m = /(\S+)([ \u00a0]+)(\S+)\s*$/.exec(s);
+    if (!m || m[2].indexOf('\u00a0') >= 0 || m[1].length > SHORT || m[3].length > SHORT) return;
+    var at = m.index + m[1].length;                       // первый пробел между словами — в каком узле
+    for (var i = 0; i < nodes.length; i++) {
+      var v = nodes[i].nodeValue;
+      if (at < v.length) { nodes[i].nodeValue = v.slice(0, at) + '\u00a0' + v.slice(at + 1).replace(/^ +/, ''); return; }
+      at -= v.length;
+    }
+  }
+  function glueAll(root) {
+    if (root.nodeType !== 1) return;
+    var list = [].slice.call(root.querySelectorAll(GLUE));
+    if (root.matches(GLUE)) list.unshift(root);
+    list.forEach(function (el) { if (!list.some(function (o) { return o !== el && el.contains(o); })) glue(el); });   // самый внутренний
+  }
+  function startGlue() {
+    glueAll(document.body);
+    if (!window.MutationObserver) return;
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) {
+        var t = m.target.nodeType === 1 ? m.target : m.target.parentNode, h = t && t.closest && t.closest(GLUE);
+        if (h) glueAll(h);
+        [].forEach.call(m.addedNodes, function (a) { if (a.nodeType === 1) glueAll(a); });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
+  function start() { if (!S) return; barHeight(); setupBack(); startHome(); revealHash(); revealAfterLoad(); window.addEventListener('hashchange', revealHash); fitTables(); startGlue(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

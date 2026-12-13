@@ -162,8 +162,13 @@
   // поле не прыгает (круг 2, DesignQA 11.12 23:4x, «мешает» 2): пока идёт поиск, раздел не короче, чем нужно, чтобы страница
   // доставала до низа окна там, где она сейчас, — находок мало или нет, а прокрутка не упирается в конец и не тянет поле вниз.
   // Запас — min-height раздела (style.css: #t3 — содержимое сверху), считается до того, как группы гаснут; поиск сброшен — запаса нет.
+  // Финал 13.12 (Дизайнер, п. 20): запас — только пока он держит поле при текущей прокрутке. Не прокручено — запаса нет: подвал
+  // поднимается к панели. Прокручено — запас ровно до низа окна (как было), а когда листают вверх и панель «ничего» (конец найденного)
+  // уходит ниже окна — запас снимается (всё, что от этого сдвинется, — ниже окна, поле на месте): долистав потом вниз, под панелью пусто
+  // уже не будет (было: 1920 × 1200 — 450–500 px пустого до самого сброса поиска).
   function hold() {
     var y = window.pageYOffset, r = sec.getBoundingClientRect();
+    if (y <= 0) { sec.style.minHeight = ''; return; }
     var below = document.body.getBoundingClientRect().bottom - r.bottom;   // от низа раздела до конца страницы
     var need = Math.ceil(y + document.documentElement.clientHeight - below - (r.top + y));
     sec.style.minHeight = need > 0 ? need + 'px' : '';
@@ -212,6 +217,12 @@
     if (none.hidden || none.classList.contains('w-out')) { none.hidden = false; appear(none); }
   }
   function clear(focus) { inp.value = ''; apply(); if (focus) inp.focus(); }
+  window.addEventListener('scroll', function () {        // п. 20: запас снимается, как только его не видно (см. hold)
+    if (!sec.style.minHeight) return;
+    var end = 0;
+    [].forEach.call(sec.children, function (c) { if (c.getClientRects().length) end = Math.max(end, c.getBoundingClientRect().bottom); });
+    if (end > document.documentElement.clientHeight) sec.style.minHeight = '';
+  }, { passive: true });
   inp.addEventListener('input', apply);
   inp.addEventListener('keydown', function (e) { if (e.key === 'Escape' && inp.value) { e.preventDefault(); clear(true); } });
   x.addEventListener('click', function () { clear(true); });

@@ -985,3 +985,39 @@ body { text-wrap: pretty; }
    (шапка в два ряда шире 719 уводила пункт и «Настройки» под себя) */
 html.bar-h .block-head h2, html.bar-h .clause, html.bar-h #settings, html.bar-h #agent { scroll-margin-top: calc(var(--bar-h) + env(safe-area-inset-top, 0px) + 16px); }
 /* ---------- /Research 12.12 «на потом» ---------- */
+
+/* ---------- Финал 13.12 (Дизайнер, пакет 13.12): правки 1–2 поверх v17. Порядок: таблицы на узком, заголовки и кнопки, кнопка агента.
+   Скрипт к ним — site.js «Финал 13.12» (fitTables, startGlue). ---------- */
+
+/* 1 — таблица не влезает в ширину (замер — site.js fitTables): сначала колонки ужимаются переносом слов (обычная таблица); не влезла —
+   сумма без запаса ширины (td.money min-width 7rem → 0, класс tt-tight); не влезла и так — строками столбиком (tt-stack): строка — блок
+   (поля как у ячеек, черта между строками), ячейки — подряд с переносом: короткие парами в строку, длинные — во всю ширину; первая
+   ячейка — название строки во всю ширину (600, основной цвет); перед значением — заголовок колонки, как в шапке таблицы (.72rem, 600,
+   прописные, разрядка .05em, --text2) и «:», строчным блоком — у отменённой покупки (tr.off) зачёркнуто значение, а не заголовок.
+   Прокрутки вбок нет — затухания у края тоже (листать некуда). */
+table.tt-tight td.money { min-width: 0; }
+table.tt-stack, table.tt-stack tbody { display: block; width: auto; }
+table.tt-stack thead { display: none; }
+table.tt-stack tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; padding: 10px 14px 11px; border-bottom: 1px solid var(--hair); }
+table.tt-stack tr:last-child { border-bottom: 0; }
+table.tt-stack td { display: block; flex: 0 1 auto; min-width: 0; max-width: 100%; padding: 0; border: 0; }
+table.tt-stack td:first-child { flex-basis: 100%; font-weight: 600; color: var(--text); }
+table.tt-stack td[data-th]::before { content: attr(data-th) ":\00a0"; display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text2); font-variant-numeric: normal; }
+@media (max-width: 559px) {
+  table.tt-stack tr { padding: 11px 9px 12px; }
+  #s2 .table-wrap table.tt-stack td { padding: 0; }   /* график: у его ячеек свои поля 8 · 7 (≤ 559) — в столбике поля у строки */
+}
+[dir="rtl"] table.tt-stack td[data-th]::before { letter-spacing: 0; }
+
+/* 2 — заголовки и подписи кнопок: ровными строками (одно слово в последней строке не остаётся, где можно разложить иначе);
+   неразрывный пробел между двумя последними короткими словами — site.js startGlue. Ячейки таблиц и обычный текст — как были (pretty) */
+h2, h3, summary, .card-link strong, .map-tx strong, .set-sum b, button, .btn, .back { text-wrap: balance; }
+summary small { text-wrap: pretty; }   /* подпись под названием свёрнутого («свой код · как с тобой говорит агент») — обычный текст, как была */
+
+/* 2 — кнопка агента ≤ 389: «Написать ИИ‑агенту» не рвётся (неразрывный пробел) — в одну строку ей нужно 189 px (EN «Message the AI agent»
+   190, пушту 162), а рядом с маскотом 124 (320) … 193 (389): маскот — первым рядом, заголовок со стрелкой — вторым (208 на 320),
+   подпись — третьим, как была. С 390 (рядом с маскотом 194) — как было */
+@media (max-width: 389px) {
+  .agent { grid-template-areas: "pic pic pic" "h h arrow" "sub sub sub"; }
+}
+/* ---------- /Финал 13.12 ---------- */
