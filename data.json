@@ -77,6 +77,26 @@
    "by": "denis",
    "status": "cancelled",
    "note": "отменено вручную"
+  },
+  {
+   "id": "e3e63266b",
+   "type": "fine",
+   "date": "2026-12-14",
+   "time": "03:09",
+   "who": "nikita",
+   "amount": 1,
+   "what": {
+    "ru": "Кухня после тебя не убрана",
+    "en": "Kitchen not cleaned after you",
+    "ps": "ستاسو وروسته پخلنځی پاک نه دی"
+   },
+   "rule": "1.2",
+   "src": {
+    "t": "2026-12-14T01:38",
+    "from": "denis"
+   },
+   "claim": "c689fdef2",
+   "by": "claude"
   }
  ],
  "cleaning": {
@@ -97,9 +117,9 @@
    "zone": "k",
    "rule": "1.2",
    "opened": "2026-12-14T01:38:14",
-   "deadline": null,
+   "deadline": "2026-12-14T03:09:14",
    "who": "nikita",
-   "status": "open",
+   "status": "confirmed",
    "by": "claude",
    "what": {
     "ru": "Кухня после тебя не убрана",
@@ -110,7 +130,8 @@
     "t": "2026-12-14T01:38",
     "from": "denis"
    },
-   "msg": "ma1ef84a1ba"
+   "msg": "ma1ef84a1ba",
+   "accrued": "2026-12-14"
   }
  ],
  "swaps": [],
