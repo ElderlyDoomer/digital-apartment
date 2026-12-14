@@ -209,5 +209,18 @@
     "msg": "v20261213173520574813"
    }
   }
+ },
+ "notify": {
+  "nikita": {
+   "off": [
+    "check",
+    "claim",
+    "dispute",
+    "fine",
+    "minus",
+    "soon",
+    "week"
+   ]
+  }
  }
 }
