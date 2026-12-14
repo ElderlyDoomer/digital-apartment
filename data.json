@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "start": 5,
  "bonusFrom": null,
  "people": [
@@ -90,7 +90,29 @@
    "k": true
   }
  },
- "claims": [],
+ "claims": [
+  {
+   "id": "c689fdef2",
+   "kind": "mess",
+   "zone": "k",
+   "rule": "1.2",
+   "opened": "2026-12-14T01:38:14",
+   "deadline": null,
+   "who": null,
+   "status": "open",
+   "by": "claude",
+   "what": {
+    "ru": "Кухня после тебя не убрана",
+    "en": "Kitchen not cleaned after you",
+    "ps": "ستاسو وروسته پخلنځی پاک نه دی"
+   },
+   "src": {
+    "t": "2026-12-14T01:38",
+    "from": "denis"
+   },
+   "msg": "ma1ef84a1ba"
+  }
+ ],
  "swaps": [],
  "absences": [],
  "postpones": [],
