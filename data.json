@@ -119,7 +119,7 @@
    "opened": "2026-12-14T01:38:14",
    "deadline": "2026-12-14T03:09:14",
    "who": "nikita",
-   "status": "confirmed",
+   "status": "done",
    "by": "claude",
    "what": {
     "ru": "Кухня после тебя не убрана",
@@ -131,7 +131,13 @@
     "from": "denis"
    },
    "msg": "ma1ef84a1ba",
-   "accrued": "2026-12-14"
+   "accrued": "2026-12-14",
+   "closed": "2026-12-14T23:37:32",
+   "said": {
+    "t": "2026-12-14T23:37:32",
+    "who": "nikita",
+    "msg": "m9ff11c5767"
+   }
   }
  ],
  "swaps": [],
