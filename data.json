@@ -113,6 +113,16 @@
    "rule": "2.4",
    "claim": "ca07996fb",
    "by": "claude"
+  },
+  {
+   "id": "e3e73cacb",
+   "type": "deposit",
+   "date": "2026-12-15",
+   "time": "14:33",
+   "who": "denis",
+   "amount": 1.0,
+   "what": "Коридор был убран но Никита забыл отметить уборку",
+   "by": "denis"
   }
  ],
  "cleaning": {
