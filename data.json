@@ -112,7 +112,9 @@
    },
    "rule": "2.4",
    "claim": "ca07996fb",
-   "by": "claude"
+   "by": "claude",
+   "status": "cancelled",
+   "note": "отменено Денисом"
   },
   {
    "id": "e3e73cacb",
@@ -136,7 +138,7 @@
    "b": true,
    "t": true,
    "k": true,
-   "c": false
+   "c": true
   }
  },
  "claims": [
@@ -229,6 +231,9 @@
   "2026-12-06": {
    "b": "denis",
    "t": "denis"
+  },
+  "2026-12-13": {
+   "c": "denis"
   }
  },
  "rulesFrom": "2026-12-13",
@@ -261,6 +266,11 @@
     "t": "2026-12-13T17:35:10",
     "who": "denis",
     "msg": "v20261213173520574813"
+   },
+   "c": {
+    "t": "2026-12-15T14:35:39",
+    "who": "nikita",
+    "by": "denis"
    }
   }
  },
