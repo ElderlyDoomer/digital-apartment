@@ -122,7 +122,9 @@
    "who": "denis",
    "amount": 1.0,
    "what": "Коридор был убран но Никита забыл отметить уборку",
-   "by": "denis"
+   "by": "denis",
+   "status": "cancelled",
+   "note": "отменено вручную"
   }
  ],
  "cleaning": {
