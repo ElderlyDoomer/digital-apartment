@@ -127,6 +127,25 @@
    "by": "denis",
    "status": "cancelled",
    "note": "отменено вручную"
+  },
+  {
+   "id": "e5f13be44",
+   "type": "fine",
+   "date": "2026-12-16",
+   "time": "15:42",
+   "who": "muzhgan",
+   "amount": 1,
+   "what": {
+    "ru": "Кухня после тебя не убрана",
+    "en": "Kitchen not cleaned after you",
+    "ps": "ستاسو وروسته پخلنځی پاک نه دی"
+   },
+   "rule": "1.2",
+   "src": {
+    "t": "2026-12-16T15:42",
+    "from": "denis"
+   },
+   "by": "denis"
   }
  ],
  "cleaning": {
