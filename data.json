@@ -195,9 +195,9 @@
    "zone": "k",
    "rule": "1.2",
    "opened": "2026-12-16T13:54:53",
-   "deadline": null,
+   "deadline": "2026-12-16T14:51:47",
    "who": null,
-   "status": "open",
+   "status": "confirmed",
    "by": "denis",
    "what": {
     "ru": "Кухня после тебя не убрана",
