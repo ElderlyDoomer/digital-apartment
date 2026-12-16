@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "start": 5,
  "bonusFrom": null,
  "people": [
@@ -188,6 +188,27 @@
    "week": "2026-12-13",
    "accrued": "2026-12-15",
    "note": "снята · Денис"
+  },
+  {
+   "id": "c35c7833a",
+   "kind": "mess",
+   "zone": "k",
+   "rule": "1.2",
+   "opened": "2026-12-16T13:54:53",
+   "deadline": null,
+   "who": null,
+   "status": "open",
+   "by": "denis",
+   "what": {
+    "ru": "Кухня после тебя не убрана",
+    "en": "Kitchen not cleaned after you",
+    "ps": "ستاسو وروسته پخلنځی پاک نه دی"
+   },
+   "src": {
+    "t": "2026-12-16T13:54",
+    "from": "denis"
+   },
+   "msg": "ec:n20261216134850167359:202612161354530"
   }
  ],
  "swaps": [],
