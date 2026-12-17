@@ -238,7 +238,7 @@
    "opened": "2026-12-17T12:54:01",
    "deadline": null,
    "who": null,
-   "status": "open",
+   "status": "cancelled",
    "by": "claude",
    "what": {
     "ru": "Кухня после тебя не убрана",
@@ -249,7 +249,8 @@
     "t": "2026-12-17T12:54",
     "from": "denis"
    },
-   "msg": "m5c028f3136"
+   "msg": "m5c028f3136",
+   "note": "снята · Денис"
   }
  ],
  "swaps": [],
