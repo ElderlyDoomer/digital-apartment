@@ -85,7 +85,7 @@ button, a, summary, select, input { -webkit-tap-highlight-color: transparent; }
 .bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bar-glass); -webkit-backdrop-filter: saturate(1.6) blur(var(--blur)); backdrop-filter: saturate(1.6) blur(var(--blur)); border-bottom: 1px solid var(--hair); }
 .bar-in { max-width: 52rem; margin: 0 auto; padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .brand { display: inline-flex; align-items: center; min-height: 40px; gap: 10px; font-weight: 700; font-size: 1.02rem; letter-spacing: -0.01em; text-decoration: none; color: var(--text); white-space: nowrap; }
-/* значок — маскот в очках (его слово 05.12 19:0x: логотип — 4-й вариант, `RightSysDesign/аватар/4-очки.png`); logo.png 144×93, прозрачный */
+/* значок — маскот в очках (его слово 05.12 19:0x: логотип — 4-й вариант, `Design/аватар/4-очки.png`); logo.png 144×93, прозрачный */
 .brand::before { content: ""; flex: none; width: 36px; height: 23px; background: url(logo.png) center / contain no-repeat; image-rendering: pixelated;
   background-image: -webkit-image-set(url(logo.png) 1x, url(logo@2x.png) 2x); background-image: image-set(url(logo.png) 1x, url(logo@2x.png) 2x); }
 /* круг 3 (DesignQA круга 2, замечание 9): маскот — пиксельный рисунок 32 × 20 клеток; при 36 / 32 и 26 / 32 клетки размазывались
