@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "start": 5,
  "bonusFrom": null,
  "people": [
@@ -251,6 +251,27 @@
    },
    "msg": "m5c028f3136",
    "note": "снята · Денис"
+  },
+  {
+   "id": "cfe7cb2e2",
+   "kind": "mess",
+   "zone": "t",
+   "rule": "1.2",
+   "opened": "2026-12-18T00:14:00",
+   "deadline": null,
+   "who": null,
+   "status": "open",
+   "by": "denis",
+   "what": {
+    "ru": "Туалет после тебя не убран",
+    "en": "Toilet not cleaned after you",
+    "ps": "ستاسو وروسته تشناب پاک نه دی"
+   },
+   "src": {
+    "t": "2026-12-18T00:14",
+    "from": "denis"
+   },
+   "msg": "ec:n20261218001100730012:202612180014000"
   }
  ],
  "swaps": [],
