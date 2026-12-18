@@ -278,8 +278,8 @@
  "absences": [],
  "postpones": [],
  "agent": {
-  "status": "asleep",
-  "since": "2026-12-18T09:23:34"
+  "status": "online",
+  "since": "2026-12-18T09:33:37"
  },
  "me": [
   {
