@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-24",
  "start": 5,
  "bonusFrom": "2027-01-01",
  "people": [
@@ -288,7 +288,7 @@
    "opened": "2026-12-22T17:26:06",
    "deadline": null,
    "who": null,
-   "status": "open",
+   "status": "cancelled",
    "by": "claude",
    "what": {
     "ru": "Кухня после тебя не убрана",
@@ -299,7 +299,8 @@
     "t": "2026-12-22T17:26",
     "from": "denis"
    },
-   "msg": "m69bd5e3b99"
+   "msg": "m69bd5e3b99",
+   "note": "нет второго фото — нет штрафа (п. 4.2)"
   }
  ],
  "swaps": [],
