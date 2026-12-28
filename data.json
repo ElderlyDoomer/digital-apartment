@@ -146,6 +146,26 @@
     "from": "denis"
    },
    "by": "denis"
+  },
+  {
+   "id": "eec3941c4",
+   "type": "fine",
+   "date": "2026-12-28",
+   "time": "18:30",
+   "who": "freshta",
+   "amount": 1,
+   "what": {
+    "ru": "Кухня после тебя не убрана",
+    "en": "Kitchen not cleaned after you",
+    "ps": "ستاسو وروسته پخلنځی پاک نه دی"
+   },
+   "rule": "1.2",
+   "src": {
+    "t": "2026-12-28T17:55",
+    "from": "denis"
+   },
+   "claim": "c0ca52f8b",
+   "by": "claude"
   }
  ],
  "cleaning": {
@@ -326,7 +346,8 @@
     "t": "2026-12-28T17:55",
     "from": "denis"
    },
-   "msg": "med00904d29"
+   "msg": "med00904d29",
+   "accrued": "2026-12-28"
   }
  ],
  "swaps": [],
