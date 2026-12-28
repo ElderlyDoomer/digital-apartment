@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "start": 5,
  "bonusFrom": "2027-01-01",
  "people": [
@@ -166,6 +166,42 @@
    },
    "claim": "c0ca52f8b",
    "by": "claude"
+  },
+  {
+   "id": "eb188d36b",
+   "type": "fine",
+   "date": "2026-12-29",
+   "time": "00:00",
+   "who": "freshta",
+   "amount": 1,
+   "what": {
+    "ru": "Кухня после тебя не убрана",
+    "en": "Kitchen not cleaned after you",
+    "ps": "ستاسو وروسته پخلنځی پاک نه دی"
+   },
+   "rule": "1.2",
+   "src": {
+    "t": "2026-12-28T17:55",
+    "from": "denis"
+   },
+   "claim": "c0ca52f8b",
+   "by": "claude"
+  },
+  {
+   "id": "e497459e6",
+   "type": "fine",
+   "date": "2026-12-29",
+   "time": "00:00",
+   "who": "nikita",
+   "amount": 1,
+   "what": {
+    "ru": "Уборка зоны не сдана",
+    "en": "Zone cleaning not handed in",
+    "ps": "د برخې پاکول نه دي سپارل شوي"
+   },
+   "rule": "2.4",
+   "claim": "c5c53b2aa",
+   "by": "claude"
   }
  ],
  "cleaning": {
@@ -188,7 +224,8 @@
   "2026-12-27": {
    "t": true,
    "b": true,
-   "c": true
+   "c": true,
+   "k": false
   }
  },
  "claims": [
@@ -347,7 +384,25 @@
     "from": "denis"
    },
    "msg": "med00904d29",
-   "accrued": "2026-12-28"
+   "accrued": "2026-12-29"
+  },
+  {
+   "id": "c5c53b2aa",
+   "kind": "zone",
+   "zone": "k",
+   "rule": "2.4",
+   "opened": "2026-12-28T23:59:59",
+   "deadline": "2026-12-28T23:59:59",
+   "who": "nikita",
+   "status": "confirmed",
+   "by": "claude",
+   "what": {
+    "ru": "Уборка зоны не сдана",
+    "en": "Zone cleaning not handed in",
+    "ps": "د برخې پاکول نه دي سپارل شوي"
+   },
+   "week": "2026-12-27",
+   "accrued": "2026-12-29"
   }
  ],
  "swaps": [],
