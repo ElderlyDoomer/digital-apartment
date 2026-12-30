@@ -411,8 +411,8 @@
  "absences": [],
  "postpones": [],
  "agent": {
-  "status": "asleep",
-  "since": "2026-12-29T14:56:09"
+  "status": "online",
+  "since": "2026-12-30T13:16:46"
  },
  "me": [
   {
