@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "start": 5,
  "bonusFrom": "2027-01-01",
  "people": [
@@ -414,7 +414,7 @@
    "opened": "2027-01-01T19:06:11",
    "deadline": null,
    "who": null,
-   "status": "open",
+   "status": "cancelled",
    "by": "claude",
    "what": {
     "ru": "Кухня после тебя не убрана",
@@ -425,7 +425,8 @@
     "t": "2027-01-01T19:06",
     "from": "muzhgan"
    },
-   "msg": "mc0b7d66318"
+   "msg": "mc0b7d66318",
+   "note": "снята · Денис"
   }
  ],
  "swaps": [],
